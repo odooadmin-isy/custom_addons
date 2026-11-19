@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="bdr_received" model="mail.template">
+            <field name="name">Book Donation Request to First Approver</field>
+            <field name="email_from">odooadmin@isyedu.org</field>
+            <field name="subject">{{object.name}} - {{object.librarian_id.name}} book donation request created</field>
+            <field name="email_to">{{object.first_approver_id.login or object.first_approver_id.partner_id.email}}</field>
+            <field name="email_cc">{{object.env['ir.config_parameter'].sudo().get_param('isy.coo_email')}}</field>
+            <field name="model_id" ref="model_book_donation_request"/>
+            <field name="auto_delete" eval="False"/>
+            <field name="use_default_to" eval="False"/>
+            <field name="body_html">
+                <![CDATA[
+                Dear <t t-out="object.first_approver_id.name"/>,<br/><br/>
+                <t t-out="object.librarian_id.name"/> has issued a new book donation request and needs your approval.
+                    <ul>
+                        <li>Request By: <t t-out="object.librarian_id.name"/> </li>
+                        <li>Request Date: <t t-out="object.request_date"/> </li>
+                        <li>Donated To: <t t-out="object.donated_to_id.name"/> </li>
+                        <li>Expected Donation Date: <t t-out="object.donation_expected_date"/> </li>
+                        <li>Status: <t t-out="object.get_request_status()"/> </li>
+                    </ul>
+                    <a t-att-href="object.get_record_url()"
+                    style="
+                        display: inline-block;
+                        padding: 6px 12px;
+                        font-size: 17px;
+                        font-weight: 500;
+                        line-height: 1.5;
+                        text-align: center;
+                        text-decoration: none;
+                        white-space: nowrap;
+                        color: #ffffff;
+                        background-color: #875a7b;
+                        border: 1px solid #875a7b;
+                        border-radius: 4px;
+                        cursor: pointer;
+                    ">Go to Request</a>
+                    <br><br>Sincerely,<br>
+                    <t t-out="object.librarian_id.name"/><br>
+                ]]>
+            </field>
+        </record>
+        <record id="bdr_first_approved" model="mail.template">
+            <field name="name">Book Donation Request to Second Approver</field>
+            <field name="email_from">odooadmin@isyedu.org</field>
+            <field name="subject">{{object.name}} - {{object.librarian_id.name}} book donation request first approved</field>
+            <field name="email_to">{{object.second_approver_id.login or object.second_approver_id.partner_id.email}}</field>
+            <field name="model_id" ref="model_book_donation_request"/>
+            <field name="auto_delete" eval="False"/>
+            <field name="use_default_to" eval="False"/>
+            <field name="body_html">
+                <![CDATA[
+                Dear <t t-out="object.second_approver_id.name"/>,<br/><br/>
+                <t t-out="object.librarian_id.name"/> has issued a new book donation request and needs your approval.
+                    <ul>
+                        <li>Request By: <t t-out="object.librarian_id.name"/> </li>
+                        <li>Request Date: <t t-out="object.request_date"/> </li>
+                        <li>Donated To: <t t-out="object.donated_to_id.name"/> </li>
+                        <li>Expected Donation Date: <t t-out="object.donation_expected_date"/> </li>
+                        <li>Status: <t t-out="object.get_request_status()"/> </li>
+                    </ul>
+                    <a t-att-href="object.get_record_url()"
+                    style="
+                        display: inline-block;
+                        padding: 6px 12px;
+                        font-size: 17px;
+                        font-weight: 500;
+                        line-height: 1.5;
+                        text-align: center;
+                        text-decoration: none;
+                        white-space: nowrap;
+                        color: #ffffff;
+                        background-color: #875a7b;
+                        border: 1px solid #875a7b;
+                        border-radius: 4px;
+                        cursor: pointer;
+                    ">Go to Request</a>
+                    <br><br>Sincerely,<br>
+                    <t t-out="object.librarian_id.name"/><br>
+                ]]>
+            </field>
+        </record>
+        <record id="bdr_approved" model="mail.template">
+            <field name="name">Book Donation Request Approved</field>
+            <field name="email_from">odooadmin@isyedu.org</field>
+            <field name="subject">{{object.name}} - {{object.librarian_id.name}} book donation request approved</field>
+            <field name="email_to">{{object.librarian_id.login or object.librarian_id.partner_id.email}}</field>
+            <field name="model_id" ref="model_book_donation_request"/>
+            <field name="auto_delete" eval="False"/>
+            <field name="use_default_to" eval="False"/>
+            <field name="body_html">
+                <![CDATA[
+                Dear <t t-out="object.librarian_id.name"/>,<br/><br/>
+                Your book donation request has been approved.
+                    <ul>
+                        <li>Request By: <t t-out="object.librarian_id.name"/> </li>
+                        <li>Request Date: <t t-out="object.request_date"/> </li>
+                        <li>Donated To: <t t-out="object.donated_to_id.name"/> </li>
+                        <li>Expected Donation Date: <t t-out="object.donation_expected_date"/> </li>
+                        <li>Status: <t t-out="object.get_request_status()"/> </li>
+                    </ul>
+                    <a t-att-href="object.get_record_url()"
+                    style="
+                        display: inline-block;
+                        padding: 6px 12px;
+                        font-size: 17px;
+                        font-weight: 500;
+                        line-height: 1.5;
+                        text-align: center;
+                        text-decoration: none;
+                        white-space: nowrap;
+                        color: #ffffff;
+                        background-color: #875a7b;
+                        border: 1px solid #875a7b;
+                        border-radius: 4px;
+                        cursor: pointer;
+                    ">Go to Request</a>
+                    <br><br>Sincerely,<br>
+                    <t t-out="object.write_uid.name"/><br>
+                ]]>
+            </field>
+        </record>
+        <record id="bdr_rejected" model="mail.template">
+            <field name="name">Book Donation Request Rejected</field>
+            <field name="email_from">odooadmin@isyedu.org</field>
+            <field name="subject">{{object.name}} - {{object.librarian_id.name}} book donation request rejected</field>
+            <field name="email_to">{{object.librarian_id.login or object.librarian_id.partner_id.email}}</field>
+            <field name="model_id" ref="model_book_donation_request"/>
+            <field name="auto_delete" eval="False"/>
+            <field name="use_default_to" eval="False"/>
+            <field name="body_html">
+                <![CDATA[
+                Dear <t t-out="object.librarian_id.name"/>,<br/><br/>
+                Your book donation request has been rejected.
+                    <ul>
+                        <li>Request By: <t t-out="object.librarian_id.name"/> </li>
+                        <li>Request Date: <t t-out="object.request_date"/> </li>
+                        <li>Donated To: <t t-out="object.donated_to_id.name"/> </li>
+                        <li>Expected Donation Date: <t t-out="object.donation_expected_date"/> </li>
+                        <li>Status: <t t-out="object.get_request_status()"/> </li>
+                        <li>Rejection Reason: <t t-out="object.rejection_reason"/> </li>
+                    </ul>
+                    <a t-att-href="object.get_record_url()"
+                    style="
+                        display: inline-block;
+                        padding: 6px 12px;
+                        font-size: 17px;
+                        font-weight: 500;
+                        line-height: 1.5;
+                        text-align: center;
+                        text-decoration: none;
+                        white-space: nowrap;
+                        color: #ffffff;
+                        background-color: #875a7b;
+                        border: 1px solid #875a7b;
+                        border-radius: 4px;
+                        cursor: pointer;
+                    ">Go to Request</a>
+                    <br><br>Sincerely,<br>
+                    <t t-out="object.write_uid.name"/><br>
+                ]]>
+            </field>
+        </record>
+        <record id="bdr_cancelled" model="mail.template">
+            <field name="name">Book Donation Request Cancelled</field>
+            <field name="email_from">odooadmin@isyedu.org</field>
+            <field name="subject">{{object.name}} - {{object.librarian_id.name}} book donation request cancelled</field>
+            <field name="email_to">{{object.librarian_id.login or object.librarian_id.partner_id.email}}</field>
+            <field name="model_id" ref="model_book_donation_request"/>
+            <field name="auto_delete" eval="False"/>
+            <field name="use_default_to" eval="False"/>
+            <field name="body_html">
+                <![CDATA[
+                Dear <t t-out="object.librarian_id.name"/>,<br/><br/>
+                Your book donation request has been cancelled.
+                    <ul>
+                        <li>Request By: <t t-out="object.librarian_id.name"/> </li>
+                        <li>Request Date: <t t-out="object.request_date"/> </li>
+                        <li>Donated To: <t t-out="object.donated_to_id.name"/> </li>
+                        <li>Expected Donation Date: <t t-out="object.donation_expected_date"/> </li>
+                        <li>Status: <t t-out="object.get_request_status()"/> </li>
+                    </ul>
+                    <a t-att-href="object.get_record_url()"
+                    style="
+                        display: inline-block;
+                        padding: 6px 12px;
+                        font-size: 17px;
+                        font-weight: 500;
+                        line-height: 1.5;
+                        text-align: center;
+                        text-decoration: none;
+                        white-space: nowrap;
+                        color: #ffffff;
+                        background-color: #875a7b;
+                        border: 1px solid #875a7b;
+                        border-radius: 4px;
+                        cursor: pointer;
+                    ">Go to Request</a>
+                    <br><br>Sincerely,<br>
+                    <t t-out="object.write_uid.name"/><br>
+                ]]>
+            </field>
+        </record>
+    </data>
+</odoo>

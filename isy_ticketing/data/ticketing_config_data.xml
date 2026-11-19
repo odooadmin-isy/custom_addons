@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="ticketing_config_default" model="isy.ticketing.config">
+        <field name="facility_url">https://sas.isyedu.org/web#id={id}&amp;model=isy.ticketing.requests&amp;view_type=form</field>
+        <field name="technology_url">https://sas.isyedu.org/web#id={id}&amp;model=isy.technology.request&amp;view_type=form</field>
+        <field name="transportation_url">https://sas.isyedu.org/web#id={id}&amp;model=isy.ticketing.requests&amp;view_type=form</field>
+        <field name="schedule_url">https://sas.isyedu.org/web#id={id}&amp;model=isy.ticketing.requests&amp;view_type=form</field>
+        <field name="audio_url">https://sas.isyedu.org/web#id={id}&amp;model=isy.audio.request&amp;view_type=form</field>
+        <field name="clinic_url">https://sas.isyedu.org/web#id={id}&amp;model=isy.clinic.request&amp;view_type=form</field>
+        <field name="communication_url">https://sas.isyedu.org/web#id={id}&amp;model=isy.communication.request&amp;view_type=form</field>
+        <field name="stationary_url">http://stationery.isyedu.org/login.php?email={email}&amp;staff_id={staff_id}</field>
+    </record>
+</odoo>

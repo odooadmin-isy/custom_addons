@@ -1,0 +1,14 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_isy_card_recharge_history_user,isy.card.recharge.history.user,model_isy_card_recharge_history,point_of_sale.group_pos_user,1,0,0,0
+access_isy_card_recharge_history_manager,isy.card.recharge.history.manager,model_isy_card_recharge_history,point_of_sale.group_pos_manager,1,1,1,1
+access_isy_card_usage_history_user,isy.card.usage.history.user,model_isy_card_usage_history,point_of_sale.group_pos_user,1,0,0,0
+access_isy_card_usage_history_manager,isy.card.usage.history.manager,model_isy_card_usage_history,point_of_sale.group_pos_manager,1,1,1,1
+access_isy_card_topup_deduction_user,isy.card.topup.deduction.user,model_isy_card_topup_deduction,point_of_sale.group_pos_user,1,1,1,0
+access_isy_card_topup_deduction_manager,isy.card.topup.deduction.manager,model_isy_card_topup_deduction,point_of_sale.group_pos_manager,1,1,1,1
+access_isy_set_barcode_log_user,isy.set.barcode.log.user,model_isy_set_barcode_log,point_of_sale.group_pos_user,1,0,0,0
+access_isy_set_barcode_log_manager,isy.set.barcode.log.manager,model_isy_set_barcode_log,point_of_sale.group_pos_manager,1,1,1,1
+access_partner_card_balance_user,partner.card.balance.user,model_partner_card_balance,point_of_sale.group_pos_user,1,1,1,1
+access_partner_card_balance_wizard_user,partner.card.balance.wizard.user,model_partner_card_balance_wizard,point_of_sale.group_pos_user,1,1,1,1
+access_card_usage_report_wizard_user,card.usage.report.wizard.user,model_card_usage_report_wizard,point_of_sale.group_pos_user,1,1,1,1
+access_card_recharge_report_wizard_user,card.recharge.report.wizard.user,model_card_recharge_report_wizard,point_of_sale.group_pos_user,1,1,1,1
+access_pos_payment_summary_wizard_user,pos.payment.summary.wizard.user,model_pos_payment_summary_wizard,point_of_sale.group_pos_user,1,1,1,1

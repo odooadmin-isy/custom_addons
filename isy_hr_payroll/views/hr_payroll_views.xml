@@ -1,0 +1,587 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_payroll_adjustment_details_tree" model="ir.ui.view">
+            <field name="name">hr.payslip.settlement.tree</field>
+            <field name="model">hr.payslip.settlement</field>
+            <field name="arch" type="xml">
+                <list string="Adjustment Details" editable="top">
+                    <field name="label" string="Number"/>
+                    <field name="amount" string="Requested Amount" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                    <field name="type"/>
+                    <field name="note"/>
+                    <field name="date" string="Requested Date"/>
+                    <field name="currency_id"/>
+                </list>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="action_payroll_adjustment_details">
+            <field name="name">Adjustment Details</field>
+            <field name="res_model">hr.payslip.settlement</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <menuitem name="Adjustment Details" id="isy_hr_payroll.menu_payroll_adjustment_details" action="isy_hr_payroll.action_payroll_adjustment_details" parent="hr_work_entry_enterprise.menu_hr_payroll_root" sequence="10"/>
+
+        <record model="ir.ui.view" id="res_user_form_view_mt_isy">
+            <field name="name">res.users.form</field>
+            <field name="model">res.users</field>
+            <field name="inherit_id" ref="base.view_users_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//page[@name='access_rights']/group[1]" position="after">
+                        <group string="Portal Payroll">
+                                <field name="portal_payslip_process_request_user"/>
+                        </group>
+                </xpath>
+            </field>
+        </record>
+
+
+        <record id="view_hr_payslip_approval_generation_wizard" model="ir.ui.view">
+            <field name="name">Generate HR payslip Approval Request</field>
+            <field name="model">hr.payslip.approval.generation</field>
+            <field name="arch" type="xml">
+                <form string="Generate HR Payslip Approval Request">
+                    <group>
+                        <group>
+                            <field name="name" readonly="1"/>
+                            <field name="date_from" required="1"/>
+                            <field name="date_to" required="1"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="generate_approval_request" string="Generate" type="object" class="oe_highlight"/>
+                        or
+                        <button string="Cancel" class="oe_link" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+        <record id="action_view_hr_payslip_approval_generation_wizard" model="ir.actions.act_window">
+            <field name="name">Generate HR Payslip Approval Request</field>
+            <field name="res_model">hr.payslip.approval.generation</field>
+            <field name="view_id" ref="view_hr_payslip_approval_generation_wizard"/>
+            <field name="target">new</field>
+        </record>
+
+        <menuitem id="menu_hr_pre_payslip" name="Pre Payslip Process" parent="hr_work_entry_enterprise.menu_hr_payroll_root" sequence='3'/>
+        <menuitem id="menu_action_view_hr_payslip_approval_generation_wizard" name="Payslip Approval Request" action="action_view_hr_payslip_approval_generation_wizard" parent="isy_hr_payroll.menu_hr_pre_payslip" sequence="10"/>
+        
+        <record id="view_hr_payslip_approval_search" model="ir.ui.view">
+            <field name="name">hr.payslip.approval.search</field>
+            <field name="model">hr.payslip.approval</field>
+            <field name="arch" type="xml">
+                <search string="Payslip Approval">
+                    <field name="name" string="Reference Number"/>
+                    <field name="first_approval" string="First Approval Person"/>
+                    <field name="second_approval" string="Second Approval Person"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="view_hr_payslip_approval_tree" model="ir.ui.view">
+            <field name="name">hr.payslip.approval.tree</field>
+            <field name="model">hr.payslip.approval</field>
+            <field name="arch" type="xml">
+                <list string="Payslip Approval List" create='0'>
+                    <field name="name"/>
+                    <field name="request_employee_id"/>                    
+                    <field name="first_approval"/>
+                    <field name="second_approval"/>
+                    <field name="amount_for_expat" string="Total Monthly Salary For Expat(40%)"/>
+                    <field name="amount_for_expat_60" string="Total Monthly Salary For Expat(60%)"/>
+                    <field name="amount_for_local" string="Total Monthly Salary For Local"/>
+                    <field name="state"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_hr_payslip_approval_form" model="ir.ui.view">
+            <field name="name">hr.payslip.approval.form</field>
+            <field name="model">hr.payslip.approval</field>
+            <field name="arch" type="xml">
+                <form string="Payslip Approval Form">
+                    <header>
+                        <button string="Request for Check" type="object" class="oe_highlight " name="request_for_check" groups="isy_hr_payroll.group_isy_hrpayslip_approval_checker" invisible="state != 'draft'"/>
+                        <button string="Request for Approval" type="object" class="oe_highlight " name="request_for_first_approval" groups="isy_hr_payroll.group_isy_hrpayslip_approval_checker" invisible="state != 'waitingforcheck'"/>
+                        <button string="Approve" type="object" class="oe_highlight " name="request_for_second_approval" invisible="state != 'waitingforfirstapproval'"/>
+                        <button string="Approve" type="object" class="oe_highlight " name="second_approved" invisible="state != 'waitingforsecondapproval'"/>
+                        <button string="Cancel" type="object" name="cancel_approve" class="oe_highlight" invisible="state in ('done','cancelled')"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,waitingforcheck,waitingforfirstapproval,waitingforsecondapproval,done,cancelled"/>
+                    </header>
+                    <sheet>
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                        <group>
+                            <field name="date_from" readonly="state != 'draft'"/>
+                            <field name="date_to" readonly="state != 'draft'"/>
+                            <field name="request_employee_id" readonly="1"/>                    
+                            <field name="first_approval" readonly="1"/>
+                            <field name="second_approval" invisible="1"/>
+                        </group>
+                        <group>
+                            <group>
+                                <field name="all_total"/>
+                            </group>
+                            <group>
+                            </group>
+                            <group>
+                                <group>
+                                    <field name="expatriate_total"/>
+                                    <field name="expatriate_retirement_total"/>
+                                    <field name="total_extra_duty_allowance"/>
+                                    <field name="expatriate_total_60"/>
+                                    <field name="expatriate_retirement_total_60"/>
+                                    <field name="total_extra_duty_allowance_60"/>
+                                </group>
+                            </group>
+                            <group>
+                                <group>
+                                    <field name="local_total"/>
+                                    <field name="local_retirement_total"/>
+                                </group>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Details">
+                                <field name="hr_payslip_approval_details" readonly="state != 'draft'">
+                                    <list editable="bottom" default_order="name">
+                                        <field name="name"/>
+                                        <field name="job_title"/>
+                                        <field name="employee_type"/>
+                                        <field name="contract_type"/>
+                                        <field name="wage"/>
+                                        <field name="monthly_salary"/>
+                                        <field name="annual_retirement"/>
+                                        <field name="monthly_retirement"/>
+                                        <field name="extra_duty_percent"/>
+                                        <field name="monthly_extra_duty_amount" readonly="1" force_save="1"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers" />
+                        <field name="message_ids" widget="mail_thread" />
+                    </div>
+                </form>
+            </field>
+        </record>
+        
+
+        
+
+        <record model="ir.actions.act_window" id="action_view_hr_payslip_approval_tree">
+            <field name="name">Payslip Approval</field>
+            <field name="res_model">hr.payslip.approval</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+
+        <menuitem id="menu_action_view_hr_payslip_approval_tree" name="Payslip Approval" action="action_view_hr_payslip_approval_tree" parent="isy_hr_payroll.menu_hr_pre_payslip" sequence="12"/>
+
+        <menuitem id="menu_hr_payroll_process_root" name="Payroll Request" sequence="7" groups="base.group_user" web_icon="hr_payroll,static/description/icon.png"/>
+
+        <menuitem id="menu_hr_payroll_process_sub_root" name="Payroll Request" parent="isy_hr_payroll.menu_hr_payroll_process_root" sequence="1"/>
+
+
+        <record id="view_hr_payslip_process_request_search" model="ir.ui.view">
+            <field name="name">hr.payslip.process.request.search</field>
+            <field name="model">hr.payslip.process.request</field>
+            <field name="arch" type="xml">
+                <search string="Payslip Approval">
+                    <field name="name" string="Reference Number"/>
+                    <field name="approval_person" string="Approval Person"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="view_hr_payslip_process_request_tree" model="ir.ui.view">
+            <field name="name">hr.payslip.process.request.tree</field>
+            <field name="model">hr.payslip.process.request</field>
+            <field name="arch" type="xml">
+                <list string="Payslip Process Request List" default_order="requested_date desc">
+                    <field name="name"/>
+                    <field name="request_employee_id"/>
+                    <field name="requested_date"/>
+                    <field name="approval_person"/>
+                    <field name="monthly_salary"/>
+                    <field name="is_expat" column_invisible="True"/>
+                    <field name="retirement_salary" />
+                    <field name="total_salary"/>
+                    <field name="state"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_hr_payslip_process_request_form" model="ir.ui.view">
+            <field name="name">hr.payslip.process.request.form</field>
+            <field name="model">hr.payslip.process.request</field>
+            <field name="arch" type="xml">
+                <form string="Payslip Process Request Form">
+                    <header>
+                        <button string="Approve" type="object" class="oe_highlight " name="process_approved" invisible="state != 'waitingforapproval'"/>
+                        <button string="Cancel" type="object" name="cancel_approve" class="oe_highlight" invisible="state in ['draft', 'cancelled','done']"/>
+                        <button string="Reset to Draft" type="object" name="reset_draft" class="btn-danger" invisible="state not in ['done']"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,waitingforapproval,done,cancelled"/>
+                    </header>
+                    <sheet>
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                        <field name="is_expat" invisible="1"/>
+                        <field name="is_donation" invisible='1'/>
+                        <group>
+                            <group>
+                                <field name="request_employee_id" readonly="state != 'draft'" force_save="1" options="{'no_open':True,'no_create':True}"/>
+                                <field name="approval_person" readonly="1" force_save="1" options="{'no_open':True,'no_create':True}"/>
+                            </group>
+                            <group>
+                                <field name="requested_date" readonly="1" force_save="1"/>
+                                <field name="total_salary" readonly="1" force_save="1" invisible="is_expat == False"/>
+                            </group>
+                        </group>
+                        <group>
+                            <group string="Monthly Salary">
+                                <field name="monthly_salary_gty" readonly="1" force_save="1" invisible="is_expat == False"/>
+                                <field name="monthly_salary_isya" readonly="1" force_save="1" invisible="is_expat == False"/>
+                                <field name="monthly_salary" readonly="1" force_save="1"/>
+                                <field name="allowance_utility" invisible="allowance_utility == 0" readonly="1" force_save="1"/>
+                                <field name="total_car" string="Accumulated College Saving" invisible="is_expat ==True"/>
+                                <field name="net_salary" invisible="is_expat ==True"/>
+                            </group>
+                            <group string="Monthly Retirement" invisible="is_expat == False">
+                                <field name="retirement_salary_gty" readonly="1" force_save="1" invisible="is_expat == False"/>
+                                <field name="retirement_salary_isya" readonly="1" force_save="1" invisible="is_expat == False"/>
+                                <field name="retirement_salary" readonly="1" force_save="1"/>
+                            </group>
+                        </group>
+                        <group invisible="is_expat == False">
+                                <field name="total_school_trip_adjustment" readonly="1" force_save="1"/>
+                                <field name="total_other_adjustment" readonly="1" force_save="1"/>
+                                <field name="total_tuition_fee_adjustment" readonly="1" force_save="1"/>
+                        </group>
+                        <field name='is_after_lastday' invisible='1'/>
+                        <group>
+                            <h2><field name="msg_validation" readonly="1" style="color:red ! important;"/></h2>
+
+                        </group>
+                        <notebook>
+                            <page string="Cash Allocation Requests">
+                                <p invisible="is_expat == False"><b>
+                                    Cash Allocations and Donation to the Chinthe Fund - Service Learning Organizations: <u><a target="_blank" href="https://isyedu.org/support-isy/isy-partner-projects/">ISY Partner Projects</a></u>
+                                </b></p>
+                                <field name="cash_allocation_requests" >
+                                    <list editable="bottom" create="false">
+                                        <field name="name" readonly="1" force_save="1" column_invisible="True" />
+                                        <field name="name_url" widget='html' width="30%"/>
+                                        <field name="amount" width="10%" readonly="parent.state != 'draft'"/>
+                                        <field name="note" width="15%"/>
+                                        <field name="attachmet_1_name" column_invisible="True" />
+                                        <field name="attachment_1" widget="binary" filename="attachmet_1_name" width="10%"/>
+                                        <field name="attachmet_2_name" column_invisible="True" />
+                                        <field name="attachment_2" widget="binary" filename="attachmet_2_name" width="10%"/>
+                                    </list>
+                                    <form>
+                                        <group>
+                                            <group>
+                                                <field name="name_url" />
+                                                <field name="amount"/>
+                                                <field name="note"/>
+                                            </group>
+                                            <group>
+                                                <field name="attachmet_1_name" invisible="1"/>
+                                                <field name="attachment_1" widget="binary" filename="attachmet_1_name"/>
+                                                <field name="attachmet_2_name" invisible="1"/>
+                                                <field name="attachment_2" widget="binary" filename="attachmet_2_name"/>
+                                           </group>
+                                        </group>
+                                    </form>
+                                </field>
+                            </page>
+                            <page string="Adjustment Request" invisible="is_expat == False">
+                                <field name="deduction_details" readonly="state != 'draft'">
+                                    <list editable="bottom" create="false">
+                                        <field name="employee_id"/>
+                                        <field name="deduction_type"/>
+                                        <field name="amount"/>
+                                        <field name="attachmet_1_name" column_invisible="True"/>
+                                        <field name="attachment_1" widget="binary" filename="attachmet_1_name"/>
+                                        <field name="attachmet_2_name" column_invisible="True"/>
+                                        <field name="attachment_2" widget="binary" filename="attachmet_2_name"/>
+                                    </list>
+                                </field>
+
+                               <group string="Note">
+                                <field name="note" nolabel="1"/>
+                               </group>
+                            </page>
+                            <page string="Bank Details" invisible="is_expat == False">
+                                <field name="bank_details" widget="one2many" colspan="4" nolabel="1" readonly="state != 'draft'">
+                                    <list>
+                                        <field name="account_type"/>
+                                        <field name="behalf_of"/>
+                                        <field name="name"/>
+                                        <field name="account_number"/>
+                                        <field name="bank_name"/>
+                                        <field name="routing"/>
+                                        <field name="name_address"/>
+                                        <field name="name_bank_address"/>
+                                        <field name="special_instruction"/>
+                                        <field name="other"/>
+                                        <field name="notes"/>
+                                        <field name="attachmet_1_name" column_invisible="True"/>
+                                        <field name="attachment_1" widget="binary" filename="attachmet_1_name"/>
+                                        <field name="attachmet_2_name" column_invisible="True"/>
+                                        <field name="attachment_2" widget="binary" filename="attachmet_2_name"/>
+                                    </list>
+                                    <form>
+                                        <group cols="2">
+                                            <field name="account_type"/>
+                                            <field name="behalf_of"/>
+                                            <field name="name"/>
+                                            <field name="account_number"/>
+                                            <field name="bank_name"/>
+                                            <field name="routing"/>
+                                            <field name="name_address"/>
+                                            <field name="name_bank_address"/>
+                                            <field name="special_instruction"/>
+                                            <field name="other"/>
+                                            <field name="notes"/>
+                                            <field name="attachmet_1_name" invisible="1"/>
+                                            <field name="attachment_1" widget="binary" filename="attachmet_1_name"/>
+                                            <field name="attachmet_2_name" invisible="1"/>
+                                            <field name="attachment_2" widget="binary" filename="attachmet_2_name"/>
+                                        </group>
+                                    </form>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="o_attachment_preview"/>
+                    <chatter reload_on_post="True" reload_on_attachment="True"/>
+                    <!-- <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers" />
+                        <field name="message_ids" widget="mail_thread" />
+                    </div> -->
+                </form>
+            </field>
+        </record>
+
+        <record id="view_hr_payslip_process_request_form_readonly_inherit" model="ir.ui.view">
+            <field name="name">hr.payslip.process.request.tree</field>
+            <field name="model">hr.payslip.process.request</field>
+            <field name="inherit_id" ref="isy_hr_payroll.view_hr_payslip_process_request_form" />
+            <field name="arch" type="xml">
+                <field name="request_employee_id" position="attributes">
+                    <attribute name="readonly">False</attribute>
+                </field>
+                <!-- <xpath expr="//field[@name='request_employee_id']" position="attributes">
+                    <attribute name="groups">isy_hr_payroll.group_isy_payslip_process_modify_requestor</attribute>
+                </xpath> -->
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="action_view_hr_payslip_process_request_tree">
+            <field name="name">Payroll Adjustments</field>
+            <field name="res_model">hr.payslip.process.request</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <menuitem id="menu_hr_payslip_process_request" action="isy_hr_payroll.action_view_hr_payslip_process_request_tree" name="Payroll Adjustments" parent="isy_hr_payroll.menu_hr_payroll_process_sub_root"/>
+
+        <record id="action_website_payslip_process_request_portal" model="ir.actions.act_url">
+            <field name="name">Payslip Adjustments</field>
+            <field name="type">ir.actions.act_url</field>
+            <field name="target">self</field>
+            <field name="url">/my/home</field>
+        </record>
+
+        <menuitem action="action_website_payslip_process_request_portal" name="Payroll Adjustments" id="menu_payslip_process_request_portal" groups="base.group_portal" sequence="2"/>
+
+
+        <record id="view_hr_employee_bank_report_tree_search" model="ir.ui.view">
+            <field name="name">hr.employee.bank.report.tree</field>
+            <field name="model">hr.employee.bank.report</field>
+            <field name="arch" type="xml">
+                <search string="Employee Bank Report">
+                    <field name="employee_id" string="Employee"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="view_hr_employee_bank_report_tree" model="ir.ui.view">
+            <field name="name">hr.employee.bank.report.tree</field>
+            <field name="model">hr.employee.bank.report</field>
+            <field name="arch" type="xml">
+                <list create="false" string="Employee Bank Report" default_order='time_of_entry desc'>
+                    <field name="employee_id"/>
+                    <field name="account_type"/>
+                    <field name="behalf_of"/>
+                    <field name="name"/>
+                    <field name="account_number"/>
+                    <field name="bank_name"/>
+                    <field name="routing"/>
+                    <field name="name_address"/>
+                    <field name="name_bank_address"/>
+                    <field name="special_instruction"/>
+                    <field name="other"/>
+                    <field name="notes"/>
+                    <field name="time_of_entry"/>
+                    <field name="attachmet_1_name" column_invisible="True"/>
+                    <field name="attachment_1" widget="binary" filename="attachmet_1_name"/>
+                    <field name="attachmet_2_name" column_invisible="True"/>
+                    <field name="attachment_2" widget="binary" filename="attachmet_2_name"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_hr_employee_bank_report_form" model="ir.ui.view">
+            <field name="name">hr.employee.bank.report.form</field>
+            <field name="model">hr.employee.bank.report</field>
+            <field name="arch" type="xml">
+                <form create="false" >
+                    <sheet>
+                        <group cols="2">
+                            <field name="account_type"/>
+                            <field name="behalf_of"/>
+                            <field name="name"/>
+                            <field name="account_number"/>
+                            <field name="bank_name"/>
+                            <field name="routing"/>
+                            <field name="name_address"/>
+                            <field name="name_bank_address"/>
+                            <field name="special_instruction"/>
+                            <field name="other"/>
+                            <field name="notes"/>
+                            <field name="attachmet_1_name" invisible="1"/>
+                            <field name="attachment_1" widget="binary" filename="attachmet_1_name"/>
+                            <field name="attachmet_2_name" invisible="1"/>
+                            <field name="attachment_2" widget="binary" filename="attachmet_2_name"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="action_view_hr_employee_bank_report_tree">
+            <field name="name">Employee Bank Report</field>
+            <field name="res_model">hr.employee.bank.report</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <menuitem id="menu_hr_payroll_process_sub_reporting_root" name="Reporting" parent="isy_hr_payroll.menu_hr_payroll_process_root" groups="hr_payroll.group_hr_payroll_manager" sequence="2"/>
+
+        <menuitem id="menu_action_view_hr_employee_bank_report_tree" action="isy_hr_payroll.action_view_hr_employee_bank_report_tree" name="Employee Bank Report" parent="isy_hr_payroll.menu_hr_payroll_process_sub_reporting_root"/>
+
+        <record id="mt_isy_hr_contract_view_form_inherit" model="ir.ui.view">
+            <field name="name">HR Version ISY fields</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//page[@name='payroll_information']//div[@name='wage']" position="after">
+                    <field name="total_wages"/>
+                </xpath>
+                <xpath expr="//page[@name='payroll_information']//group[@name='contract']" position="after">
+                    <group string="Tax Calculation" name="isy_tax_calculation">
+                        <field name="home_allw"/>
+                        <field name="other_allw"/>
+                        <field name="total_allw" readonly="1"/>
+                        <field name="basic_relief" readonly="1"/>
+                        <field name="pension_allw"/>
+                        <field name="lifeinsurance_allw"/>
+                        <field name="otherlaw_allw"/>
+                        <field name="total_relief" readonly="1"/>
+                        <field name="taxable_amount" readonly="1"/>
+                        <field name="yearly_income_tax" readonly="1"/>
+                        <field name="x_studio_income_tax" readonly="1"/>
+                        <field name="remark_fortax"/>
+                    </group>
+                    <group string="Payslip Approval" name="isy_payslip_approval">
+                        <field name="extra_duty_allw"/>
+                        <field name="unpaid_retirement"/>
+                    </group>
+                    <group string="Donation To" name="isy_donation">
+                        <field name="donation_uws"/>
+                        <field name="donation_yas"/>
+                        <field name="donation_clc"/>
+                        <field name="donation_chinthe"/>
+                        <field name="gala_usd"/>
+                        <field name="earthquake"/>
+                    </group>
+                    <group string="Savings" name="isy_savings">
+                        <field name="savings_for_education"/>
+                    </group>
+                </xpath>
+            </field>
+        </record>
+        <record id="mt_isy_hr_contract_view_form_inherit_non_readonly" model="ir.ui.view">
+            <field name="name">hr.employee.wage.groups</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//page[@name='payroll_information']//field[@name='wage']" position="attributes">
+                    <attribute name="groups">isy_hr_payroll.group_isy_annual_salary_modify</attribute>
+                </xpath>
+            </field>
+        </record>
+        <record id="hr_payroll_structure_type_view_form_inherit" model="ir.ui.view">
+            <field name="name">hr_payroll_structure_type_view_form_inherit</field>
+            <field name="model">hr.payroll.structure.type</field>
+            <field name="inherit_id" ref="hr_payroll.hr_payroll_structure_type_view_form"/>
+            <field name="arch" type="xml">
+                <field name="country_id" position="after">
+                    <field name="company_id"/>
+                </field>
+                <field name="default_struct_id" position="replace">
+                    <field name="default_struct_id" domain="[('company_id', '=', company_id), ('id', 'in', struct_ids_topay)]"/>
+                </field>
+                <xpath expr="//group" position="after">
+                    <notebook>
+                        <page string='Salary Structure To Pay'>
+                            <field name="struct_ids_topay" domain="[('company_id', '=', company_id)]">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="rule_ids_topay"/>
+                                  </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </xpath>
+                <div name="button_box" position='attributes'>
+                <attribute name='invisible'>1</attribute> 
+                </div>
+            </field>
+        </record>
+
+        <record id="hr_payroll_structure_view_form_inherit" model="ir.ui.view">
+            <field name="name">hr_payroll_structure_view_form_inherit</field>
+            <field name="model">hr.payroll.structure</field>
+            <field name="inherit_id" ref="hr_payroll.view_hr_employee_grade_form"/>
+            <field name="arch" type="xml">
+                <field name="type_id" position="before">
+                    <field name="company_id" groups="base.group_multi_company"/>
+                </field>
+                <field name="type_id" position="attributes">
+                    <attribute name="domain">[('company_id', '=', company_id)]</attribute>
+                </field>
+                <page name="salary_rules" position='before'>
+                    <page name='salary_rules_topay' string="Salary Rules To Pay">
+                        <field name="rule_ids_topay" readonly="id == False" domain="[('company_id', '=', company_id)]">
+                         <list>
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="category_id"/>
+                            <field name="sequence" invisible="1"/>
+                            <field name="partner_id"/>
+                         </list>
+                      </field>
+                    </page>
+                </page>
+            </field>
+        </record>
+    </data>
+</odoo>

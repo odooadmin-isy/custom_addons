@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="module_category_isy_purchase" model="ir.module.category">
+        <field name="name">ISY Purchase</field>
+        <field name="sequence">52</field>
+    </record>
+    <data noupdate="0">
+        <!-- Privileges -->
+        <record id="privilege_cancel" model="res.groups.privilege">
+            <field name="name">Po and Advanced Expenses Cancel</field>
+            <field name="sequence">51</field>
+            <field name="category_id" ref="module_category_isy_purchase"/>
+        </record>
+
+        <record id="privilege_po_first_checker" model="res.groups.privilege">
+            <field name="name">PO First Checker</field>
+            <field name="sequence">52</field>
+            <field name="category_id" ref="module_category_isy_purchase"/>
+        </record>
+        <record id="privilege_po_checker" model="res.groups.privilege">
+            <field name="name">PO Checker</field>
+            <field name="sequence">53</field>
+            <field name="category_id" ref="module_category_isy_purchase"/>
+        </record>
+        <record id="privilege_po_approver" model="res.groups.privilege">
+            <field name="name">PO Approver</field>
+            <field name="sequence">54</field>
+            <field name="category_id" ref="module_category_isy_purchase"/>
+        </record>
+        <record id="privilege_po_special_approver" model="res.groups.privilege">
+            <field name="name">PO Special Approver</field>
+            <field name="sequence">55</field>
+            <field name="category_id" ref="module_category_isy_purchase"/>
+        </record>
+
+        <!-- Groups -->
+        <record id="group_po_cancel_user" model="res.groups">
+            <field name="name">PO and Advanced Expenses Cancel</field>
+            <field name="privilege_id" ref="privilege_cancel"/>
+        </record>
+        <record id="group_po_first_checker" model="res.groups">
+            <field name="name">PO First Checker</field>
+            <field name="privilege_id" ref="privilege_po_first_checker"/>
+        </record>
+        <record id="group_po_checker" model="res.groups">
+            <field name="name">PO Checker</field>
+            <field name="privilege_id" ref="privilege_po_checker"/>
+        </record>
+        <record id="group_po_approver" model="res.groups">
+            <field name="name">PO Approver</field>
+            <field name="privilege_id" ref="privilege_po_approver"/>
+        </record>
+        <record id="group_po_special_approver" model="res.groups">
+            <field name="name">PO Special Approver</field>
+            <field name="privilege_id" ref="privilege_po_special_approver"/>
+        </record>
+    </data>
+</odoo>

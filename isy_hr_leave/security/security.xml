@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="module_category_isy_hr_leave" model="ir.module.category">
+        <field name="name">ISY HR Leave</field>
+        <field name="sequence">51</field>
+    </record>
+    <data noupdate="0">
+        <!-- Privileges -->
+        <record id="privilege_isy_leave_validation" model="res.groups.privilege">
+            <field name="name">Leave Validation</field>
+            <field name="sequence">51</field>
+            <field name="category_id" ref="module_category_isy_hr_leave"/>
+        </record>
+        <!-- Groups -->
+        <record id="group_isy_leave_validation" model="res.groups">
+            <field name="name">Leave Validation</field>
+            <field name="privilege_id" ref="privilege_isy_leave_validation"/>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="web_widget_timepicker.TimePickerField">
+        <span t-if="props.readonly" t-esc="formattedValue"/>
+        <TimePicker
+            t-else=""
+            value="timeValue"
+            minutesRounding="minutesRounding"
+            onChange.bind="onTimeChange"
+            onInvalid.bind="onInvalid"
+            inputCssClass="'o_input'"
+        />
+    </t>
+</templates>

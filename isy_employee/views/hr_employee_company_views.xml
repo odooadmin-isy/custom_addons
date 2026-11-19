@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Odoo 17 left this action unfiltered. Odoo 19 limits it to the
+         selected company, so GTY employees disappear when ISYA is selected.
+         Keep one employee record and show it in every selected company. -->
+    <record id="hr.open_view_employee_list_my" model="ir.actions.act_window">
+        <field name="domain">[]</field>
+        <field name="context">{'chat_icon': True}</field>
+    </record>
+</odoo>

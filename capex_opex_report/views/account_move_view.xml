@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_move_form_inherit_capex" model="ir.ui.view">
+        <field name="name">view_move_form_inherit_capex</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@id='aml_tab']/field[@name='line_ids']/list/field[@name='account_id']" position="after">
+                <field name="workinprocess" column_invisible="True"/>
+                <field name="capex_group_id"
+                    column_invisible="parent.move_type in ('out_invoice', 'out_refund', 'out_receipt')"
+                    required="workinprocess"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_account_form_inherit2" model="ir.ui.view">
+        <field name="name">view_account_form_inherit2</field>
+        <field name="model">account.account</field>
+        <field name="inherit_id" ref="account.view_account_form"/>
+        <field name="arch" type="xml">
+            <field name="account_type" position="after">
+                <field name="workinprocess"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="purchase_order_form_Inherit" model="ir.ui.view">
+        <field name="name">purchase.order.form.isy</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/group/group/field[@name='partner_id']" position="after">
+                <field name="capex_group_required" invisible="1"/>
+                <field name="capex_group_id"
+                    domain="[('name', 'not ilike', 'enrollment income'), ('name', 'not ilike', 'application fee')]"
+                    required="capex_group_required"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

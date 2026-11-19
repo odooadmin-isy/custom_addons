@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_isy_ticketing_config_form_book_donation" model="ir.ui.view">
+        <field name="name">isy.ticketing.config.form.book.donation</field>
+        <field name="model">isy.ticketing.config</field>
+        <field name="inherit_id" ref="isy_ticketing.view_isy_ticketing_config_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='communication_url']" position="after">
+                <field name="book_donation_url"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,151 @@
+.isy_login,
+.isy_login #wrapwrap,
+.isy_login #wrapwrap > main {
+    height: 100%;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.isy-login {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    width: 100%;
+    background-color: #f8f9fa;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.isy-login .container {
+    position: relative;
+    z-index: 1;
+}
+
+.isy-login .o_database_list,
+.isy-login .o_database_list.card,
+.isy-login .o_database_list .card-body {
+    background-color: rgba(255, 255, 255, 0.7) !important;
+}
+
+.isy-login .o_database_list {
+    width: min(90vw, 22rem);
+    height: auto;
+}
+
+.isy-login .o_database_list .card-body {
+    padding-top: 8vh;
+    padding-bottom: 8vh;
+    padding-left: 3rem;
+    padding-right: 3rem;
+}
+
+.isy-login .o_user_switch,
+.isy-login .o_user_switch_btn {
+    display: none !important;
+}
+
+.isy-login .oe_login_form,
+.isy-login .oe_login_form.d-none {
+    display: block !important;
+}
+
+.isy-login .oe_login_form .form-control {
+    background-color: transparent;
+    border: none;
+    border-bottom: 1px solid #d9d9d9;
+    border-radius: 0;
+    box-shadow: none;
+    padding-left: 0;
+    padding-right: 0;
+    text-align: center;
+}
+
+.isy-login .oe_login_form .form-control::placeholder {
+    text-align: center;
+}
+
+.isy-login .oe_login_form .form-control:focus {
+    background-color: transparent;
+    border-bottom-color: #c9a227;
+    box-shadow: none;
+    outline: none;
+}
+
+.isy-login .oe_login_form .input-group {
+    flex-wrap: nowrap;
+    position: relative;
+}
+
+.isy-login .oe_login_form .input-group .form-control {
+    border-right: none;
+}
+
+.isy-login .oe_login_form .o_show_password {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: #6c757d;
+}
+
+.isy-login .oe_login_form .input-group:focus-within .o_show_password {
+    border: none !important;
+}
+
+.isy-login .o_caps_lock_warning > .d-flex {
+    display: none;
+}
+
+.isy-login .o_caps_lock_warning .btn-link {
+    padding-left: 0;
+    margin-top: 0.15rem;
+    margin-bottom: 0.25rem;
+    text-align: left;
+}
+
+.isy-login .oe_login_buttons {
+    padding-top: 1.75rem;
+}
+
+.isy-login .oe_login_buttons .btn-primary {
+    background-color: #e6e6e6;
+    border-color: #d9d9d9;
+    color: #111;
+    font-weight: 600;
+}
+
+.isy-login .oe_login_buttons .btn-primary:hover,
+.isy-login .oe_login_buttons .btn-primary:focus {
+    background-color: #d4d4d4;
+    border-color: #c8c8c8;
+    color: #111;
+}
+
+.isy-login .o_login_auth .list-group-item {
+    background: #fff;
+    border: 1px solid #eadfb8;
+    color: #111;
+}
+
+.isy-login .oe_login_form .form-label,
+.isy-login .oe_login_form .col-form-label,
+.isy-login .field-login label {
+    display: none !important;
+}
+
+.isy-login .passkey_login_link {
+    display: none !important;
+}
+
+.isy-login .o_login_auth .list-group-item:hover,
+.isy-login .o_login_auth .list-group-item:focus {
+    background: #f7f4ec;
+    color: #111;
+}

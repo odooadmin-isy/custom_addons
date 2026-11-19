@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Clinic Request Tree -->
+        <record model="ir.ui.view" id="isy_clinic_request_calendar">
+            <field name="name">Clinic Request Calendar</field>
+            <field name="model">isy.clinic.request</field>
+            <field name="arch" type="xml">
+                <calendar color="display_name" date_start="date_from_to_show" date_stop="date_to_toshow" string="Clinic Request">
+                    <field name="name"/>
+                    <field name="subject"/>
+                    <field name="assign_person_id"/>
+                    <field name="request_person"/>
+                    <field name="event_date"/>
+                    <field name="state"/>
+                </calendar>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="isy_clinic_request_tree">
+            <field name="name">ISY Clinic Tree</field>
+            <field name="model">isy.clinic.request</field>
+            <field name="arch" type="xml">
+                <list default_order='name desc'>
+                    <field name="name"/>
+                    <field name="subject"/>
+                    <field name="assign_person_id"/>
+                    <field name="request_person"/>
+                    <field name="request_person_email"/>
+                    <field name="event_date"/>
+                    <field name="state"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Clinic Request Form -->
+        <record model="ir.ui.view" id="isy_clinic_request_form">
+            <field name="name">ISY Clinic Form</field>
+            <field name="model">isy.clinic.request</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button string="Confirm" groups="isy_ticketing.group_clinic_user" type="object" class="oe_highlight" name="confirm_request" invisible="state not in ('request_for_confirmation')"/>
+                        <button string="Approve" groups="isy_ticketing.group_clinic_manager" type="object" class="oe_highlight" name="approve_request" invisible="state not in ('request_for_approval')"/>
+                        <button string="Reject" groups="isy_ticketing.group_clinic_user" type="object" class="oe_highlight" name="reject_request" invisible="state not in ('request_for_confirmation','request_for_approval')"/>
+                        <button string="Done" type="object" class="oe_highlight" name="done_request" groups="isy_ticketing.group_clinic_requestor" invisible="state != 'approved'"/>
+                        <button string="Cancel" type="object" class="oe_highlight" name="request_cancelled" invisible="state not in ('request_for_confirmation','request_for_approval','approved')" groups="isy_ticketing.group_clinic_user,isy_ticketing.group_clinic_manager"/>
+                    
+                        <field name="state" widget="statusbar" statusbar_visible="draft,request_for_confirmation,request_for_approval,approved,rejected,done,cancelled"/>
+
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h3>
+                                <field name="name" readonly="1"/>
+                            </h3>
+                        </div>
+                        <group cols="2">
+                            <field name="subject" required='1' readonly="state == 'done'"/>
+                            <field name="event_date" required="1" readonly="state != 'draft'"/>
+                            <label for="start_time" string="Start Time"></label>
+                            <div><field name="start_time" required="1" widget="float_time" options="{'round_off': True}" class="oe_inline" readonly="state != 'draft'"/><span style='color:#9e9ead' class="oe_edit_only"> [ HH:MM:SS and 24 hrs format ]</span></div>
+                            <label for="end_time" string="End Time"></label>
+                            <div><field name="end_time" required="1" widget="float_time" options="{'round_off': True}" class="oe_inline" readonly="state != 'draft'"/><span style='color:#9e9ead' class="oe_edit_only"> [ HH:MM:SS and 24 hrs format ]</span></div>
+                            <field name="location_id" required="1" readonly="state != 'draft'"/>
+                            <field name="request_date" readonly="1"/>
+                            <field name="request_person" readonly="1"/>
+                            <field name="request_person_email" readonly="1"/>
+                            <field name="assign_person_id" readonly="state != 'draft'"/>
+                            <field name="first_approver_id"/>
+                            <field name="second_approver_id"/>    
+                            <field name="attachment_1_filename" invisible="1"/>
+                            <field name="attachment_1" filename="attachment_1_filename" string="Attachment 1" widget="binary" />
+                            <field name="attachment_2_filename" invisible="1"/>
+                            <field name="attachment_2" filename="attachment_2_filename" string="Attachment 2" widget="binary" />
+                            <field name="attachment_3_filename" invisible="1"/>
+                            <field name="attachment_3" filename="attachment_3_filename" string="Attachment 3" widget="binary" />
+                        </group>
+                        <notebook>
+                            <page string="Note">
+                                <field name="special_note" readonly="state == 'done'" placeholder="Special note which translate request from body by responsible person"/>
+                            </page>
+                            <page string="Cancellation Reason" groups="isy_ticketing.group_clinic_user,isy_ticketing.group_clinic_manager">
+                                <field name="cancellation_reason" placeholder="Cancellation Reason" readonly="state == 'draft'"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <!-- Clinic Request Action -->
+        <record model="ir.actions.act_window" id="menu_isy_clinic_request_action">
+            <field name="name">Clinic Requests</field>
+            <field name="res_model">isy.clinic.request</field>
+            <field name="view_mode">list,form,calendar</field>
+            <field name="context">{}</field>
+            <field name="domain">[]</field>
+        </record>
+
+        <!-- Clinic Request Menu --> 
+        <menuitem
+            name="Clinic Requests"
+            id="isy_ticketing.menu_clinic_request"
+            parent="isy_ticketing.menu_requests"
+            action="isy_ticketing.menu_isy_clinic_request_action"
+            sequence="10"/>
+    </data>
+</odoo>

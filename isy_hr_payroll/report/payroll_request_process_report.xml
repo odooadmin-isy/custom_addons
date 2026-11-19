@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Paper format: NOT default, otherwise it applies to every report in the database -->
+    <record id="paperformat_hr_payslip_process_request_report_pdf" model="report.paperformat">
+        <field name="name">Payroll Adjustment Report (A4 Landscape)</field>
+        <field name="default" eval="False"/>
+        <field name="format">A4</field>
+        <field name="page_height">0</field>
+        <field name="page_width">0</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">30</field>
+        <field name="margin_bottom">15</field>
+        <field name="margin_left">5</field>
+        <field name="margin_right">5</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">20</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="hr_payslip_process_request_report_pdf" model="ir.actions.report">
+        <field name="name">Payroll Adjustment Report - PDF</field>
+        <field name="model">hr.payslip.process.request</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">isy_hr_payroll.hr_payslip_process_request_report_pdf_view</field>
+        <field name="report_file">isy_hr_payroll.hr_payslip_process_request_report_pdf_view</field>
+        <field name="paperformat_id" ref="paperformat_hr_payslip_process_request_report_pdf"/>
+        <field name="binding_model_id" ref="model_hr_payslip_process_request"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="hr_payslip_process_request_report_pdf_view">
+        <t t-call="web.html_container">
+
+            <!-- Header: one per report, repeated on every page -->
+            <div class="header" style="font-family: Helvetica, Arial, sans-serif !important;">
+                <h2 class="text-center pb-2" style="border-bottom: 2px solid black; font-family: Helvetica, Arial, sans-serif !important;">Payroll Adjustment Report</h2>
+            </div>
+
+            <t t-set="cash_types" t-value="{
+                'gala_usd': 'Amount in USD to pay for ISY Gala Ticket(s)',
+                'earthquake': 'Donation for Earthquake Relief',
+                'savings_for_education': 'College Education Saving Program Deduction',
+                'donation_chinthe': 'Donation to the Chinthe Fund',
+                'donation_uws': 'United World Schools Project (UWS)',
+                'donation_clc': 'Care to the Least Center (CLC)',
+                'donation_yas': 'Yangon Animal Shelter',
+                'local_bank_$': 'Deposit into Local Bank (USD account)',
+                'local_bank_mmk': 'Amount in USD to be deposited into Kyat bank account',
+                'local_bank_ks': 'Amount in USD to be converted into Kyat cash',
+                'cash_usd': 'Amount in USD to be paid in USD cash',
+                '401_k': '401K Allocation',
+                'petty_cash_$': 'Petty Cash $',
+                'overseas_bank': 'Overseas Bank',
+            }"/>
+            <t t-set="deduction_types" t-value="{
+                'school_trip': 'School Trip',
+                'tuition_fee': 'Tuition Fee',
+                'other': 'Other',
+            }"/>
+
+            <!-- One article per record: Odoo needs these data-oe-* attributes to render it -->
+            <t t-foreach="docs" t-as="doc">
+                <div class="article"
+                     t-att-data-oe-model="doc._name"
+                     t-att-data-oe-id="doc.id"
+                     t-att-data-oe-lang="doc.env.context.get('lang')"
+                     style="font-family: Helvetica, Arial, sans-serif !important;">
+                    <!-- Force a system font. The Lato web font loads with empty glyphs in
+                         wkhtmltopdf on this machine, which makes text invisible. The style must
+                         sit inside div.article: Odoo drops anything outside it from the PDF body. -->
+                    <style>
+                        .article, .article * {
+                            font-family: Helvetica, Arial, sans-serif !important;
+                        }
+                    </style>
+                    <div class="page" style="font-family: Helvetica, Arial, sans-serif !important;">
+
+                        <h3 t-field="doc.name"/>
+
+                        <table class="table table-sm table-bordered w-100">
+                            <tbody>
+                                <tr>
+                                    <td style="width: 25%;">Requested By</td>
+                                    <td><span t-field="doc.request_employee_id"/></td>
+                                </tr>
+                                <tr>
+                                    <td>Approval Person</td>
+                                    <td><span t-field="doc.approval_person"/></td>
+                                </tr>
+                                <tr>
+                                    <td>Create Date</td>
+                                    <td><span t-field="doc.create_date"/></td>
+                                </tr>
+                                <tr>
+                                    <td>Additional Note</td>
+                                    <td><span t-field="doc.note"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h4 class="text-center">Current Cash Allocation Requests</h4>
+                        <table class="table table-sm table-bordered w-100">
+                            <thead>
+                                <tr>
+                                    <th class="text-start" style="width: 5%;">#</th>
+                                    <th class="text-start" style="width: 45%;">Type</th>
+                                    <th class="text-end" style="width: 15%;">Amount</th>
+                                    <th class="text-start" style="width: 35%;">Note</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="doc.cash_allocation_requests" t-as="line">
+                                    <td><span t-out="line_index + 1"/></td>
+                                    <td><span t-out="cash_types.get(line.name, line.name or '')"/></td>
+                                    <td class="text-end"><span t-field="line.amount"/></td>
+                                    <td><span t-field="line.note"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div style="page-break-before: always;"/>
+
+                        <h4 class="text-center">Adjustment Request</h4>
+                        <table class="table table-sm table-bordered w-100">
+                            <thead>
+                                <tr>
+                                    <th class="text-start" style="width: 5%;">#</th>
+                                    <th class="text-start" style="width: 65%;">Type</th>
+                                    <th class="text-end" style="width: 30%;">Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="doc.deduction_details" t-as="line">
+                                    <td><span t-out="line_index + 1"/></td>
+                                    <td><span t-out="deduction_types.get(line.deduction_type, line.deduction_type or '')"/></td>
+                                    <td class="text-end"><span t-field="line.amount"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h4 class="text-center">Bank Details</h4>
+                        <table class="table table-sm table-bordered w-100" style="font-size: 11px; table-layout: fixed; word-wrap: break-word;">
+                            <thead>
+                                <tr>
+                                    <th style="width: 3%;">#</th>
+                                    <th style="width: 8%;">Account Type</th>
+                                    <th style="width: 8%;">Behalf of</th>
+                                    <th style="width: 9%;">Beneficiary Name</th>
+                                    <th style="width: 9%;">Account Number</th>
+                                    <th style="width: 9%;">Bank Name</th>
+                                    <th style="width: 8%;">Routing/SWIFT/BIC</th>
+                                    <th style="width: 10%;">Beneficiary Address</th>
+                                    <th style="width: 10%;">Beneficiary Bank Address</th>
+                                    <th style="width: 9%;">Special Instruction</th>
+                                    <th style="width: 7%;">Other</th>
+                                    <th style="width: 10%;">Notes and Instruction</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="doc.bank_details" t-as="line">
+                                    <td><span t-out="line_index + 1"/></td>
+                                    <td><span t-field="line.account_type"/></td>
+                                    <td><span t-field="line.behalf_of"/></td>
+                                    <td><span t-field="line.name"/></td>
+                                    <td><span t-field="line.account_number"/></td>
+                                    <td><span t-field="line.bank_name"/></td>
+                                    <td><span t-field="line.routing"/></td>
+                                    <td><span t-field="line.name_address"/></td>
+                                    <td><span t-field="line.name_bank_address"/></td>
+                                    <td><span t-field="line.special_instruction"/></td>
+                                    <td><span t-field="line.other"/></td>
+                                    <td><span t-field="line.notes"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                    </div>
+                </div>
+            </t>
+
+            <!-- Footer: one per report, repeated on every page -->
+            <div class="footer" style="font-family: Helvetica, Arial, sans-serif !important;">
+                <div class="text-end pt-1" style="border-top: 1px solid black; font-family: Helvetica, Arial, sans-serif !important;">
+                    Page: <span class="page"/> / <span class="topage"/>
+                </div>
+            </div>
+
+        </t>
+    </template>
+
+</odoo>

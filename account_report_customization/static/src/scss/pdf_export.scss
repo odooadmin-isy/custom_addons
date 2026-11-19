@@ -1,0 +1,38 @@
+.o_content {
+    header.o_isy_pdf_header {
+        background: none;
+        background-color: transparent;
+        text-align: left;
+
+        .o_isy_pdf_title h1 {
+            font-size: 27px;
+            margin: 0 0 8px;
+            text-align: left;
+        }
+
+        .o_isy_company_information {
+            text-align: left;
+            padding-left: 5px;
+        }
+    }
+
+    .o_table > tbody {
+        tr.o_line_level_0 {
+            text-transform: uppercase;
+            border-bottom: 3px solid #000;
+            background-color: transparent;
+            color: #000;
+        }
+
+        td.o_line_name_level,
+        td.o_cell_td {
+            font-weight: bold;
+            font-size: 12px;
+            color: #000;
+        }
+    }
+
+    .o_line_cell_value_number {
+        font-weight: bold;
+    }
+}

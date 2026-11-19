@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Card Topup/Deduction Search -->
+        <record model="ir.ui.view" id="isy_card_topup_deduction_search">
+            <field name="name">ISY Card Topup/Deduction Search</field>
+            <field name="model">isy.card.topup.deduction</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="ptype" string="Payment Type"/>
+                    <filter string="Created Date" name="group_created_date" context="{'group_by': 'create_date'}"/>
+                </search>
+            </field>
+        </record>
+
+        <!-- Card Topup/Deduction Tree -->
+        <record model="ir.ui.view" id="isy_card_topup_deduction_tree">
+            <field name="name">ISY Card Topup/Deduction Tree</field>
+            <field name="model">isy.card.topup.deduction</field>
+            <field name="arch" type="xml">
+                <list default_order='create_date desc' decoration-info="state == 'draft'">
+                    <field name="partner_id"/>
+                    <field name="barcode"/>
+                    <field name="usage_type"/>
+                    <field name="ptype"/>
+                    <field name="amount"/>
+                    <field name="date"/>
+                    <field name="state"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Card Topup Form -->
+        <record model="ir.ui.view" id="isy_card_topup_deduction_form">
+            <field name="name">ISY Card Topup/Deduction Form</field>
+            <field name="model">isy.card.topup.deduction</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button name="action_topup"
+                                string="Top Up"
+                                type="object"
+                                class="btn-primary"
+                                invisible="usage_type != 'topup' or state != 'draft'"/>
+
+                        <button name="action_deduction"
+                                string="Deduction"
+                                type="object"
+                                class="btn-primary"
+                                invisible="usage_type != 'deduction' or state != 'draft'"/>
+
+                        <button name="action_cancel"
+                                string="Cancel"
+                                type="object"
+                                class="btn-danger"
+                                invisible="state != 'draft'"/>
+                        <field name="state" widget="statusbar"/>
+                    </header>
+
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="barcode" readonly="state not in ('draft')"/>
+                                <field name="partner_id" force_save="1"/>
+                                <field name="usage_type" readonly="1" force_save="1"/>
+                                <field name="ptype" readonly="state not in ('draft')"/>
+                                <field name="amount" readonly="state not in ('draft')"/>
+                                <field name="state" invisible="1"/>
+                            </group>
+                        </group>
+                    </sheet>
+
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <!-- Card Topup Action -->
+        <record model="ir.actions.act_window" id="menu_isy_card_topup_action">
+            <field name="name">Card Topup</field>
+            <field name="res_model">isy.card.topup.deduction</field>
+            <field name="view_mode">list,form</field>
+            <field name="domain">[('usage_type', '=', 'topup')]</field>
+            <field name="context">{'default_usage_type': 'topup', 'group_by': 'create_date:day'}</field>
+        </record>
+
+        <!-- Card Deduction Action -->
+        <record model="ir.actions.act_window" id="menu_isy_card_deduction_action">
+            <field name="name">Card Deduction</field>
+            <field name="res_model">isy.card.topup.deduction</field>
+            <field name="view_mode">list,form</field>
+            <field name="domain">[('usage_type', '=', 'deduction')]</field>
+            <field name="context">{'default_usage_type': 'deduction', 'group_by': 'create_date:day'}</field>
+        </record>
+
+        <!-- Card Topup Menu --> 
+        <menuitem
+            name="Card Topup"
+            id="menu_isy_card_topup"
+            parent="isy_pos_addon.menu_isy_card_topup_deduction_root"
+            action="menu_isy_card_topup_action"
+            sequence="10"/>
+
+        <!-- Card Deduction Menu --> 
+        <menuitem
+            name="Card Deduction"
+            id="menu_isy_card_deduction"
+            parent="isy_pos_addon.menu_isy_card_topup_deduction_root"
+            action="menu_isy_card_deduction_action"
+            sequence="12"/>
+    </data>
+</odoo>

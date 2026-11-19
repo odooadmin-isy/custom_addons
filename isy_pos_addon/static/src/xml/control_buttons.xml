@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="isy_pos_addon.ControlButtons" t-inherit="point_of_sale.ControlButtons" t-inherit-mode="extension">
+        <xpath expr="//InternalNoteButton" position="replace">
+            <NoteButton
+                t-if="!props.showRemainingButtons"
+                label.translate="Customer Note"
+                class="buttonClass"
+                icon="'fa fa-sticky-note'"/>
+        </xpath>
+        <xpath expr="//div[hasclass('control-buttons-modal')]/NoteButton" position="after">
+            <InternalNoteButton label.translate="Note" class="buttonClass"/>
+        </xpath>
+    </t>
+</templates>

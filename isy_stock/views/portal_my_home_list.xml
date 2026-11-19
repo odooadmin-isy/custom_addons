@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- v17-style document list on /my instead of v19 icon cards. -->
+    <template id="portal_docs_entry_list" inherit_id="portal.portal_docs_entry" name="Portal Docs Entry List" priority="99">
+        <xpath expr="//div[contains(@t-att-class, 'o_portal_index_card')]" position="replace">
+            <div class="o_portal_index_card">
+                <a t-att-href="url"
+                   t-att-title="title"
+                   t-attf-class="d-flex align-items-center justify-content-between py-2 px-3 text-decoration-none text-body #{bg_color if bg_color else ''}">
+                    <div t-if="icon" class="o_portal_icon d-none">
+                        <img t-attf-src="#{icon}"/>
+                    </div>
+                    <span class="me-auto" t-out="title"/>
+                    <span class="ms-3 text-muted d-flex align-items-center gap-2">
+                        <t t-out="count"/>
+                        <span t-if="placeholder_count" t-att-data-placeholder_count="placeholder_count"/>
+                    </span>
+                </a>
+            </div>
+        </xpath>
+    </template>
+
+    <!-- Keep only ISY request links. Hide Odoo 19 Addresses, Security, Invoices, Orders, etc. -->
+    <template id="portal_my_home_isy_docs_only" inherit_id="portal.portal_my_home" name="Portal My Home ISY Docs Only" priority="200">
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="before">
+            <t t-set="portal_alert_category_enable" t-value="False"/>
+            <t t-set="portal_client_category_enable" t-value="False"/>
+            <t t-set="portal_vendor_category_enable" t-value="False"/>
+        </xpath>
+        <xpath expr="//div[@id='portal_common_category']" position="attributes">
+            <attribute name="t-if">False</attribute>
+        </xpath>
+    </template>
+
+    <record id="portal.portal_docs_entry_layout" model="ir.ui.view">
+        <field name="active" eval="False"/>
+    </record>
+</odoo>

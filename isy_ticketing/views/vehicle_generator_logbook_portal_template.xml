@@ -1,0 +1,92 @@
+<odoo>
+    <data>
+        <!-- Complete page of the Vehicle Generator Logbook -->
+        <template id="vehicle_generator_logbooks" name="Portal layout : vehicle generator logbook menu entries" inherit_id="portal.portal_breadcrumbs" priority="130">
+            <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+                <li t-if="page_name == 'vehicle_generator_logbook' or vehicle_generator_logbook" t-attf-class="breadcrumb-item #{'active ' if not vehicle_generator_logbook else ''}">
+                    <a t-if="vehicle_generator_logbooks" t-attf-href="/my/vehicle_generator_logbooks?{{ keep_query() }}">Vehicle/Generator Fuel Logbooks</a>
+                    <t t-else="">Vehicle/Generator Fuel Logbook</t>
+                </li>
+            </xpath>
+        </template>
+
+        <template id="portal_vehicle_generator_logbooks" name="Vehicle Generator Logbook Portal" inherit_id="portal.portal_my_home" priority="130">
+            <xpath expr="//div[hasclass('o_portal_docs')]" position="before">
+                <t t-set="portal_service_category_enable" t-value="True"/>
+            </xpath>
+            <div id="portal_service_category" position="inside">
+                <t t-if="request.env.user.portal_vehicle_generator_logbook_user" t-call="portal.portal_docs_entry">
+                    <t t-set="title">Vehicle/Generator Fuel Logbook</t>
+                    <t t-set="url" t-value="'/my/vehicle_generator_logbooks'"/>
+                    <t t-set="placeholder_count" t-value="'vehicle_generator_logbooks_count'"/>
+                    <t t-set="text">Follow vehicle and generator fuel logbooks</t>
+                </t>
+            </div>
+        </template>
+
+        <template id="portal_my_vehicle_generator_logbook" name="Vehicle/Generator Fuel Logbook">
+            <t t-call="portal.portal_layout">
+                <t t-set="breadcrumbs_searchbar" t-value="True"/>
+
+                <t t-call="portal.portal_searchbar">
+                    <t t-set="title">Vehicle/Generator Fuel Logbook</t>
+                </t>
+                <hr/>
+                <div class="row">
+                    <div class="form-group">
+                        <div class="col-sm-12">
+                            <a t-attf-href="/web#view_type=form&amp;model=vehicle.generator.logbook&amp;&amp;action=isy_ticketing.menu_vehicle_generator_logbook_action" class="btn btn-info">New Vehicle/Generator Fuel Logbook</a>
+                        </div>
+                    </div>
+                </div>
+                <hr/>
+                <t t-call="portal.portal_table">
+                    <thead>
+                        <tr class="active">
+                            <th></th>
+                            <th>Ref #</th>
+                            <th>Type</th>
+                            <th>Date</th>
+                            <th>Created By</th>
+                            <th>Amount Purchased</th>
+                            <th>Price Per Liter</th>
+                            <th>Total Price</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="vehicle_generator_logbooks" t-as="me_logbook">
+                            <tr>
+                                <td>
+                                    <a class="btn btn-info" t-att-href="'/web#return_label=Website&amp;model=vehicle.generator.logbook&amp;id=%s&amp;view_type=form' % (me_logbook.id)">
+                                        <i class="fa fa-edit"></i>
+                                    </a>
+                                </td>
+                                <td>
+                                    <t t-esc="me_logbook.name" t-if="me_logbook.name"/>
+                                </td>
+                                <td>
+                                    <t t-esc="me_logbook.logbook_type.capitalize()" t-if="me_logbook.logbook_type"/>
+                                </td>
+                                <td>
+                                    <t t-esc="me_logbook.date" t-if="me_logbook.date"/>
+                                </td>
+                                <td>
+                                    <t t-esc="me_logbook.create_uid.name" t-if="me_logbook.create_uid"/>
+                                </td>
+                                <td>
+                                    <t t-esc="me_logbook.amount_purchased" t-if="me_logbook.amount_purchased"/>
+                                </td>
+                                <td>
+                                    <t t-esc="me_logbook.price_per_liter" t-if="me_logbook.price_per_liter"/>
+                                </td>
+                                <td>
+                                    <t t-esc="me_logbook.total_price" t-if="me_logbook.total_price"/>
+                                </td>
+                            </tr>
+                        </t>
+                    </tbody>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>

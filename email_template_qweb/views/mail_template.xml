@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="email_template_form" model="ir.ui.view">
+        <field name="name">email.template.form.qweb</field>
+        <field name="model">mail.template</field>
+        <field name="inherit_id" ref="mail.email_template_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='subject']" position="after">
+                <field name="body_type"/>
+            </xpath>
+            <xpath expr="//field[@name='body_html']" position="before">
+                <group invisible="body_type != 'qweb_view'">
+                    <field name="body_view_id" required="body_type == 'qweb_view'"/>
+                    <field name="body_view_arch" widget="code" options="{'mode': 'xml'}"
+                           invisible="not body_view_id"/>
+                </group>
+            </xpath>
+            <xpath expr="//field[@name='body_html']" position="attributes">
+                <attribute name="invisible">body_type != 'qweb'</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="email_template_tree" model="ir.ui.view">
+        <field name="name">email.template.list.qweb</field>
+        <field name="model">mail.template</field>
+        <field name="inherit_id" ref="mail.email_template_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_to']" position="after">
+                <field name="body_type" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data>
+
+      <record id="report_employee_report_local_d" model="ir.actions.report">
+        <field name="name">Employee Report (Director)</field>
+        <field name="model">hr.employee</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">isy_employee.report_employee_local_d</field>
+        <field name="report_file">isy_employee.report_employee_local_d</field>
+        <field name="paperformat_id" ref='isy_employee.paperformat_employment_letter' />
+    </record>
+
+    <template id="report_employee_local_d">
+      <t t-call="web.basic_layout">
+        <t t-foreach="docs" t-as="doc">
+
+          <!-- School year runs Aug–Jul; use the user's timezone, not the server's UTC -->
+          <t t-set="now" t-value="context_timestamp(datetime.datetime.now())"/>
+          <t t-set="start_year" t-value="now.year if now.month &gt;= 8 else now.year - 1"/>
+          <t t-set="fiscal_year" t-value="'%s-%s' % (start_year, start_year + 1)"/>
+          <t t-set="wage" t-value="doc.version_id.total_wages or 0.0"/>
+
+          <div class="page" style="font-size:18px; text-align:justify; font-family:Georgia,serif; line-height:1.5;">
+
+            <p>
+              Date :
+              <t t-if="doc.x_studio_date" t-out="doc.x_studio_date.strftime('%B %d, %Y')"/>
+            </p>
+
+            <h5 style="text-align:center; margin-top:12mm; margin-bottom:8mm;">To Whom It May Concern</h5>
+
+            <p>
+              The International School Yangon (ISY) is an organization providing an American Curriculum
+              education to the children of diplomats and the international business community. It is
+              accredited by Western Association of School and Colleges of United States of America.
+            </p>
+
+            <p>
+              This is to formally verify that <span t-field="doc.name"/>
+              (NRC Number: <span t-field="doc.x_nrc_passport"/>)
+              has been working full-time as a <span t-field="doc.x_job"/> at the International School Yangon since
+              <t t-if="doc.x_hire_date" t-out="datetime.datetime.strptime(doc.x_hire_date, '%Y-%m-%d').strftime('%B %d, %Y')"/>.
+              Annual salary for the school year <t t-out="fiscal_year"/> is US Dollars
+              <t t-out="'{:,.2f}'.format(wage)"/>.
+            </p>
+
+            <div style="margin-top:20mm;">
+              Sincerely,
+              <div style="height:25mm;"/>
+              Mike Simpson<br/>
+              Director
+            </div>
+
+          </div>
+          <div t-if="not doc_last" style="page-break-after:always;"/>
+        </t>
+      </t>
+    </template>
+
+  </data>
+</odoo>

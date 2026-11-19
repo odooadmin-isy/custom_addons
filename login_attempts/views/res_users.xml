@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_users_tree" model="ir.ui.view">
+        <field name="name">res.users.list.login.attempts</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="inside">
+                <field name="login_locked" optional="show"/>
+            </xpath>
+            <xpath expr="//list" position="attributes">
+                <attribute name="decoration-danger">login_locked == 'blocked'</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

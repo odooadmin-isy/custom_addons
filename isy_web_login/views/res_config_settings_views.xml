@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_isy_login" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.isy.login</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="ISY Login" string="ISY Login" name="isy_web_login">
+                    <block title="Login page">
+                        <setting string="Background image" help="Shown full-screen behind the login box. Click the image to upload or change it.">
+                            <div class="mt16" style="min-height: 180px; max-width: 360px;">
+                                <field name="isy_login_background" widget="image"/>
+                            </div>
+                        </setting>
+                        <setting string="Database manager" help="Hide the Manage Databases link on the login page.">
+                            <field name="isy_login_hide_database_manager"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>

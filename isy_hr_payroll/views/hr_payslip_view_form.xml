@@ -1,0 +1,80 @@
+<odoo>
+    <!-- Server Action -->
+    <record id="action_server_payslip_cashpack" model="ir.actions.server">
+        <field name="name">Print Payslip Cashpack</field>
+        <field name="model_id" ref="hr_payroll.model_hr_payslip_run"/>
+        <field name="binding_model_id" ref="hr_payroll.model_hr_payslip_run"/>
+        <field name="state">code</field>
+        <field name="code">
+action = records.action_print_cashpack_payslips()
+        </field>
+    </record>
+
+    <!-- Server Action -->
+    <record id="view_hr_payslip_tree_state" model="ir.ui.view">
+        <field name="name">hr.payslip.list.state</field>
+        <field name="model">hr.payslip</field>
+        <field name="inherit_id" ref="hr_payroll.view_hr_payslip_tree"/>
+        <field name="arch" type="xml">
+            <field name="state_display" position="replace">
+                <field name="state" string="Status" widget="badge"
+                    decoration-info="state == 'draft'"
+                    decoration-success="state in ('validated', 'done')"
+                    decoration-primary="state == 'paid'"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_hr_payslip_form_version_company" model="ir.ui.view">
+        <field name="name">hr.payslip.form.version.company</field>
+        <field name="model">hr.payslip</field>
+        <field name="inherit_id" ref="hr_payroll.view_hr_payslip_form"/>
+        <field name="arch" type="xml">
+            <field name="version_id" position="attributes">
+                <attribute name="domain">[
+                    ('employee_id', '=', employee_id),
+                    ('company_id', '=', company_id),
+                    ('date_start', '&lt;=', date_to),
+                    '|',
+                        ('date_end', '=', False),
+                        ('date_end', '&gt;=', date_from)
+                ]</attribute>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_hr_payslip_form_cancel_done" model="ir.ui.view">
+        <field name="name">hr.payslip.form.cancel.done</field>
+        <field name="model">hr.payslip</field>
+        <field name="inherit_id" ref="hr_payroll.view_hr_payslip_form"/>
+        <field name="arch" type="xml">
+            <!-- v17 showed Cancel on Done so a posted payslip can be reversed and recomputed. -->
+            <button name="action_payslip_cancel" position="attributes">
+                <attribute name="invisible">state not in ('draft', 'verify', 'done', 'validated')</attribute>
+            </button>
+            <xpath expr="//field[@name='state'][@widget='statusbar']" position="attributes">
+                <attribute name="statusbar_visible">draft,done,paid</attribute>
+            </xpath>
+            <button name="action_payslip_paid" position="attributes">
+                <attribute name="string">Mark as Paid</attribute>
+                <attribute name="invisible">state not in ('done', 'validated')</attribute>
+            </button>
+            <xpath expr="//field[@name='struct_id']" position="attributes">
+                <attribute name="domain">[('company_id', '=', company_id)]</attribute>
+            </xpath>
+            <button name="action_print_payslip" position="after">
+                <button string="Send By Email" name="action_send_payslip_email" type="object" invisible="not line_ids"/>
+            </button>
+        </field>
+    </record>
+
+    <record id="action_server_payslip_custom" model="ir.actions.server">
+        <field name="name">Print Payslip Cashpack</field>
+        <field name="model_id" ref="hr_payroll.model_hr_payslip"/>
+        <field name="binding_model_id" ref="hr_payroll.model_hr_payslip"/>
+        <field name="state">code</field>
+        <field name="code">
+action = records.action_print_payslips()
+        </field>
+    </record>
+</odoo>

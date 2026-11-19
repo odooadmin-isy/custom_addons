@@ -1,0 +1,36 @@
+
+.database_expiration_panel {
+    text-align: center;
+    max-width: 768px;
+    width: 100%;
+    display: none !important;
+}
+
+/* Expired trial overlay only. Do not hide every parent of
+   .database_expiration_panel: on the home menu that parent is .container,
+   which also holds the app icons. */
+div[style*="z-index: 1100"]:has(> .database_expiration_panel) {
+    display: none !important;
+    pointer-events: none !important;
+}
+.o_blockUI:has(+ div .database_expiration_panel) {
+    display: none !important;
+    pointer-events: none !important;
+}
+
+body > #wrapwrap > main {
+    height: auto !important;
+}
+
+.o_notification_manager {
+    top: 3.5rem;
+    display: inherit;
+    left: auto;
+    bottom: auto;
+    right: 0;
+    position: fixed;
+    z-index: 1055;
+    width: 320px;
+    margin-right: 0.5rem;
+    max-width: 100%;
+}

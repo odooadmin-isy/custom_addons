@@ -1,0 +1,103 @@
+// wkhtmltopdf (QtWebKit) cannot handle Bootstrap 5 flexbox. It shrinks font
+// size to fit a row, then overflow-hidden clips the rest. Header is a separate
+// HTML document from the body, so it needs its own rules (not .page styles).
+body.o_body_pdf {
+    overflow: visible !important;
+}
+
+.header.isy-invoice-header,
+.header.isy-invoice-header p,
+.header.isy-invoice-header span,
+.header.isy-invoice-header div,
+.header.isy-invoice-header li,
+.header.isy-invoice-header td,
+.header.isy-invoice-header strong {
+    color: #000000 !important;
+    opacity: 1 !important;
+}
+
+.header.isy-invoice-header p {
+    margin: 0 !important;
+    line-height: 16px !important;
+}
+
+.d-flex,
+.row {
+    display: block !important;
+    width: 100% !important;
+}
+
+.col,
+[class*="col-"] {
+    display: block !important;
+    float: none !important;
+    width: auto !important;
+    max-width: none !important;
+    flex: none !important;
+    -webkit-box-flex: 0 !important;
+}
+
+.isy-invoice-page {
+    color: #000000 !important;
+
+    .row {
+        display: block !important;
+        width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+
+    .row::after {
+        content: "";
+        display: table;
+        clear: both;
+    }
+
+    [class*="col-"],
+    .col {
+        -webkit-box-flex: 0 !important;
+        flex: none !important;
+        max-width: none !important;
+        box-sizing: border-box;
+        float: left;
+    }
+
+    .col,
+    .col-12 {
+        width: 100%;
+        float: none;
+    }
+
+    .col-3 { width: 25%; }
+    .col-4 { width: 33.333333%; }
+    .col-5 { width: 41.666667%; }
+    .col-6 { width: 50%; }
+    .col-8 { width: 66.666667%; }
+
+    #total [class*="col-"] {
+        float: right;
+    }
+
+    table.isy-no-border,
+    table.isy-no-border tr,
+    table.isy-no-border td,
+    table.isy-no-border th {
+        border: 0px solid transparent !important;
+        border-width: 0 !important;
+    }
+
+    table.isy-bank-table,
+    table.isy-bank-table td,
+    table.isy-bank-table b {
+        color: rgb(73, 80, 87) !important;
+    }
+
+    table.isy-bank-table td[colspan] {
+        color: #000000 !important;
+    }
+
+    table td,
+    table th {
+        opacity: 1 !important;
+    }
+}

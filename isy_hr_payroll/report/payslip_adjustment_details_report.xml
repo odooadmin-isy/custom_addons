@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <data>
+
+    <record id="report_payslip_adjustment_details" model="ir.actions.report">
+        <field name="name">Payslip with Adjustment Details</field>
+        <field name="model">hr.payslip</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">isy_hr_payroll.report_payslip_adjustment_details_view</field>
+        <field name="report_file">isy_hr_payroll.report_payslip_adjustment_details</field>
+        <field name="paperformat_id" ref="isy_hr_payroll.paperformat_payslip_with_adjustment"/>
+    </record>
+
+    <template id="external_layout_isy_payslip_with_adjustment">
+        <t t-if="not o" t-set="o" t-value="doc"/>
+        <t t-if="not company">
+            <t t-if="o and 'company_id' in o and o.company_id.sudo()">
+                <t t-set="company" t-value="o.company_id.sudo()"/>
+            </t>
+            <t t-else="">
+                <t t-set="company" t-value="res_company"/>
+            </t>
+        </t>
+
+        <div class="header">
+            <!-- fixed height, so the header is always the same size -->
+            <div style="height:52px; padding-bottom:4px;">
+                <img t-if="company.logo"
+                    t-att-src="image_data_uri(company.logo)"
+                    style="height:48px; max-width:120px;"
+                    alt="Logo"/>
+            </div>
+            <table class="o_ignore_layout_styling" style="width:100%; border-collapse:collapse; color:#000000; font-family:Arial;">
+                <tr>
+                    <td name="company_address" style="border:0px solid transparent !important; border-top:1px solid #000000 !important; padding-top:6px; color:#000000; font-size:13px; font-family:Arial; line-height:18px;">
+                        <t t-if="company.is_company_details_empty">
+                            <span t-field="company.partner_id"
+                                t-options="{'widget': 'contact', 'fields': ['address', 'name'], 'no_marker': True}"
+                                style="color:#000000;"/>
+                        </t>
+                        <t t-else="">
+                            <div t-field="company.company_details" style="color:#000000;"/>
+                        </t>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="article"
+            t-att-data-oe-model="o and o._name"
+            t-att-data-oe-id="o and o.id"
+            t-att-data-oe-lang="o and o.env.context.get('lang')"
+            style="margin-left:10mm; margin-right:10mm;">
+            <t t-out="0"/>
+        </div>
+        <div class="footer" style="position: running(footer); width:100%; height: 100%; text-align:center;">
+            <table class="o_ignore_layout_styling" style="width:100%; border-collapse:collapse; font-family:Arial; font-size:12px; color:#000000;">
+                <tr>
+                    <td colspan="3" style="border:0px solid transparent !important; border-top:1px solid #000000 !important; padding:0; height:1px; font-size:1px; line-height:1px;">&#160;</td>
+                </tr>
+                <tr>
+                    <td style="width:33.33%; text-align:center; border:0px solid transparent !important; padding:8px 4px 4px; color:#000000; vertical-align:top;">
+                        <t t-if="company.phone">Phone: <span t-esc="company.phone"/></t>
+                    </td>
+                    <td style="width:33.33%; text-align:center; border:0px solid transparent !important; padding:8px 4px 4px; color:#000000; vertical-align:top;">
+                        <t t-if="company.email">Email: <span t-esc="company.email"/></t>
+                    </td>
+                    <td style="width:33.33%; text-align:center; border:0px solid transparent !important; padding:8px 4px 4px; color:#000000; vertical-align:top;">
+                        <t t-if="company.website">Web: <span t-esc="company.website"/></t>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="3" style="text-align:center; border:0px solid transparent !important; padding-top:4px; color:#808080;">
+                        Page: <span class="page"/> / <span class="topage"/>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </template>
+
+    <template id="report_payslip_adjustment_details_view">
+        <t t-call="web.html_container">
+          <t t-foreach="docs" t-as="o">
+            <t t-call="isy_hr_payroll.external_layout_isy_payslip_with_adjustment">
+              <t t-set="company_currency" t-value="o.company_id.currency_id"/>
+              <div class="page isy-payslip" style="font-size:16px;">
+                <style>
+                  .isy-payslip, .isy-payslip * { font-family: Arial, Helvetica, sans-serif !important; }
+                  .isy-payslip table td, .isy-payslip table th { padding: 4px 6px; }
+                </style>
+
+                <h2>Pay Slip</h2>
+                <span t-if="o.date_from" t-out="o.date_from.strftime('%B %Y')"/>
+                <div style="height:6mm;"/>
+
+                <table style="width:100%;">
+                  <tr>
+                    <td><strong>Name</strong></td>
+                    <td><span t-field="o.employee_id"/></td>
+                    <td><strong>Designation</strong></td>
+                    <td><span t-field="o.employee_id.job_id"/></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Address</strong></td>
+                    <td colspan="3">Yangon, Myanmar</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Email</strong></td>
+                    <td><span t-field="o.employee_id.work_email"/></td>
+                    <td><strong>Identification No</strong></td>
+                    <td><span t-field="o.employee_id.identification_id"/></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Reference</strong></td>
+                    <td><span t-field="o.name"/></td>
+                    <td><strong>Bank Account</strong></td>
+                    <td><span t-field="o.employee_id.primary_bank_account_id"/></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Date From</strong></td>
+                    <td><span t-field="o.date_from"/></td>
+                    <td><strong>Date To</strong></td>
+                    <td><span t-field="o.date_to"/></td>
+                  </tr>
+                </table>
+                <div style="height:5mm;"/>
+
+                <table style="width:100%; border-color:white">
+                  <thead>
+                    <tr style="border-top:1px solid black; border-bottom:1px solid black; text-align:center;">
+                      <th><strong>Name</strong></th>
+                      <th><strong>Amount</strong></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <t t-set="old_code" t-value="''"/>
+                    <t t-foreach="o.line_ids.filtered(lambda l: l.appears_on_payslip and l.amount != 0)" t-as="line">
+                      <t t-set="cur" t-value="line.x_currency_id_to_show or company_currency"/>
+                      <t t-set="is_net" t-value="'NET' in line.code and 'PETTY' not in line.code"/>
+
+                      <tr t-if="('NET' not in line.code) and ('NET' in old_code)">
+                        <td colspan="2" style="border-top:1px solid black; border-bottom:1px solid black; padding-top:8mm;">
+                          <strong>Additional Details</strong>
+                        </td>
+                      </tr>
+
+                      <tr>
+                        <td t-att-style="'border-top:1px solid grey; border-bottom:1px solid grey;' if is_net else ''">
+                          <strong t-if="is_net" t-out="line.name"/>
+                          <t t-else="" t-out="line.name"/>
+                        </td>
+                        <td t-att-style="'text-align:right; border-top:1px solid grey; border-bottom:1px solid grey;' if is_net else 'text-align:right;'">
+                          <t t-if="cur.name == 'MMK'" t-set="amount_txt" t-value="'MMK ' + '{0:,.2f}'.format(line.amount)"/>
+                          <strong t-if="is_net and cur.name == 'MMK'" t-out="amount_txt"/>
+                          <t t-elif="cur.name == 'MMK'" t-out="amount_txt"/>
+                          <strong t-elif="is_net"><span t-out="line.amount" t-options="{'widget': 'monetary', 'display_currency': cur}"/></strong>
+                          <span t-else="" t-out="line.amount" t-options="{'widget': 'monetary', 'display_currency': cur}"/>
+                        </td>
+                      </tr>
+                      <t t-set="old_code" t-value="line.code"/>
+                    </t>
+                  </tbody>
+                </table>
+
+                <div style="width:70mm; margin-top:10mm; text-align:center;">
+                  <img src="/mt_isy/static/src/img/sign.jpg" style="width:180px; height:130px;"/><br/>
+                  <strong>Authorized signature</strong><br/>
+                  <strong>Steven Linn</strong><br/>
+                  slinn@isyedu.org<br/>
+                  Chief Operating Officer
+                </div>
+
+                <t t-set="adjustments" t-value="o.input_line_ids.filtered(lambda x: x.amount != 0)"/>
+                <div t-if="adjustments or o.settlement_ids" style="page-break-before:always;">
+
+                  <t t-if="adjustments">
+                    <p style="font-size:18px; text-decoration: underline;"><strong>Adjustment Details</strong></p>
+                    <table style="width:100%; border-top:1px solid grey; border-bottom:1px solid grey;">
+                      <thead>
+                        <tr style="text-align:center;">
+                          <th style="border-bottom:1px solid grey;"><strong>Adjustment</strong></th>
+                          <th style="border-bottom:1px solid grey;"><strong>Amount</strong></th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr t-foreach="adjustments" t-as="table_line">
+                          <td><span t-field="table_line.display_name"/></td>
+                          <td style="text-align:right;">
+                            <span t-out="table_line.amount" t-options="{'widget': 'monetary', 'display_currency': company_currency}"/>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                    <div style="height:8mm;"/>
+                  </t>
+
+                  <t t-if="o.settlement_ids">
+                    <p style="font-size:18px; text-decoration: underline;"><strong>Advanced and Reimbursement Details</strong></p>
+                    <table style="width:100%; border-top:1px solid grey; border-bottom:1px solid grey;">
+                      <thead>
+                        <tr style="text-align:center; border-bottom:1px solid grey;">
+                          <th><strong>Number</strong></th>
+                          <th><strong>Requested Amount</strong></th>
+                          <th><strong>Currency</strong></th>
+                          <th><strong>Type</strong></th>
+                          <th><strong>Requested Date</strong></th>
+                          <th><strong>Note</strong></th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr t-foreach="o.settlement_ids" t-as="s_line">
+                          <td><span t-field="s_line.label"/></td>
+                          <td style="text-align:right;"><span t-field="s_line.amount"/></td>
+                          <td style="text-align:center;"><span t-field="s_line.currency_id"/></td>
+                          <td><span t-field="s_line.type"/></td>
+                          <td style="text-align:center;"><span t-field="s_line.date"/></td>
+                          <td><span t-field="s_line.note"/></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </t>
+                </div>
+
+              </div>
+            </t>
+          </t>
+        </t>
+      </template>
+
+  </data>
+</odoo>

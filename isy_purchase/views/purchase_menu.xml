@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record model="ir.ui.menu" id="purchase.menu_purchase_root">
+        <field name="sequence">2</field>
+    </record>
+</odoo>

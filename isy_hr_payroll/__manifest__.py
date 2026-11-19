@@ -1,0 +1,60 @@
+# -*- coding: utf-8 -*-
+{
+    'name': 'ISY HR Payroll',
+    'version': '19.0.1.0.37',
+    'summary': 'ISY payslip, payroll request, and salary customizations',
+    'description': """
+Payslip approval, payroll process requests, salary/tax fields on
+employee versions, portal payroll adjustments, and related reports
+for The International School Yangon.
+    """,
+    'category': 'Human Resources/Payroll',
+    'author': 'ISY',
+    'company': 'The International School Yangon',
+    'website': 'https://www.isyedu.org',
+    'depends': [
+        'hr',
+        'hr_payroll',
+        'hr_payroll_account',
+        'hr_work_entry_enterprise',
+        'mail',
+        'portal',
+        'isy_employee',
+    ],
+    'data': [
+        'security/security.xml',
+        'security/ir.model.access.csv',
+        'data/ir_sequence_data.xml',
+        'data/mail_template_data.xml',
+        'data/ir_cron.xml',
+        'data/report_paperformat.xml',
+        'views/hr_contract_menu_views.xml',
+        'views/hr_version_form_views.xml',
+        'views/studio_contract_views.xml',
+        'views/account_account_views.xml',
+        'views/hr_payroll_views.xml',
+        'views/hr_payslip_view_form.xml',
+        'views/portal_payslip_process_request_template.xml',
+        'wizard/hr_payslip_employees_views.xml',
+        'views/hr_payslip_run_views.xml',
+        'views/hr_menu.xml',
+        'wizard/payroll_request_report_wizard_view.xml',
+        'wizard/print_payslip_wizard_view.xml',
+        'wizard/isy_payslip_send_mail_views.xml',
+        'report/payslip_adjustment_details_report.xml',
+        'report/payroll_request_process_report.xml',
+        'report/payslip_cashpack_report.xml',
+        'report/payslip_report_template.xml',
+        'report/payslip_report.xml',
+        'data/payslip_mail_template.xml',
+    ],
+    'license': 'LGPL-3',
+    'assets': {
+        'web.assets_frontend': [
+            'isy_hr_payroll/static/src/css/isy_style.css',
+        ],
+    },
+    'installable': True,
+    'application': False,
+    'pre_init_hook': 'pre_init_hook',
+}

@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="report_payslip_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="isy_hr_payroll.external_layout_isy_payslip_with_adjustment">
+                    <t t-set="company_currency" t-value="o.company_id.currency_id"/>
+                    <div class="page isy-payslip" style="font-size:16px;">
+                        <style>
+                            .isy-payslip, .isy-payslip * { font-family: Arial, Helvetica, sans-serif !important; }
+                            .isy-payslip table td, .isy-payslip table th { padding: 4px 6px; }
+                        </style>
+
+                        <h2>Pay Slip</h2>
+                        <span t-if="o.date_from" t-out="o.date_from.strftime('%B %Y')"/>
+                        <div style="height:6mm;"/>
+
+                        <table style="width:100%;">
+                            <tr>
+                                <td><strong>Name</strong></td>
+                                <td><span t-field="o.employee_id"/></td>
+                                <td><strong>Designation</strong></td>
+                                <td><span t-field="o.version_id.job_id"/></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Address</strong></td>
+                                <td colspan="3">Yangon, Myanmar</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Email</strong></td>
+                                <td><span t-field="o.employee_id.work_email"/></td>
+                                <td><strong>Identification No</strong></td>
+                                <td><span t-field="o.version_id.identification_id"/></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Reference</strong></td>
+                                <td><span t-field="o.name"/></td>
+                                <td><strong>Bank Account</strong></td>
+                                <td><span t-field="o.employee_id.primary_bank_account_id"/></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Date From</strong></td>
+                                <td><span t-field="o.date_from"/></td>
+                                <td><strong>Date To</strong></td>
+                                <td><span t-field="o.date_to"/></td>
+                            </tr>
+                        </table>
+                        <div style="height:5mm;"/>
+
+                        <table style="width:100%; border-color:white;">
+                            <thead>
+                                <tr style="border-top:1px solid black; border-bottom:1px solid black; text-align:center;">
+                                    <th style="text-align:center;"><strong>Name</strong></th>
+                                    <th style="text-align:right;"><strong>Amount</strong></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="old_code" t-value="''"/>
+                                <t t-foreach="o.get_visible_lines()" t-as="line">
+                                    <t t-set="line_code" t-value="line.code or ''"/>
+                                    <t t-set="line_name" t-value="line.name or ''"/>
+                                    <t t-set="cur" t-value="line.x_currency_id_to_show or company_currency"/>
+                                    <t t-set="is_net" t-value="'NET' in line_code and 'PETTY' not in line_code"/>
+                                    <t t-set="is_gross" t-value="not is_net and 'Monthly Gross Salary' in line_name"/>
+                                    <t t-set="is_payout" t-value="not is_net and not is_gross and ('Bank' in line_name or 'Petty Cash' in line_name)"/>
+
+                                    <!-- which amount to show -->
+                                    <t t-if="is_net or is_payout" t-set="amount" t-value="o.get_adjusted_net()"/>
+                                    <t t-elif="is_gross" t-set="amount" t-value="o.get_monthly_gross_salary()"/>
+                                    <t t-else="" t-set="amount" t-value="line.amount or 0.0"/>
+
+                                    <tr t-if="'NET' not in line_code and 'NET' in old_code">
+                                        <td colspan="2" style="border-top:1px solid black; border-bottom:1px solid black; padding-top:8mm;">
+                                            <b>Additional Details</b>
+                                        </td>
+                                    </tr>
+
+                                    <tr t-att-style="'border-top:1px solid grey; border-bottom:1px solid grey;' if is_net else None">
+                                        <td>
+                                            <b t-if="is_net or is_gross" t-out="line_name"/>
+                                            <t t-else="" t-out="line_name"/>
+                                        </td>
+                                        <td style="text-align:right;">
+                                            <b t-if="is_net or is_gross">
+                                                <span t-out="amount" t-options="{'widget': 'monetary', 'display_currency': cur}"/>
+                                            </b>
+                                            <span t-else="" t-out="amount" t-options="{'widget': 'monetary', 'display_currency': cur}"/>
+                                        </td>
+                                    </tr>
+                                    <t t-set="old_code" t-value="line_code"/>
+                                </t>
+                            </tbody>
+                        </table>
+
+                        <div style="width:70mm; margin-top:10mm; text-align:center;">
+                            <img src="/isy_hr_payroll/static/src/img/sign.jpg" style="width:180px; height:130px;"/><br/>
+                            <strong>Authorized signature</strong><br/>
+                            <strong>Steven Linn</strong><br/>
+                            slinn@isyedu.org<br/>
+                            Chief Operating Officer
+                        </div>
+
+                        <t t-set="adjustments" t-value="o.input_line_ids.filtered(lambda x: x.amount)"/>
+                        <div t-if="adjustments" style="page-break-before:always;">
+                            <p style="font-size:18px; text-decoration: underline;"><strong>Adjustment Details</strong></p>
+                            <table style="width:100%; border-collapse:collapse;">
+                                <thead>
+                                    <tr>
+                                        <th style="border:1px solid #999;"><strong>Adjustment</strong></th>
+                                        <th style="border:1px solid #999; text-align:right;"><strong>Amount</strong></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="adjustments" t-as="table_line">
+                                        <td style="border:1px solid #999;"><span t-field="table_line.name"/></td>
+                                        <td style="border:1px solid #999; text-align:right;"><span t-field="table_line.amount"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

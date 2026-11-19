@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record model="ir.ui.menu" id="accountant.menu_accounting">
+        <field name="sequence">1</field>
+    </record>
+    <record model="ir.ui.menu" id="isy_ticketing.menu_isy_ticketing_root">
+        <field name="sequence">14</field>
+    </record>
+    <record model="ir.ui.menu" id="mt_isy.main_menu_action_view_isy_budget_display_wizard">
+        <field name="sequence">17</field>
+    </record>
+    <record model="ir.ui.menu" id="hr.menu_hr_root">
+        <field name="sequence">20</field>
+    </record>
+    <record model="ir.ui.menu" id="mt_isy.menu_isy_approval_root">
+        <field name="sequence">22</field>
+    </record>
+    <record model="ir.ui.menu" id="mail.menu_root_discuss">
+        <field name="sequence">26</field>
+    </record>
+</odoo>

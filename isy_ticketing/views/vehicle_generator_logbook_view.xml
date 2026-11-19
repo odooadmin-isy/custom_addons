@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record model="ir.ui.view" id="vehicle_generator_logbook_tree">
+            <field name="name">Vehicle Generator Fuel Logbook Tree</field>
+            <field name="model">vehicle.generator.logbook</field>
+            <field name="arch" type="xml">
+                <list default_order='name desc'>
+                    <field name="name"/>
+                    <field name="logbook_type"/>
+                    <field name="date"/>
+                    <field name="create_uid" string="Created By"/>
+                    <field name="amount_purchased"/>
+                    <field name="price_per_liter"/>
+                    <field name="total_price"/>
+                </list>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="vehicle_generator_logbook_form">
+            <field name="name">Vehicle Generator Fuel Logbook Form</field>
+            <field name="model">vehicle.generator.logbook</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                        <group cols="2">
+                            <group>
+                                <field name="date"/>
+                                <field name="logbook_type" string="Type"/>
+                                <field name="fuel_type" invisible="logbook_type == 'generator'"/>
+                                <field name="vehicle_id" invisible="1"/>
+                                <field name="vehicle_selection" invisible="logbook_type == 'generator'"
+                                    string="Vehicle"/>
+                                <field name="driver_id" invisible="logbook_type == 'generator'"
+                                    options="{'no_create': True, 'no_create_edit': True}"/>
+                                <field name="current_mileage" invisible="logbook_type == 'generator'"/>
+                            </group>
+                            <group>
+                                <field name="amount_purchased"/>
+                                <field name="price_per_liter"/>
+                                <field name="total_price"/>
+                                <field name="create_uid" string="Created By" readonly="1"/>
+                                <field name="create_date" string="Created On" readonly="1"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Note">
+                                <field name="note"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="vehicle_generator_logbook_search">
+            <field name="name">Vehicle Generator Fuel Logbook Search</field>
+            <field name="model">vehicle.generator.logbook</field>
+            <field name="arch" type="xml">
+                <search string="Vehicle/Generator Fuel Logbook">
+                    <field name="name"/>
+                    <field name="logbook_type" string="Type"/>
+                    <field name="date"/>
+                    <field name="vehicle_id" string="Vehicle"/>
+                    <field name="driver_id" string="Driver"/>
+                    <field name="fuel_type" string="Fuel Type"/>
+                    <field name="create_uid" string="Created By"/>
+                    <field name="note"/>
+                    <separator/>
+                    <filter string="Vehicle" name="filter_vehicle" domain="[('logbook_type', '=', 'vehicle')]"/>
+                    <filter string="Generator" name="filter_generator" domain="[('logbook_type', '=', 'generator')]"/>
+                    <separator/>
+                    <filter string="Gasoline" name="filter_gasoline" domain="[('fuel_type', '=', 'gasoline')]"/>
+                    <filter string="Diesel" name="filter_diesel" domain="[('fuel_type', '=', 'diesel')]"/>
+                    <group>
+                        <filter string="Type" name="group_logbook_type" context="{'group_by': 'logbook_type'}"/>
+                        <filter string="Date" name="group_date" context="{'group_by': 'date'}"/>
+                        <filter string="Vehicle" name="group_vehicle" context="{'group_by': 'vehicle_id'}"/>
+                        <filter string="Driver" name="group_driver" context="{'group_by': 'driver_id'}"/>
+                        <filter string="Fuel Type" name="group_fuel_type" context="{'group_by': 'fuel_type'}"/>
+                        <filter string="Created By" name="group_create_uid" context="{'group_by': 'create_uid'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="menu_vehicle_generator_logbook_action">
+            <field name="name">Vehicle/Generator Fuel Logbook</field>
+            <field name="res_model">vehicle.generator.logbook</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <menuitem
+            name="Vehicle/Generator Fuel Logbook"
+            id="isy_ticketing.menu_vehicle_generator_logbook"
+            parent="isy_ticketing.menu_logbooks"
+            action="isy_ticketing.menu_vehicle_generator_logbook_action"
+            sequence="2"/>
+
+    </data>
+</odoo>

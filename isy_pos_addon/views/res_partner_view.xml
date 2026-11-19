@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_res_partner_form_inherit_isy_card" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.isy.card</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="ISY Card" name="isy_card">
+                    <group>
+                        <group>
+                            <field name="card_barcode"/>
+                            <field name="card_balance"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="res_partner_form_inherit_partner_card_balance">
+        <field name="name">Partner Card Balance Search</field>
+        <field name="model">res.partner</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="card_barcode"/>
+                <field name="name"/>
+            </search>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="res_partner_form_inherit_partner_card_balance_tree">
+        <field name="name">ISY Card Recharge History List</field>
+        <field name="model">res.partner</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="card_barcode" string="Barcode"/>
+                <field name="card_balance" string="Balance"/>
+            </list>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="menu_partner_card_balance_action">
+        <field name="name">Partner Card Balance</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[('card_barcode', '!=', False)]</field>
+        <field name="view_id" ref="res_partner_form_inherit_partner_card_balance_tree"/>
+    </record>
+
+    <menuitem
+        name="Partner Card Balance List"
+        id="menu_partner_card_balance_list"
+        parent="isy_pos_addon.menu_partner_card_balance_root"
+        action="menu_partner_card_balance_action"
+        sequence="10"/>
+</odoo>

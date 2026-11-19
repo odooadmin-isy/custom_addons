@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_employee_form_hide_payroll" model="ir.ui.view">
+        <field name="name">hr.employee.form.hide.payroll</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <field name="structure_type_id" position="attributes">
+                <attribute name="domain">[('company_id', '=', company_id)]</attribute>
+            </field>
+            <xpath expr="//page[@name='payroll_information']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <button name="action_open_versions" position="before">
+                <field name="contract_warning" invisible="1"/>
+                <button class="oe_stat_button" name="action_open_employee_versions"
+                        type="object" icon="fa-book"
+                        groups="hr.group_hr_user"
+                        invisible="not id">
+                    <div invisible="not first_contract_date" class="o_stat_info">
+                        <span class="o_stat_text text-success" invisible="contract_warning">In Contract Since</span>
+                        <span class="o_stat_value text-success" invisible="contract_warning">
+                            <field name="first_contract_date" readonly="1"/>
+                        </span>
+                        <span class="o_stat_text text-danger" invisible="not contract_warning">In Contract Since</span>
+                        <span class="o_stat_value text-danger" invisible="not contract_warning">
+                            <field name="first_contract_date" readonly="1"/>
+                        </span>
+                    </div>
+                    <div invisible="first_contract_date" class="o_stat_info">
+                        <span class="o_stat_value text-danger">
+                            <field name="version_contract_count"/>
+                        </span>
+                        <span class="o_stat_text text-danger">Contracts</span>
+                    </div>
+                </button>
+            </button>
+        </field>
+    </record>
+
+    <record id="hr_employee_form_hide_payslips" model="ir.ui.view">
+        <field name="name">hr.employee.form.hide.payslips</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr_payroll.payroll_hr_employee_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_open_payslips']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//button[@type='action' and @icon='fa-dollar']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_version_employee_contract_list" model="ir.ui.view">
+        <field name="name">hr.version.employee.contract.list</field>
+        <field name="model">hr.version</field>
+        <field name="arch" type="xml">
+            <list string="Contracts" create="0" default_order="date_version desc">
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="date_version" string="Effective Date"/>
+                <field name="contract_date_start" string="Start"/>
+                <field name="contract_date_end" string="End"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="wage" widget="monetary"/>
+                <field name="payslips_count" string="Payslips"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="hr_version_form_payslips" model="ir.ui.view">
+        <field name="name">hr.version.form.payslips</field>
+        <field name="model">hr.version</field>
+        <field name="inherit_id" ref="isy_hr_payroll.hr_employee_contract_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/div[@name='title']" position="before">
+                <div class="oe_button_box" name="button_box">
+                    <button class="oe_stat_button" name="action_open_employee_versions"
+                            type="object" icon="fa-book"
+                            groups="hr_payroll.group_hr_payroll_user"
+                            invisible="not employee_id">
+                        <field name="employee_contract_count" string="Contracts" widget="statinfo"/>
+                    </button>
+                    <button class="oe_stat_button" name="action_open_payslips"
+                            type="object" icon="fa-dollar"
+                            groups="hr_payroll.group_hr_payroll_user"
+                            invisible="not employee_id">
+                        <field name="payslips_count" string="Payslips" widget="statinfo"/>
+                    </button>
+                </div>
+            </xpath>
+            <xpath expr="//group[@name='contract_info']" position="after">
+                <notebook>
+                    <page name="isy_salary_details" string="Salary Details">
+                        <group name="isy_wage_info">
+                            <group>
+                                <field name="wage_type"/>
+                                <field name="contract_wage" invisible="1"/>
+                                <field name="wage" class="o_hr_narrow_field"
+                                    groups="isy_hr_payroll.group_isy_annual_salary_modify"/>
+                                <field name="total_wages"/>
+                            </group>
+                        </group>
+
+                        <group name="isy_salary_info">
+                            <group string="Salary Details" name="isy_salary_details">
+                                <field name="x_studio_to_calculate"/>
+                                <field name="x_studio_local_annual_retirement_1"/>
+                                <field name="x_studio_local_monthly_retirement_1"/>
+                                <field name="x_studio_monthly_salary_1"/>
+                                <field name="x_studio_annual_retirement"/>
+                                <field name="x_studio_monthly_salary"/>
+                                <field name="x_studio_monthly_retirement"/>
+                                <field name="x_studio_spouse_allowance"/>
+                                <field name="allowance_utility"/>
+                                <field name="x_studio_health_allowance"/>
+                                <field name="x_studio_transportation_allowance"/>
+                                <field name="x_studio_meal_and_uniform_allowance"/>
+                                <field name="x_studio_loan"/>
+                                <field name="x_studio_loan_interest"/>
+                                <field name="x_studio_phone_allowance_1"/>
+                            </group>
+                            <group string="Retirement" name="isy_retirement">
+                                <field name="x_studio_expatriate_annual_retirement"/>
+                                <field name="x_studio_expatriate_monthly_retirement"/>
+                                <field name="x_studio_greg_annual_retirement"/>
+                                <field name="x_studio_greg_monthly_retirerment"/>
+                            </group>
+                            <group string="Bank and Cash" name="isy_bank_cash">
+                                <field name="cash_usd"/>
+                                <field name="x_studio_uob_bank"/>
+                                <field name="x_studio_local_bank"/>
+                                <field name="local_bank_mmk"/>
+                                <field name="x_studio_local_bank_k"/>
+                                <field name="x_studio_petty_cash"/>
+                                <field name="x_studio_401k"/>
+                                <field name="x_studio_overseas_bank"/>
+                            </group>
+                            <group string="Tax Calculation" name="isy_tax_calculation">
+                                <field name="home_allw"/>
+                                <field name="other_allw"/>
+                                <field name="total_allw" readonly="1"/>
+                                <field name="basic_relief" readonly="1"/>
+                                <field name="pension_allw"/>
+                                <field name="lifeinsurance_allw"/>
+                                <field name="otherlaw_allw"/>
+                                <field name="total_relief" readonly="1"/>
+                                <field name="taxable_amount" readonly="1"/>
+                                <field name="yearly_income_tax" readonly="1"/>
+                                <field name="x_studio_income_tax" readonly="1"/>
+                                <field name="remark_fortax"/>
+                            </group>
+                            <group string="Payslip Approval" name="isy_payslip_approval">
+                                <field name="extra_duty_allw"/>
+                                <field name="unpaid_retirement"/>
+                            </group>
+                            <group string="Donation To" name="isy_donation">
+                                <field name="donation_uws"/>
+                                <field name="donation_yas"/>
+                                <field name="donation_clc"/>
+                                <field name="donation_chinthe"/>
+                                <field name="gala_usd"/>
+                                <field name="earthquake"/>
+                            </group>
+                            <group string="Savings" name="isy_savings">
+                                <field name="savings_for_education"/>
+                            </group>
+                        </group>
+                    </page>
+                </notebook>
+            </xpath>
+        </field>
+    </record>
+</odoo>

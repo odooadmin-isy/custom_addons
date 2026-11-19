@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_isy_payslip_send_mail" model="ir.ui.view">
+        <field name="name">isy.payslip.send.mail.form</field>
+        <field name="model">isy.payslip.send.mail</field>
+        <field name="arch" type="xml">
+            <form string="Send Payslip By Email">
+                <p>
+                    Send
+                    <field name="payslip_count" class="oe_inline"/>
+                    payslip(s) by email, with the payslip PDF attached.
+                </p>
+                <footer>
+                    <button name="action_send" type="object" string="Send" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_isy_payslip_send_mail" model="ir.actions.act_window">
+        <field name="name">Send Payslip By Email</field>
+        <field name="res_model">isy.payslip.send.mail</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="hr_payroll.model_hr_payslip"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="group_ids" eval="[(4, ref('hr_payroll.group_hr_payroll_user'))]"/>
+    </record>
+</odoo>

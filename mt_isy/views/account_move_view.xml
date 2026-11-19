@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="view_move_form_inherit1" model="ir.ui.view">
+            <field name="name">view_move_form_inherit1</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_move_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//label[@for='purchase_vendor_bill_id']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+                <xpath expr="//field[@name='purchase_vendor_bill_id']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+                <xpath expr="//label[@name='invoice_vendor_bill_id_label']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+                <xpath expr="//group[@id='header_left_group']/field[@name='invoice_vendor_bill_id']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='partner_shipping_id']" position="before">
+                    <field name="x_studio_invoice_reference" string="Invoice Reference" invisible="move_type not in ('out_invoice', 'out_refund', 'out_receipt')"/>
+                    <field name="x_studio_father_name" string="Father Name" invisible="move_type not in ('out_invoice', 'out_refund', 'out_receipt')"/>
+                    <field name="x_studio_guardian_1_email" string="Guardian 1 Email" invisible="move_type not in ('out_invoice', 'out_refund', 'out_receipt')"/>
+                    <field name="x_studio_mother_name" string="Mother Name" invisible="move_type not in ('out_invoice', 'out_refund', 'out_receipt')"/>
+                    <field name="x_studio_guardian_2_email" string="Guardian 2 Email" invisible="move_type not in ('out_invoice', 'out_refund', 'out_receipt')"/>
+                </xpath>
+                <xpath expr="//field[@name='partner_shipping_id']" position="after">
+                    <field name="x_studio_grade" string="Grade" invisible="move_type not in ('out_invoice', 'out_refund', 'out_receipt')"/>
+                    <field name="x_studio_company" invisible="move_type not in ('out_invoice', 'out_refund', 'out_receipt')"/>
+                </xpath>
+
+                <xpath expr="//group[@id='header_left_group']/field[@name='invoice_vendor_bill_id']" position="after">
+                    <field name="x_studio_note" string="Note" invisible="move_type not in ('in_invoice', 'in_refund', 'in_receipt')"/>
+                    <field name="x_studio_vendor_pick_up" string="Vendor Pickup Payment" invisible="move_type not in ('in_invoice', 'in_refund', 'in_receipt')"/>
+                    <field name="x_studio_is_asset" invisible="1"/>
+                    <field name="x_studio_is_asset_1" string="Is Asset" invisible="move_type not in ('in_invoice', 'in_refund', 'in_receipt')"/>
+                    <field name="x_studio_approver" string="Approver" invisible="move_type not in ('in_invoice', 'in_refund', 'in_receipt')"/>
+                    <field name="x_studio_to_pay" domain="[('x_studio_vendor_pickup', '=', True)]" string="Purchaser"/>
+                    <field name="x_studio_created_by" string="Created by" invisible="move_type not in ('in_invoice', 'in_refund', 'in_receipt')"/>
+                    <field name="x_studio_field_hrbLx" domain="[('payment_type', '=', 'outbound')]" widget="selection" string="Payment Method" invisible="move_type not in ('in_invoice', 'in_refund', 'in_receipt')"/>
+                </xpath>
+
+                <xpath expr="//group[@id='header_right_group']/field[@name='date']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+                <xpath expr="//group[@id='header_right_group']/field[@name='payment_reference']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+                <xpath expr="//group[@id='header_right_group']/field[@name='partner_bank_id']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+                <xpath expr="//div[@name='journal_div']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+                <xpath expr="//group[@id='header_right_group']/field[@name='date']" position="after">
+                    <field name="origin"/>
+                </xpath>
+
+                <xpath expr="//notebook" position="inside">
+                    <page name="studio_page_nB4r2" string="Bank Info" invisible="move_type not in ('out_invoice', 'out_refund', 'out_receipt')">
+                        <group name="studio_group_nB4r2">
+                            <group name="studio_group_nB4r2_left">
+                                <field name="x_studio_td_bank" string="TD Bank"/>
+                                <field name="x_studio_Date_for_invoice" string="Date for Invoice"/>
+                            </group>
+                            <group name="studio_group_nB4r2_right">
+                                <field name="x_studio_others" string="Others"/>
+                            </group>
+                        </group>
+                    </page>
+                </xpath>
+
+                <xpath expr="//button[@name='action_post']" position="attributes">
+                    <attribute name="string">Validate</attribute>
+                </xpath>
+                <xpath expr="//button[@id='account_invoice_payment_btn']" position="attributes">
+                    <attribute name="string">Register Payment</attribute>
+                </xpath>
+                <xpath expr="//button[@id='account_invoice_payment_secondary_btn']" position="attributes">
+                    <attribute name="string">Register Payment</attribute>
+                </xpath>
+
+                <xpath expr="//group[@name='sale_info_group']/field[@name='user_id']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                    <attribute name="readonly">state != 'draft'</attribute>
+                </xpath>
+
+                <xpath expr="//page[@id='invoice_tab']//list[@name='journal_items']/field[@name='account_id']" position="attributes">
+                    <attribute name="groups">account.group_account_readonly,account.group_account_invoice</attribute>
+                    <attribute name="required">1</attribute>
+                </xpath>
+                <xpath expr="//page[@id='invoice_tab']//list[@name='journal_items']/field[@name='account_id']" position="after">
+                    <field name="asset_model_id" column_invisible="parent.move_type not in ('in_invoice', 'in_refund', 'in_receipt')"/>
+                </xpath>
+                <xpath expr="//page[@id='invoice_tab']//list[@name='journal_items']/field[@name='name']" position="attributes">
+                    <attribute name="column_invisible">1</attribute>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_move_form_inherit_sale_inherit1" model="ir.ui.view">
+            <field name="name">view_move_form_inherit_sale_inherit1</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_move_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//page[@id='invoice_tab']//list[@name='journal_items']/field[@name='sequence']" position="after">
+                    <field name="x_studio_student_1" string="Student" column_invisible="parent.move_type not in ('out_invoice', 'out_refund', 'out_receipt')"/>
+                </xpath>
+                <xpath expr="//page[@id='invoice_tab']//list[@name='journal_items']/field[@name='account_id']" position="after">
+                    <field name="x_studio_charge_date" string="Charge Date" column_invisible="parent.move_type not in ('out_invoice', 'out_refund', 'out_receipt')"/>
+                    <field name="x_studio_due_date" string="Due Date" column_invisible="parent.move_type not in ('out_invoice', 'out_refund', 'out_receipt')"/>
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

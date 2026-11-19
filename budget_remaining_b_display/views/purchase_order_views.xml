@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="purchase_order_form_budget_remaining" model="ir.ui.view">
+        <field name="name">purchase.order.form.budget.remaining</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='order_line']/list/field[@name='date_planned']" position="after">
+                <field name="company_currency_id" column_invisible="True"/>
+                <field name="planned_amount" optional="hide" widget="monetary" options="{'currency_field': 'company_currency_id'}"/>
+                <field name="practical_amount" optional="hide" widget="monetary" options="{'currency_field': 'company_currency_id'}"/>
+                <field name="amount_difference" optional="show" widget="monetary" options="{'currency_field': 'company_currency_id'}"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/form//field[@name='date_planned']" position="after">
+                <field name="company_currency_id" invisible="1"/>
+                <field name="planned_amount" widget="monetary" options="{'currency_field': 'company_currency_id'}"/>
+                <field name="practical_amount" widget="monetary" options="{'currency_field': 'company_currency_id'}"/>
+                <field name="amount_difference" widget="monetary" options="{'currency_field': 'company_currency_id'}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

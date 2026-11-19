@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="paperformat_employee_income_statement" model="report.paperformat">
+        <field name="name">Employee Income Statement Portrait</field>
+        <field name="default" eval="False"/>
+        <field name="format">A4</field>
+        <field name="page_height">0</field>
+        <field name="page_width">0</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">40</field>
+        <field name="margin_bottom">35</field>
+        <field name="margin_left">0</field>
+        <field name="margin_right">0</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">35</field>
+        <field name="dpi">90</field>
+    </record>
+
+
+    <record id="report_employee_income_statement" model="ir.actions.report">
+        <field name="name">Employee Income Statement</field>
+        <field name="model">employee.income.statement</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">isy_employee.report_employee_income_statement_view</field>
+        <field name="report_file">isy_employee.report_employee_income_statement</field>
+        <field name="binding_model_id" ref="model_employee_income_statement"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="paperformat_employee_income_statement"/>
+        <field name="print_report_name">'Employee Income Statement - %s' % (object.employee_id.name)</field>
+    </record>
+
+    <template id="employee_income_statement_layout">
+        <div class="header">
+            <!-- set height to the value you calculated for header.jpg -->
+            <img src="/isy_employee/static/src/img/header.jpg"
+                style="display:block; width:100%; height:50mm;"/>
+        </div>
+
+        <div class="article"
+            t-att-data-oe-model="o and o._name"
+            t-att-data-oe-id="o and o.id"
+            style="margin-left:10mm; margin-right:10mm;">
+            <t t-out="0"/>
+        </div>
+
+        <div class="footer">
+            <!-- set height to the value you calculated for footer.jpg -->
+            <img src="/isy_employee/static/src/img/footer.jpg"
+                style="display:block; width:100%; height:35mm;"/>
+        </div>
+    </template>
+
+    <template id="report_employee_income_statement_view">
+        <t t-call="web.html_container">
+            <t t-call="isy_employee.employee_income_statement_layout">
+                <t t-foreach="docs" t-as="o">
+                    <div class="page" style="font-size:16px; font-family:sans-serif;line-height:1.5;">
+                        <h4 style="text-align: center;"><br/><br/>
+                        INCOME STATEMENT <t t-out="o.date_from.year"/>
+                        </h4><br/><br/>
+                        <span t-out="datetime.date.today().strftime('%B %d, %Y')"/><br/><br/>
+                        <span>To Whom It May Concern,</span><br/><br/>
+                        <p>
+                            <!-- <t t-out="o.employee_id.work_contact_id.title.shortcut if o.employee_id.work_contact_id.title else ''"/> -->
+                            <t t-out="o.employee_id.name"/> works at The International School Yangon Ltd. GTY and The International School Yangon
+                            Association and remains employed at the school. His/Her salary from
+                            <span t-out="o.date_from.strftime('%b %d, %Y').replace(' 0', ' ')"/>
+                            to <span t-out="o.date_to.strftime('%b %d, %Y').replace(' 0', ' ')"/> was:
+                        </p><br/>
+
+                        <table style="border-color:white; width:100%;">
+                            <tr>
+                                <td>The International School of Yangon Association</td>
+                                <td>
+                                    <span t-out="o.date_from.strftime('%b %d, %Y').replace(' 0', ' ')"/>
+                                    to
+                                    <span t-out="o.date_to.strftime('%b %d, %Y').replace(' 0', ' ')"/>
+                                </td>
+                                <td style="text-align: right;">
+                                    <span t-out="o.isy_amount" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>The International School of Yangon Ltd GTY</td>
+                                <td>
+                                    <span t-out="o.date_from.strftime('%b %d, %Y').replace(' 0', ' ')"/>
+                                    to
+                                    <span t-out="o.date_to.strftime('%b %d, %Y').replace(' 0', ' ')"/>
+                                </td>
+                                <td style="text-align: right; border-bottom: 1px solid #000;">
+                                    <span t-out="o.gty_amount" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Gross Total</td>
+                                <td></td>
+                                <td style="text-align: right;">
+                                    <span t-out="o.gross_amount" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Tax Deduction</td>
+                                <td>
+                                    <span t-out="o.date_from.strftime('%b %d, %Y').replace(' 0', ' ')"/>
+                                    to
+                                    <span t-out="o.date_to.strftime('%b %d, %Y').replace(' 0', ' ')"/>
+                                </td>
+                                <td style="text-align: right; border-bottom: 1px solid #000;">
+                                    <span t-out="o.tax_amount" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Net Total</td>
+                                <td></td>
+                                <td style="text-align: right; border-bottom: 1px solid #000;">
+                                    <span t-out="o.net_amount" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                </td>
+                            </tr>
+                        </table>
+                        <br/><br/><br/><br/>
+                        <p>Sincerely,</p>
+                        <div class="col-4 pull-right">
+                            <p class="text-left">
+                                <img src="/isy_employee/static/src/img/sign.jpg" style="width:180px;height:130px;"/><br/>
+                                <span class="text-left">Steven Linn</span><br/>
+                                <span class="text-left">Chief Operating Officer</span><br/>
+                                <span class="text-left">slinn@isyedu.org</span><br/>
+                            </p>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

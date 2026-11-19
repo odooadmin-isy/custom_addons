@@ -1,0 +1,32 @@
+<odoo noupdate="1">
+    <record id="ir_cron_payroll_process_request_update_ir_actions_server" model="ir.actions.server">
+        <field name="name">Payroll Process Request Update</field>
+        <field name="model_id" ref="model_hr_payslip_process_request"/>
+        <field name="state">code</field>
+        <field name="usage">ir_cron</field>
+        <field name="code">model.cron_process_approved()</field>
+    </record>
+    <record id="ir_cron_payroll_process_request_update" model="ir.cron">
+        <field name="name">Payroll Process Request Update</field>
+        <field name="ir_actions_server_id" ref="ir_cron_payroll_process_request_update_ir_actions_server"/>
+        <field eval="True" name="active"/>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+    <record id="ir_cron_payslip_send_mail_action" model="ir.actions.server">
+        <field name="name">Send Queued Payslip Emails</field>
+        <field name="model_id" ref="hr_payroll.model_hr_payslip"/>
+        <field name="state">code</field>
+        <field name="usage">ir_cron</field>
+        <field name="code">model._cron_send_queued_payslip_emails()</field>
+    </record>
+    <record id="ir_cron_payslip_send_mail" model="ir.cron">
+        <field name="name">Send Queued Payslip Emails</field>
+        <field name="ir_actions_server_id" ref="ir_cron_payslip_send_mail_action"/>
+        <field name="active" eval="True"/>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">minutes</field>
+    </record>
+</odoo>

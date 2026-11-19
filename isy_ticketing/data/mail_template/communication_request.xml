@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="communication_request_to_approve" model="mail.template">
+            <field name="name">Communication Request to Approve</field>
+            <field name="email_from">odooadmin@isyedu.org</field>
+            <field name="subject">Communication request: {{object.name}} - To Approve</field>
+            <field name="email_to">{{object.approver_id.login}}</field>
+            <field name="model_id" ref="isy_ticketing.model_isy_communication_request"/>
+            <field name="auto_delete" eval="False"/>
+            <field name="use_default_to" eval="False"/>
+            <field name="body_html">
+                <![CDATA[
+                Dear <t t-out="object.approver_id.name"/>,<br/><br/>
+                <t t-out="object.create_uid.partner_id.name"/> has submitted a new communication request that awaits your approval.<br/>
+                    <ul>
+                        <li>Subject: <t t-out="object.subject"/> </li>
+                        <li>Request Type: <t t-out="object.request_type_id.name"/> </li>
+                        <li>Request By: <t t-out="object.create_uid.partner_id.name"/> </li>
+                        <li>Event Date: <t t-out="object.event_date"/> </li>
+                        <li>Start Time: <t t-esc="object.get_start_time_str()"/></li>
+                        <li>End Time: <t t-esc="object.get_end_time_str()"/> </li>
+                        <li>Description: <t t-out="object.description"/> </li>
+                        <li>Special Note: <t t-out="object.special_note"/> </li>
+                    </ul>
+                    <a t-att-href="object.get_record_url()"
+                    style="
+                        display: inline-block;
+                        padding: 6px 12px;
+                        font-size: 17px;
+                        font-weight: 500;
+                        line-height: 1.5;
+                        text-align: center;
+                        text-decoration: none;
+                        white-space: nowrap;
+                        color: #ffffff;
+                        background-color: #875a7b;
+                        border: 1px solid #875a7b;
+                        border-radius: 4px;
+                        cursor: pointer;
+                    ">Go to Request</a>
+                ]]>
+            </field>
+        </record>
+
+        <record id="communication_request_approved" model="mail.template">
+            <field name="name">Communication Request Approved</field>
+            <field name="email_from">odooadmin@isyedu.org</field>
+            <field name="subject">Communication request: {{object.name}} - Approved</field>
+            <field name="email_to">{{object.request_person_email}}</field>
+            <field name="model_id" ref="isy_ticketing.model_isy_communication_request"/>
+            <field name="auto_delete" eval="False"/>
+            <field name="use_default_to" eval="False"/>
+            <field name="body_html">
+                <![CDATA[
+                Dear <t t-out="object.create_uid.partner_id.name"/>,<br/><br/>
+                <t t-out="object.write_uid.partner_id.name"/> has given approval for your request.<br/>
+                    <ul>
+                        <li>Subject: <t t-out="object.subject"/> </li>
+                        <li>Request Type: <t t-out="object.request_type_id.name"/> </li>
+                        <li>Request By: <t t-out="object.create_uid.partner_id.name"/> </li>
+                        <li>Event Date: <t t-out="object.event_date"/> </li>
+                        <li>Start Time: <t t-esc="object.get_start_time_str()"/></li>
+                        <li>End Time: <t t-esc="object.get_end_time_str()"/> </li>
+                        <li>Description: <t t-out="object.description"/> </li>
+                        <li>Special Note: <t t-out="object.special_note"/> </li>
+                    </ul>
+                    <a t-att-href="object.get_record_url()"
+                    style="
+                        display: inline-block;
+                        padding: 6px 12px;
+                        font-size: 17px;
+                        font-weight: 500;
+                        line-height: 1.5;
+                        text-align: center;
+                        text-decoration: none;
+                        white-space: nowrap;
+                        color: #ffffff;
+                        background-color: #875a7b;
+                        border: 1px solid #875a7b;
+                        border-radius: 4px;
+                        cursor: pointer;
+                    ">Go to Request</a>
+                ]]>
+            </field>
+        </record>
+
+        <record id="communication_request_approved_assign" model="mail.template">
+            <field name="name">Communication Request Approved - Assign Person</field>
+            <field name="email_from">odooadmin@isyedu.org</field>
+            <field name="subject">Communication request: {{object.name}} - Approved</field>
+            <field name="email_to">{{object.assign_person_id.assign_person_email}}</field>
+            <field name="model_id" ref="isy_ticketing.model_isy_communication_request"/>
+            <field name="auto_delete" eval="False"/>
+            <field name="use_default_to" eval="False"/>
+            <field name="body_html">
+                <![CDATA[
+                Dear <t t-out="object.assign_person_id.name"/>,<br/><br/>
+                <t t-out="object.write_uid.partner_id.name"/> has granted approval for the request assigned to you.<br/>
+                    <ul>
+                        <li>Subject: <t t-out="object.subject"/> </li>
+                        <li>Request Type: <t t-out="object.request_type_id.name"/> </li>
+                        <li>Request By: <t t-out="object.create_uid.partner_id.name"/> </li>
+                        <li>Event Date: <t t-out="object.event_date"/> </li>
+                        <li>Start Time: <t t-esc="object.get_start_time_str()"/></li>
+                        <li>End Time: <t t-esc="object.get_end_time_str()"/> </li>
+                        <li>Description: <t t-out="object.description"/> </li>
+                        <li>Special Note: <t t-out="object.special_note"/> </li>
+                    </ul>
+                    <a t-att-href="object.get_record_url()"
+                    style="
+                        display: inline-block;
+                        padding: 6px 12px;
+                        font-size: 17px;
+                        font-weight: 500;
+                        line-height: 1.5;
+                        text-align: center;
+                        text-decoration: none;
+                        white-space: nowrap;
+                        color: #ffffff;
+                        background-color: #875a7b;
+                        border: 1px solid #875a7b;
+                        border-radius: 4px;
+                        cursor: pointer;
+                    ">Go to Request</a>
+                ]]>
+            </field>
+        </record>
+
+        <record id="communication_request_cancelled" model="mail.template">
+            <field name="name">Communication Request Cancelled</field>
+            <field name="email_from">odooadmin@isyedu.org</field>
+            <field name="subject">Communication request: {{object.name}} - Cancelled</field>
+            <field name="email_to">{{object.request_person_email}}</field>
+            <field name="model_id" ref="isy_ticketing.model_isy_communication_request"/>
+            <field name="auto_delete" eval="False"/>
+            <field name="use_default_to" eval="False"/>
+            <field name="body_html">
+                <![CDATA[
+                Dear <t t-out="object.create_uid.partner_id.name"/>,<br/><br/>
+                Your request has been cancelled.<br/>
+                    <ul>
+                        <li>Subject: <t t-out="object.subject"/> </li>
+                        <li>Request Type: <t t-out="object.request_type_id.name"/> </li>
+                        <li>Request By: <t t-out="object.create_uid.partner_id.name"/> </li>
+                        <li>Event Date: <t t-out="object.event_date"/> </li>
+                        <li>Start Time: <t t-esc="object.get_start_time_str()"/></li>
+                        <li>End Time: <t t-esc="object.get_end_time_str()"/> </li>
+                        <li>Description: <t t-out="object.description"/> </li>
+                        <li>Special Note: <t t-out="object.special_note"/> </li>
+                    </ul>
+                    <a t-att-href="object.get_record_url()"
+                    style="
+                        display: inline-block;
+                        padding: 6px 12px;
+                        font-size: 17px;
+                        font-weight: 500;
+                        line-height: 1.5;
+                        text-align: center;
+                        text-decoration: none;
+                        white-space: nowrap;
+                        color: #ffffff;
+                        background-color: #875a7b;
+                        border: 1px solid #875a7b;
+                        border-radius: 4px;
+                        cursor: pointer;
+                    ">Go to Request</a>
+                ]]>
+            </field>
+        </record>
+
+        <record id="communication_request_rejected" model="mail.template">
+            <field name="name">Communication Request Rejected</field>
+            <field name="email_from">odooadmin@isyedu.org</field>
+            <field name="subject">Communication request: {{object.name}} - Rejected</field>
+            <field name="email_to">{{object.request_person_email}}</field>
+            <field name="model_id" ref="isy_ticketing.model_isy_communication_request"/>
+            <field name="auto_delete" eval="False"/>
+            <field name="use_default_to" eval="False"/>
+            <field name="body_html">
+                <![CDATA[
+                Dear <t t-out="object.create_uid.partner_id.name"/>,<br/><br/>
+                Your request has been rejected.<br/>
+                    <ul>
+                        <li>Subject: <t t-out="object.subject"/> </li>
+                        <li>Request Type: <t t-out="object.request_type_id.name"/> </li>
+                        <li>Request By: <t t-out="object.create_uid.partner_id.name"/> </li>
+                        <li>Event Date: <t t-out="object.event_date"/> </li>
+                        <li>Start Time: <t t-esc="object.get_start_time_str()"/></li>
+                        <li>End Time: <t t-esc="object.get_end_time_str()"/> </li>
+                        <li>Description: <t t-out="object.description"/> </li>
+                        <li>Special Note: <t t-out="object.special_note"/> </li>
+                    </ul>
+                    <a t-att-href="object.get_record_url()"
+                    style="
+                        display: inline-block;
+                        padding: 6px 12px;
+                        font-size: 17px;
+                        font-weight: 500;
+                        line-height: 1.5;
+                        text-align: center;
+                        text-decoration: none;
+                        white-space: nowrap;
+                        color: #ffffff;
+                        background-color: #875a7b;
+                        border: 1px solid #875a7b;
+                        border-radius: 4px;
+                        cursor: pointer;
+                    ">Go to Request</a>
+                ]]>
+            </field>
+        </record>
+
+        <record id="communication_request_done" model="mail.template">
+            <field name="name">Communication Request Done</field>
+            <field name="email_from">odooadmin@isyedu.org</field>
+            <field name="subject">Communication request: {{object.name}} - Done</field>
+            <field name="email_to">{{object.request_person_email}}</field>
+            <field name="model_id" ref="isy_ticketing.model_isy_communication_request"/>
+            <field name="auto_delete" eval="False"/>
+            <field name="use_default_to" eval="False"/>
+            <field name="body_html">
+                <![CDATA[
+                Dear <t t-out="object.create_uid.partner_id.name"/>,<br/><br/>
+                Your request has been done.<br/>
+                    <ul>
+                        <li>Subject: <t t-out="object.subject"/> </li>
+                        <li>Request Type: <t t-out="object.request_type_id.name"/> </li>
+                        <li>Request By: <t t-out="object.create_uid.partner_id.name"/> </li>
+                        <li>Event Date: <t t-out="object.event_date"/> </li>
+                        <li>Start Time: <t t-esc="object.get_start_time_str()"/></li>
+                        <li>End Time: <t t-esc="object.get_end_time_str()"/> </li>
+                        <li>Description: <t t-out="object.description"/> </li>
+                        <li>Special Note: <t t-out="object.special_note"/> </li>
+                    </ul>
+                    <a t-att-href="object.get_record_url()"
+                    style="
+                        display: inline-block;
+                        padding: 6px 12px;
+                        font-size: 17px;
+                        font-weight: 500;
+                        line-height: 1.5;
+                        text-align: center;
+                        text-decoration: none;
+                        white-space: nowrap;
+                        color: #ffffff;
+                        background-color: #875a7b;
+                        border: 1px solid #875a7b;
+                        border-radius: 4px;
+                        cursor: pointer;
+                    ">Go to Request</a>
+                ]]>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Card Usage History Search -->
+        <record model="ir.ui.view" id="isy_card_usage_history_search">
+            <field name="name">ISY Card Usage History Search</field>
+            <field name="model">isy.card.usage.history</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="partner_id"/>
+                    <field name="student_number"/>
+                    <field name="barcode"/>
+                    <filter string="Created Date" name="group_created_date" context="{'group_by': 'create_date:day'}"/>
+                </search>
+            </field>
+        </record>
+
+        <!-- Card Usage History Tree -->
+        <record model="ir.ui.view" id="isy_card_usage_history_tree">
+            <field name="name">ISY Card Usage History Tree</field>
+            <field name="model">isy.card.usage.history</field>
+            <field name="arch" type="xml">
+                <list default_order='create_date desc'>
+                    <field name="partner_id"/>
+                    <field name="barcode"/>
+                    <field name="student_number"/>
+                    <field name="ptype"/>
+                    <field name="order_ref"/>
+                    <field name="pos_config_id"/>
+                    <field name="amount"/>
+                    <field name="create_date"/>
+                </list>
+            </field>
+        </record>
+
+
+        <!-- Card Usage History Action -->
+        <record model="ir.actions.act_window" id="menu_isy_card_usage_history_action">
+            <field name="name">Card Usage History</field>
+            <field name="res_model">isy.card.usage.history</field>
+            <field name="view_mode">list</field>
+            <field name="context">{'group_by': 'create_date:day'}</field>
+            <field name="domain">[]</field>
+        </record>
+
+        <!-- Card Usage History Menu --> 
+        <menuitem
+            name="Card Usage History"
+            id="menu_isy_card_usage_history"
+            parent="isy_pos_addon.menu_isy_card_history_root"
+            action="menu_isy_card_usage_history_action"
+            sequence="9"/>
+    </data>
+</odoo>

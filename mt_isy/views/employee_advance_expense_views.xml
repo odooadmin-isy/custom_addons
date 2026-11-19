@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_hr_expense_sheet_form_inherit_advance_expense_mt_isy" model="ir.ui.view">
+            <field name="name">employee.advance.expense.form.view</field>
+            <field name="model">employee.advance.expense</field>
+            <field name="inherit_id" ref="employee_expense_advance.employee_advance_expense_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='state']" position="after">
+                    <field name="first_approver_id" invisible="1"/>
+                    <field name="first_checker_id" invisible="1"/>
+                    <field name="checker_id" invisible="1"/>
+                    <field name="created_by_director" invisible="1"/>
+                    <field name="coo_final_approver" invisible="1"/>
+                </xpath>
+
+                <xpath expr="//button[@name='get_apprv_hr_manager']" position="replace">
+                    <button string="Approve" name="get_apprv_hr_manager"
+                        invisible="not (state == 'confirm' and created_by_director != False) and not (state == 'confirm' and checker_id == False and coo_final_approver != False)"
+                        type="object" groups="mt_isy.group_adv_reimb_special_approver" class="oe_highlight"/>
+
+                    <button string="Approve" name="get_apprv_hr_manager"
+                        invisible="not(state == 'check' and (first_approver_id == False or coo_final_approver == True))"
+                        type="object" groups="mt_isy.group_adv_reimb_special_approver" class="oe_highlight"/>
+
+                    <button string="Approve" name="get_apprv_hr_manager"
+                        invisible="state != 'first_approve'"
+                        type="object" groups="mt_isy.group_adv_reimb_special_approver" class="oe_highlight"/>
+                </xpath>
+
+                <xpath expr="//button[@name='action_sheet_move_advance']" position="replace">
+                    <button string="Done" name="action_sheet_move_advance" invisible="state != 'approved_hr_manager'" groups="account.group_account_manager,account.group_account_user" type="object" class="oe_highlight o_expense_sheet_approve"/>
+                </xpath>
+                <xpath expr="//button[@name='get_reject']" position="attributes">
+                    <attribute name="invisible">state not in ['confirm','check']</attribute>
+                </xpath>
+
+                <button name="get_confirm" position="attributes">
+                    <attribute name="invisible">state != 'draft'</attribute>
+                </button>
+                <button name="get_confirm" position="after">
+                    <button string="First Check" class="oe_highlight" name="get_first_check" type="object"
+                        invisible="not (state == 'confirm' and first_checker_id != False)" groups="mt_isy.group_adv_reimb_first_checker"/>
+
+                    <button string="Check" class="oe_highlight" name="get_check" type="object"
+                        invisible="not (state == 'confirm' and checker_id != False and created_by_director == False)" groups="mt_isy.group_adv_reimb_checker"/>
+
+                    <button string="Check" class="oe_highlight" name="get_check" type="object"
+                        invisible="state != 'first_check'" groups="mt_isy.group_adv_reimb_checker"/>
+
+                    <button string="First Approval" class="oe_highlight" name="get_first_approval" type="object"
+                        invisible="not (state == 'check' and first_approver_id != False and coo_final_approver == False)" groups="mt_isy.group_adv_reimb_approver"/>
+
+                    <button string="First Approval" class="oe_highlight" name="get_first_approval" type="object"
+                        invisible="not (state == 'confirm' and checker_id == False and coo_final_approver == False)" groups="mt_isy.group_adv_reimb_approver"/>
+                </button>
+
+                <button name="get_done" position="attributes">
+                    <attribute name="string">Pay</attribute>
+                    <attribute name="invisible">state != 'paid'</attribute>
+                    <attribute name="groups">account.group_business_manager,account.group_cashier</attribute>
+                </button>
+                <button name="request_set" position="attributes">
+                    <attribute name="invisible">state != 'reject'</attribute>
+                </button>
+                <button name="get_done" position="after">
+                    <button string="Make Clearance" class="oe_highlight" name="make_clearance" type="object" invisible="adv_exp_type == 'expense' or state not in ('done','partial')"/>
+                    <button
+                        string="Make Settlement"
+                        class="oe_highlight"
+                        name="make_settlement"
+                        type="object"
+                        invisible="adv_exp_type == 'advance' or (salary_advance == True and state == 'payable') or (state != 'payable' and salary_advance == True) or (state != 'payable' and salary_advance == False)"/>
+                </button>
+                <field name="state" position="replace">
+                    <field name="state" invisible="1"/>
+                    <field name="state_exp" widget="statusbar" invisible="adv_exp_type != 'expense'" statusbar_visible="draft,confirm,check,approved_hr_manager,payable,paid,cleared" colspan="2"/>
+                    <field name="state_adv" widget="statusbar" invisible="adv_exp_type != 'advance'" statusbar_visible="draft,confirm,check,approved_hr_manager,partial,paid,done,cleared" colspan="2"/>
+                </field>
+
+                <xpath expr="//field[@name='department_id']" position="replace"/>
+
+                <page name="advance" position="replace">
+                    <page name="advance" string="Advance Expense Lines">
+                        <field name="advance_expense_line_ids" context="{'adv_exp_type': adv_exp_type}" readonly="state not in ['draft']">
+                            <list editable="bottom">
+                                <field name="adv_exp_type" column_invisible="True"/>
+                                <field name="product_id" options="{'no_create': True, 'no_open': True}" readonly="adv_exp_type == 'advance'"/>
+                                <field name="description" column_invisible="True"/>
+                                <field name="company_currency_id" groups="base.group_no_one"/>
+                                <field name="amount_difference" widget="monetary" options="{'currency_field': 'company_currency_id'}" groups="account.group_account_user,purchase.group_purchase_manager"/>
+                                <field name="unit_amount" required="1" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                                <field name="quantity"/>
+                                <field name="currency_id"/>
+                                <field name="total_amount" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                                <field name="state"/>
+                            </list>
+                        </field>
+                        <group string="Reason for Advance">
+                            <field name="reason_for_advance" readonly="state in ['done','paid','confirm','check','approved_hr_manager']" nolabel="1" placeholder="Reason for Advance............." colspan="2"/>
+                        </group>
+                        <group string="Comment">
+                            <field name="comment" readonly="state in ['done','paid']" nolabel="1" placeholder="Add Comment" colspan="2"/>
+                        </group>
+                    </page>
+
+                    <page name="clearance" string="Advance Clearance Lines" invisible="adv_exp_type == 'expense'">
+                        <group col="4">
+                            <field name="salary_advance" invisible="1"/>
+                            <field name="cash_cleared_amount" readonly="salary_advance == True or state not in ['done','partial']"/>
+                            <field name="cash_clearance_date" required="salary_advance == False and state == 'done'" readonly="salary_advance == True or state not in ['done','partial']"/>
+                            <field name="adv_exp_type" invisible="1"/>
+                        </group>
+                        <field name="advance_expense_clearance_line_ids" readonly="salary_advance == True or state not in ['done','partial']">
+                            <list>
+                                <field name="product_id"/>
+                                <field name="description"/>
+                                <field name="unit_amount" required="1" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                                <field name="quantity"/>
+                                <field name="currency_id"/>
+                                <field name="total_amount" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                                <field name="cls_move_id"/>
+                            </list>
+                        </field>
+                    </page>
+                </page>
+
+                <field name="move_id" position="after">
+                    <field name="cls_journal_id" required="state == 'done' and adv_exp_type == 'advance'" invisible="adv_exp_type == 'expense'"/>
+                    <field name="account_clearance_date" invisible="adv_exp_type == 'expense'"/>
+                    <field name="clearnce_account_by_id" invisible="adv_exp_type == 'expense'"/>
+                    <field name="settlement_date" invisible="adv_exp_type == 'advance'"/>
+                    <field name="settlement_account_by_id" invisible="adv_exp_type == 'advance'"/>
+                    <field name="settlement_move_id" invisible="adv_exp_type == 'advance'"/>
+                    <field name="both_approval" force_save="1" readonly="1"/>
+                </field>
+                <field name="journal_id" position="replace">
+                    <field name="journal_id" readonly="state in ('done', 'paid', 'cleared', 'partial', 'payable', 'cancel', 'reject')"/>
+                    <field name="exp_journal_id" invisible="adv_exp_type == 'advance'"/>
+                </field>
+            </field>
+        </record>
+
+        <record model="ir.ui.menu" id="employee_expense_advance.custom_menu_advance_expense_employee">
+            <field name="name">Cash Advances</field>
+            <field name="sequence">1</field>
+        </record>
+
+        <menuitem name="Employee Reimbursement" id="menu_reimbursement_expense_employee" parent="hr_expense.menu_hr_expense_root" sequence="2" groups="base.group_user"/>
+
+        <record model="ir.actions.act_window" id="action_employee_advance">
+            <field name="name">Advance Requests</field>
+            <field name="res_model">employee.advance.expense</field>
+            <field name="view_mode">list,form</field>
+            <field name="context">{'default_adv_exp_type': 'advance'}</field>
+            <field name="domain">[('adv_exp_type', '=', 'advance')]</field>
+        </record>
+        <menuitem name="Advance Requests" id="employee_expense_advance.custom_menu_advance_expense_request" action="mt_isy.action_employee_advance" parent="employee_expense_advance.custom_menu_advance_expense_employee" sequence="12"/>
+
+        <record model="ir.actions.act_window" id="action_employee_expense">
+            <field name="name">Reimbursement Requests</field>
+            <field name="res_model">employee.advance.expense</field>
+            <field name="view_mode">list,form</field>
+            <field name="context">{'default_adv_exp_type': 'expense'}</field>
+            <field name="domain">[('adv_exp_type', '=', 'expense')]</field>
+        </record>
+        <menuitem name="Reimbursement Requests" id="menu_expense_request" action="action_employee_expense" parent="menu_reimbursement_expense_employee" sequence="12"/>
+
+        <record id="employee_advance_expense_form_view_inherit" model="ir.ui.view">
+            <field name="name">employee.advance.expense.form.view</field>
+            <field name="model">employee.advance.expense</field>
+            <field name="inherit_id" ref="employee_expense_advance.employee_advance_expense_form_view"/>
+            <field name="arch" type="xml">
+                <button name="exit_cancel" position="replace">
+                    <button string="Cancel" name="exit_cancel" type="object" invisible="state not in ('paid','draft')" groups="hr_expense.group_hr_expense_user"/>
+                </button>
+                <field name="account_validate_date" position="before">
+                    <field name="hr_done_date"/>
+                </field>
+                <field name="user_id" position="before">
+                    <field name="is_asset"/>
+                    <field name="p_type" required="state in ('draft','confirm', 'check','approved_hr_manager') and adv_exp_type == 'advance'" readonly="state not in ('draft','confirm','check','approved_hr_manager')" invisible="adv_exp_type != 'advance'"/>
+                </field>
+            </field>
+        </record>
+
+        <record id="view_isy_expense_settlement" model="ir.ui.view">
+            <field name="name">Settlement Form</field>
+            <field name="model">expense.settlement</field>
+            <field name="arch" type="xml">
+                <form string="Settlement">
+                    <group>
+                        <group>
+                            <field name="name" required="1"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="amount" required="1" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="1"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="make_expense_settlement" string="Settle" type="object" class="oe_highlight"/>
+                        or
+                        <button string="Cancel" class="oe_link" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="employee_expense_advance.action_employee_advance_expense_approve"
+                model="ir.actions.act_window">
+            <field name="domain">
+                [('state', 'in', ['check'])]
+            </field>
+        </record>
+
+
+    </data>
+</odoo>

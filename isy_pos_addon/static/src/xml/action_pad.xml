@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="isy_pos_addon.ActionpadWidget" t-inherit="point_of_sale.ActionpadWidget" t-inherit-mode="extension">
+        <xpath expr="//SelectPartnerButton" position="after">
+            <NoteButton
+                label.translate="Customer Note"
+                class="'btn btn-secondary btn-lg lh-lg text-truncate w-auto'"
+                icon="'fa fa-sticky-note'"/>
+        </xpath>
+    </t>
+</templates>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_create_opex_line" model="ir.actions.act_window">
+        <field name="name">Generate Opex Line</field>
+        <field name="res_model">x_opex.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="x_opex_wizard" model="ir.ui.view">
+        <field name="name">x.opex.wizard</field>
+        <field name="model">x_opex.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <p>It will generate Opex lines for the month you chose according to the previous month's data if it doesn't exist.
+                </p>
+                <group>
+                    <field name="month_for"/>
+                </group>
+                <footer>
+                    <button string="Generate"
+                        class="btn-primary"
+                        name="action_create_line"
+                        type="object"/>
+                    <button string="Cancel"
+                        class="btn-secondary"
+                        special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_invoice_document_isy_receipt">
+        <t t-call="account_report_customization.external_layout_isy_invoice">
+            <t t-set="o" t-value="o.sudo().with_company(o.company_id).with_context(lang=lang)"/>
+            <div class="page isy-invoice-page" style="line-height:1.5;">
+                <style>
+                    body.o_body_pdf { overflow: visible !important; }
+                    .isy-invoice-page { color: #000000 !important; }
+                    table.isy-no-border,
+                    table.isy-no-border tr,
+                    table.isy-no-border td,
+                    table.isy-no-border th {
+                        border: 0px solid transparent !important;
+                        border-width: 0 !important;
+                    }
+                </style>
+                <div style="text-align:center; font-family:Arial; font-size:20px; color:#000000; font-weight:bold;">
+                    RECEIPT
+                </div>
+                <br/>
+                <table class="isy-no-border o_ignore_layout_styling" style="width:100%; border-collapse:collapse; font-family:Arial; font-size:16px; color:#000000; padding:5px;">
+                    <tr>
+                        <td style="width:50%; border:0px solid transparent !important;"/>
+                        <td style="width:25%; border:0px solid transparent !important; text-align:right; color:#000000; font-size:16px; font-family:Arial; vertical-align:top;">
+                            <strong style="color:#000000;">Invoice Date:</strong>
+                            <br/>
+                            <span t-field="o.invoice_date" style="font-size:16px; color:#000000;"/>
+                        </td>
+                        <td style="width:25%; border:0px solid transparent !important; text-align:right; color:#000000; font-size:16px; font-family:Arial; vertical-align:top;">
+                            <strong style="color:#000000;">Invoice #:</strong>
+                            <br/>
+                            <span t-field="o.display_name" style="font-size:16px; color:#000000;"/>
+                        </td>
+                    </tr>
+                </table>
+                <br/>
+                <div style="font-family:Arial; font-size:16px; color:#000000;">
+                    <strong style="color:#000000;">Bill to: </strong>
+                    <br/>
+                    <div t-if="not o.x_company_info">
+                        <span t-field="o.x_studio_father_name" style="font-family:Arial; font-size:16px; color:#000000"/>,
+                        <span t-field="o.x_studio_mother_name" style="font-family:Arial; font-size:16px; color:#000000"/>
+                    </div>
+                    <span t-field="o.x_company_info" style="font-family:Arial; font-size:16px; color:#000000"/>
+                </div>
+                <br/>
+
+                <t t-set="lines" t-value="o._get_move_lines_to_report()"/>
+                <t t-set="display_discount" t-value="any(l.discount for l in lines)"/>
+                <t t-set="current_section" t-value="None"/>
+                <t t-set="current_subtotal" t-value="0"/>
+                <t t-set="colspan" t-value="5"/>
+                <t t-if="display_discount">
+                    <t t-set="colspan" t-value="6"/>
+                </t>
+                <table class="table table-bordered o_ignore_layout_styling" name="invoice_line_table" style="width:100%; table-layout:fixed; color:#000000; font-family:Arial; font-size:16px; padding:5px;">
+                    <tr style="border-top: 1px solid #000000; border-bottom: 1px solid #000000;">
+                        <td style="color:#000000; font-size:16px; font-family:Arial; font-weight:bold; width:20%; padding:5px;">Student</td>
+                        <td style="color:#000000; font-size:16px; font-family:Arial; font-weight:bold; width:30%; padding:5px;">Description</td>
+                        <td style="color:#000000; font-size:16px; font-family:Arial; font-weight:bold; width:16%; padding:5px;">Charge Date</td>
+                        <td style="color:#000000; font-size:16px; font-family:Arial; font-weight:bold; width:16%; padding:5px;">Due Date</td>
+                        <td t-if="display_discount" style="color:#000000; font-size:16px; font-family:Arial; font-weight:bold; text-align:right; padding:5px;">Disc.(%)</td>
+                        <td style="color:#000000; font-size:16px; font-family:Arial; font-weight:bold; text-align:right; width:18%; padding:5px;">Amount</td>
+                    </tr>
+                    <t t-foreach="lines" t-as="line">
+                        <tr t-att-class="'bg-200 fw-bold' if line.display_type == 'line_section' else 'fst-italic' if line.display_type == 'line_note' else ''">
+                            <t t-if="line.display_type == 'product'">
+                                <t t-set="current_subtotal" t-value="current_subtotal + line.price_subtotal"/>
+                                <td style="font-size:16px; color:#000000; padding:5px;">
+                                    <span t-field="line.x_studio_student_1"/>
+                                </td>
+                                <td style="font-size:16px; color:#000000; padding:5px;">
+                                    <span t-field="line.product_id" style="color:#000000"/>
+                                </td>
+                                <td class="text-start" style="font-size:16px; color:#000000; padding:5px;">
+                                    <span t-field="line.x_studio_charge_date" style="color:#000000"/>
+                                </td>
+                                <td class="text-start" style="font-size:16px; color:#000000; padding:5px;">
+                                    <span t-field="line.x_studio_due_date" style="color:#000000"/>
+                                </td>
+                                <td t-if="display_discount" class="text-end" style="font-size:16px; color:#000000; padding:5px;">
+                                    <span t-field="line.discount"/>
+                                </td>
+                                <td class="text-end" style="font-size:16px; color:#000000; padding:5px; text-align:right;">
+                                    <span t-field="line.price_subtotal" style="color:#000000; font-size:16px" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                </td>
+                            </t>
+                            <t t-elif="line.display_type == 'line_section'">
+                                <td t-att-colspan="colspan">
+                                    <span t-field="line.name"/>
+                                </td>
+                                <t t-set="current_section" t-value="line"/>
+                                <t t-set="current_subtotal" t-value="0"/>
+                            </t>
+                            <t t-elif="line.display_type == 'line_note'">
+                                <td t-att-colspan="colspan">
+                                    <span t-field="line.name"/>
+                                </td>
+                            </t>
+                        </tr>
+                        <t t-if="current_section and (line_last or lines[line_index + 1].display_type == 'line_section')">
+                            <tr class="is-subtotal text-end">
+                                <td t-att-colspan="colspan">
+                                    <strong class="me-2">Subtotal</strong>
+                                    <span t-esc="current_subtotal" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                </td>
+                            </tr>
+                        </t>
+                    </t>
+                </table>
+
+                <table class="isy-no-border o_ignore_layout_styling" style="width:100%; border-collapse:collapse; margin-top:8px;">
+                    <tr>
+                        <td style="width:50%; border:0px solid transparent !important;"/>
+                        <td style="width:50%; border:0px solid transparent !important; padding:0; vertical-align:top;">
+                            <table class="isy-no-border o_ignore_layout_styling" style="width:100%; border-collapse:collapse; font-family:Arial; font-size:16px; color:#000000;">
+                                <tr>
+                                    <td style="border:0px solid transparent !important; border-top:1px solid #000000 !important; color:#000000; font-weight:bold; font-family:Arial; font-size:16px;">
+                                        Total Invoice Amount
+                                    </td>
+                                    <td style="border:0px solid transparent !important; border-top:1px solid #000000 !important; text-align:right; color:#000000; font-family:Arial; font-size:16px; white-space:nowrap;">
+                                        <span t-esc="o.amount_total"
+                                              t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"
+                                              style="color:#000000; font-size:16px;"/>
+                                    </td>
+                                </tr>
+                                <t t-set="payments_vals" t-value="o.sudo().invoice_payments_widget and o.sudo().invoice_payments_widget['content'] or []"/>
+                                <t t-foreach="payments_vals" t-as="payment_vals">
+                                    <tr>
+                                        <td style="color:#000000; font-size:16px; font-family:Arial;">
+                                            <t t-if="(payment_vals.get('journal_name') and 'deposit' in payment_vals['journal_name'].lower()) or (payment_vals.get('name') and 'deposit' in payment_vals['name'].lower()) or (payment_vals.get('ref') and 'deposit' in payment_vals['ref'].lower())">
+                                                Credited on <t t-esc="payment_vals['date']"/>
+                                            </t>
+                                            <t t-else="">
+                                                Received on <t t-esc="payment_vals['date']"/>
+                                            </t>
+                                        </td>
+                                        <td style="text-align:right; color:#000000; font-size:16px; font-family:Arial; white-space:nowrap;">
+                                            <span t-esc="payment_vals['amount']"
+                                                  t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"
+                                                  style="color:#000000; font-size:16px;"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                                <t t-if="len(payments_vals) &gt; 0">
+                                    <tr>
+                                        <td style="border-top:1px solid #000000; color:#000000; font-size:16px; font-family:Arial; font-weight:bold;">
+                                            Amount Due
+                                        </td>
+                                        <td style="border-top:1px solid #000000; text-align:right; color:#000000; font-size:16px; font-family:Arial; white-space:nowrap;">
+                                            <span t-esc="o.amount_residual"
+                                                  t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"
+                                                  style="color:#000000; font-size:16px;"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+                <br/><br/>
+                <div style="font-family:Arial; font-size:16px; color:#000000; text-align:center;">
+                    This is an ISY computer-generated receipt and no signature is required.
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_invoice_student_receipt">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-set="lang" t-value="o.partner_id.lang"/>
+                <t t-call="account_report_customization.report_invoice_document_isy_receipt" t-lang="lang"/>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_invoice_isy_receipt" model="ir.actions.report">
+        <field name="name">Student Invoice Receipt</field>
+        <field name="model">account.move</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">account_report_customization.report_invoice_student_receipt</field>
+        <field name="report_file">account_report_customization.report_invoice_student_receipt</field>
+        <field name="print_report_name">(object._get_report_base_filename())</field>
+        <field name="binding_model_id" ref="account.model_account_move"/>
+        <field name="binding_type">report</field>
+        <field name="is_invoice_report">True</field>
+        <field name="group_ids" eval="[(4, ref('account.group_account_invoice')), (4, ref('account.group_account_readonly'))]"/>
+        <field name="paperformat_id" ref="paperformat_isy_invoice"/>
+    </record>
+</odoo>

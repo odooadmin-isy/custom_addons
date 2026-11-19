@@ -1,0 +1,50 @@
+/* Restore the v17 /my document list instead of v19 icon cards. */
+.o_portal_my_home .o_portal_docs {
+    display: flex;
+    flex-direction: column;
+    --bs-gutter-x: 0;
+    --bs-gutter-y: 0;
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-radius: 0.25rem;
+    overflow: hidden;
+    background: #fff;
+}
+
+.o_portal_my_home .o_portal_category {
+    display: contents;
+}
+
+#portal_common_category,
+#portal_alert_category,
+#portal_client_category,
+#portal_vendor_category {
+    display: none !important;
+}
+
+.o_portal_my_home .o_portal_index_card {
+    width: 100%;
+    max-width: 100%;
+    padding: 0 !important;
+    flex: 0 0 auto;
+}
+
+.o_portal_my_home .o_portal_index_card + .o_portal_index_card {
+    border-top: 1px solid var(--bs-border-color, #dee2e6);
+}
+
+.o_portal_my_home .o_portal_index_card > a {
+    min-height: 2.5rem;
+}
+
+.o_portal_my_home .o_portal_index_card > a:hover {
+    background-color: var(--bs-tertiary-bg, #f8f9fa);
+}
+
+.o_portal_my_home .o_portal_icon,
+.o_portal_my_home .o_portal_index_card .opacity-75 {
+    display: none !important;
+}
+
+.o_portal_my_home .o_portal_doc_spinner {
+    display: none;
+}

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_my_home_menu_leave_request_activities" name="Portal layout : Leave Request menu entries" inherit_id="portal.portal_breadcrumbs" priority="1">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li t-if="page_name == 'holidays'" class="breadcrumb-item">Leave Requests</li>
+        </xpath>
+    </template>
+
+    <template id="portal_my_leave_request" name="Portal My Leave Request: Request entries" inherit_id="portal.portal_my_home" priority="50">
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="before">
+            <t t-set="portal_service_category_enable" t-value="True"/>
+        </xpath>
+        <div id="portal_service_category" position="inside">
+            <t t-if="request.env.user.portal_employee_leave" t-call="portal.portal_docs_entry">
+                <t t-set="title">Leave Requests</t>
+                <t t-set="url" t-value="'/my/leave_request'"/>
+                <t t-set="placeholder_count" t-value="'holidays_count'"/>
+                <t t-set="text">View and create your leave requests</t>
+            </t>
+        </div>
+    </template>
+
+    <template id="display_leave_request" name="Display Leave Request">
+        <t t-if="request.env.user.portal_employee_leave" t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <div class="row mb-3">
+                <div class="col-12">
+                    <a t-att-href="'/web#action=hr_holidays.hr_leave_action_my&amp;model=hr.leave&amp;view_type=form'" class="btn btn-info">New Leave Request</a>
+                </div>
+            </div>
+            <t t-if="holidays" t-call="portal.portal_table">
+                <thead>
+                    <tr>
+                        <th>Leave Type</th>
+                        <th>Description</th>
+                        <th>Start Date</th>
+                        <th>End Date</th>
+                        <th>Number of Days</th>
+                        <th>Status</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <t t-foreach="holidays" t-as="holiday">
+                        <tr>
+                            <td class="text-start">
+                                <span t-field="holiday.holiday_status_id"/>
+                            </td>
+                            <td>
+                                <span t-field="holiday.name"/>
+                            </td>
+                            <td class="text-start">
+                                <span t-field="holiday.date_from"/>
+                            </td>
+                            <td>
+                                <span t-field="holiday.date_to"/>
+                            </td>
+                            <td>
+                                <span t-field="holiday.number_of_days"/>
+                            </td>
+                            <td>
+                                <span class="badge text-bg-info rounded-pill" t-out="dict(holiday._fields['state'].selection).get(holiday.state)"/>
+                            </td>
+                            <td>
+                                <a class="btn btn-sm btn-info"
+                                   t-att-href="'/web#return_label=Website&amp;model=hr.leave&amp;id=%s&amp;view_type=form' % (holiday.id)">
+                                    <i class="fa fa-edit"/>
+                                </a>
+                            </td>
+                        </tr>
+                    </t>
+                </tbody>
+            </t>
+            <p t-else="" class="alert alert-info">There are currently no leave requests for your account.</p>
+        </t>
+    </template>
+
+    <template id="not_allowed_leave_request" name="Access Denied">
+        <t t-call="website.layout">
+            <div id="wrap">
+                <div class="oe_structure"/>
+                <div class="container">
+                    <h1>You are not Allowed Access This Document</h1>
+                    <div>
+                        <a href="/my/home" class="btn btn-lg btn-primary">Back</a>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,91 @@
+<odoo>
+    <data>
+        <!-- Complete page of the maintenance Request -->
+
+        <template id="clinic_requests" name="Portal layout : clinic menu entries" inherit_id="portal.portal_breadcrumbs" priority="20">
+            <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+                <li t-if="page_name == 'clinic_request' or clinic_request" t-attf-class="breadcrumb-item #{'active ' if not clinic_request else ''}">
+                    <a t-if="clinic_requests" t-attf-href="/my/clinic_requests?{{ keep_query() }}">Clinic Requests</a>
+                    <t t-else="">Clinic Requests</t>
+                </li>
+                <li t-if="clinic_request" class="breadcrumb-item active">
+                    <t t-esc="clinic_request.name"/>
+                </li>
+            </xpath>
+        </template>
+
+        <template id="portal_clinic_requests" name="Clinic Request Portal" inherit_id="portal.portal_my_home" priority="20">
+            <xpath expr="//div[hasclass('o_portal_docs')]" position="before">
+                <t t-set="portal_service_category_enable" t-value="True"/>
+            </xpath>
+            <div id="portal_service_category" position="inside">
+                <t t-if="request.env.user.portal_clinic_request or request.env.user.portal_clinic_request_user" t-call="portal.portal_docs_entry">
+                    <t t-set="title">Clinic Requests</t>
+                    <t t-set="url" t-value="'/my/clinic_requests'"/>
+                    <t t-set="placeholder_count" t-value="'clinic_requests_count'"/>
+                    <t t-set="text">Follow your clinic requests</t>
+                </t>
+            </div>
+        </template>
+
+        <template id="portal_my_clinic_requests" name="My Clinic Requests">
+            <t t-call="portal.portal_layout">
+                <t t-set="breadcrumbs_searchbar" t-value="True"/>
+
+                <t t-call="portal.portal_searchbar">
+                    <t t-set="title">Clinic Requests</t>
+                </t>
+                <hr/>
+                <div class="row">
+                    <div class="form-group">
+                        <div class="col-sm-12">
+                            <a t-attf-href="/web#view_type=form&amp;model=isy.clinic.request&amp;&amp;action=isy_ticketing.menu_isy_clinic_request_action" class="btn btn-info">New Clinic Request</a>
+                        </div>
+                    </div>
+                </div>
+                <hr/>
+                <t t-call="portal.portal_table">
+                    <thead>
+                        <tr class="active">
+                            <th></th>
+                            <th>Ref #</th>
+                            <th>Subject</th>
+                            <th>Request Person</th>
+                            <th>Assign Person</th>
+                            <th>Event Date</th>
+                            <th class="text-end">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="clinic_requests" t-as="me_req">
+                            <tr>
+                                <td>
+                                    <a class="btn btn-info" t-att-href="'/web#return_label=Website&amp;model=isy.clinic.request&amp;id=%s&amp;view_type=form' % (me_req.id)">
+                                        <i class="fa fa-edit"></i>
+                                    </a>
+                                </td>
+                                <td>
+                                    <t t-esc="me_req.name" t-if="me_req.name"/>
+                                </td>
+                                <td>
+                                    <t t-esc="me_req.subject" t-if="me_req.subject"/>
+                                </td>
+                                <td>
+                                    <t t-esc="me_req.request_person.name" t-if="me_req.request_person"/>
+                                </td>
+                                <td>
+                                    <t t-esc="me_req.assign_person_id.name" t-if="me_req.assign_person_id"/>
+                                </td>
+                                <td>
+                                    <t t-esc="me_req.event_date" t-if="me_req.event_date"/>
+                                </td>
+                                <td class="text-end"><t class="badge rounded-pill text-bg-info" t-esc="dict(me_req._fields['state'].selection).get(me_req.state)"/></td>
+
+                            </tr>
+                        </t>
+                    </tbody>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>

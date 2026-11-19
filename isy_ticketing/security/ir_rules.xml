@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+
+        <record model="ir.rule" id="isy_ticketing.isy_ticketing_requests_rule">
+            <field name="name">Only Portal User see own records.</field>
+            <field name="model_id" ref="isy_ticketing.model_isy_ticketing_requests"/>
+            <!-- <field name="domain_force">['|','|','|',('message_partner_ids','in',[user.partner_id.id]),('create_uid', 'child_of', user.id),('user_ids', 'in', [user.id]), ('driver_id','=',user.id)]</field> -->
+            <field name="domain_force">['|','|','|',('message_partner_ids','in',[user.partner_id.id]),('create_uid', '=', user.id),('user_ids', 'in', [user.id]), ('driver_id','=',user.id)]</field>
+            <field name="groups" eval="[(4, ref('base.group_portal')),(4, ref('isy_ticketing.group_mr_requestor')),(4, ref('isy_ticketing.group_tnr_requestor')),(4, ref('isy_ticketing.group_ser_requestor'))]"/>
+        </record>
+
+        <record model="ir.rule" id="isy_ticketing.isy_ticketing_requests_rule_user">
+            <field name="name">Only internal User see own records.</field>
+            <field name="model_id" ref="isy_ticketing.model_isy_ticketing_requests"/>
+            <field name="domain_force">[('id', '!=', -1)]</field>
+            <field name="groups" eval="[(4, ref('isy_ticketing.group_mr_user')),(4, ref('isy_ticketing.group_tnr_user')),(4, ref('isy_ticketing.group_ser_user'))]"/>
+        </record>
+
+        <record model="ir.rule" id="isy_ticketing.isy_technology_request_rule">
+            <field name="name">Only Technology Portal User see own records.</field>
+            <field name="model_id" ref="isy_ticketing.model_isy_technology_request"/>
+            <field name="domain_force">['|',('request_person_email', '=', user.login), ('message_partner_ids', 'in', [user.partner_id.id])]</field>
+            <field name="groups" eval="[(4, ref('base.group_portal')),(4, ref('isy_ticketing.group_tyr_requestor'))]"/>
+        </record>
+
+        <record model="ir.rule" id="isy_ticketing.isy_technology_request_rule_manager_user">
+            <field name="name">Only Technology Portal User see own records.</field>
+            <field name="model_id" ref="isy_ticketing.model_isy_technology_request"/>
+            <field name="domain_force">[('id', '!=',-1)]</field>
+            <field name="groups" eval="[(4, ref('isy_ticketing.group_tyr_user')),(4, ref('isy_ticketing.group_tyr_manager'))]"/>
+        </record>
+
+        <!-- Audio / Visual Requests Records rules-->
+        <record model="ir.rule" id="isy_ticketing.isy_audio_request_rule">
+            <field name="name">Only Techology Portal User see own audio reqest records.</field>
+            <field name="model_id" ref="isy_ticketing.model_isy_audio_request"/>
+            <field name="domain_force">['|',('request_person_email', '=', user.login), ('message_partner_ids', 'in', [user.partner_id.id])]</field>
+            <field name="groups" eval="[(4, ref('base.group_portal')),(4, ref('isy_ticketing.group_alr_requestor'))]"/>
+        </record>
+
+        <record model="ir.rule" id="isy_ticketing.isy_audio_request_rule_manager_user">
+            <field name="name">Only Audio Visual User see own records.</field>
+            <field name="model_id" ref="isy_ticketing.model_isy_audio_request"/>
+            <field name="domain_force">[('id', '!=',-1)]</field>
+            <field name="groups" eval="[(4, ref('isy_ticketing.group_alr_user')),(4, ref('isy_ticketing.group_alr_manager'))]"/>
+        </record>
+
+        <!-- override base rule -->
+        <function name="write" model="ir.model.data">
+            <function name="search" model="ir.model.data">
+                <value eval="[('module', '=', 'base'), ('name', '=', 'res_partner_portal_public_rule')]"/>
+            </function>
+            <value eval="{'noupdate': False}"/>
+        </function>
+
+        <record model="ir.rule" id="base.res_partner_portal_public_rule">
+            <field name="name">res_partner: portal/public: read access on my commercial partner</field>
+            <field name="model_id" ref="base.model_res_partner"/>
+            <field name="domain_force">[('id', 'child_of', user.commercial_partner_id.id)]</field>
+            <field name="groups" eval="[(3, ref('base.group_portal'))]"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+            <field name="perm_write" eval="False"/>
+        </record>
+
+</odoo>

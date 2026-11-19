@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="update_license_user_login_state" model="ir.cron">
+        <field name="name">Update User Login Status</field>
+        <field name="model_id" ref="base.model_res_users"/>
+        <field name="state">code</field>
+        <field name="code">model.update_user_login_state()</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">hours</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="update_show_log" model="ir.cron">
+        <field name="name">Update Show Log</field>
+        <field name="model_id" ref="login_attempts.model_login_detail"/>
+        <field name="state">code</field>
+        <field name="code">model.update_show_log()</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">minutes</field>
+        <field name="active" eval="True"/>
+    </record>
+</odoo>

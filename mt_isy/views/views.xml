@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_isy_budget_display_wizard" model="ir.ui.view">
+            <field name="name">CCM Budget</field>
+            <field name="model">budget.display.cost.manager.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Budget">
+                    <group>
+                        <group>
+                            <field name="user_id" widget="selection" groups="capex_opex_report.group_budget_ccm_user_selection"/>
+                            <field name="name" required="1" domain="[('ccm_budget','=',1)]"/>
+                            <field name="use_default_rate" widget="boolean_toggle"/>
+                            <field name="currency_rate" invisible="use_default_rate == True"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="generate_budget_list" string="Generate" type="object" class="oe_highlight"/>
+                        or
+                        <button string="Cancel" class="oe_link" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+        <record id="action_view_isy_budget_display_wizard" model="ir.actions.act_window">
+            <field name="name">CCM Budget</field>
+            <field name="res_model">budget.display.cost.manager.wizard</field>
+            <field name="view_id" ref="view_isy_budget_display_wizard"/>
+            <field name="target">new</field>
+        </record>
+
+        <record id="view_isy_budget_display_result_dummy" model="ir.ui.view">
+            <field name="name">CCM Budget</field>
+            <field name="model">budget.display.cost.manager.dummy</field>
+            <field name="arch" type="xml">
+                <list string="Budget" create="false"></list>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="view_isy_budget_display_result_menu_action">
+            <field name="name">Budget</field>
+            <field name="res_model">budget.display.cost.manager.dummy</field>
+            <field name="view_mode">list</field>
+            <field name="view_id" ref="mt_isy.view_isy_budget_display_result_dummy"/>
+        </record>
+
+        <menuitem id="main_menu_action_view_isy_budget_display_wizard" name="CCM Budget" sequence="17" action="view_isy_budget_display_result_menu_action"/>
+        <!-- <menuitem id="view_isy_budget_display_result_menu" name="CCM Budget"  parent="mt_isy.main_menu_action_view_isy_budget_display_wizard" sequence="1"/> -->
+        <menuitem id="menu_action_view_isy_budget_display_wizard" name="CCM Budget (Opex)" action="action_view_isy_budget_display_wizard" parent="mt_isy.main_menu_action_view_isy_budget_display_wizard" sequence="2"/>
+
+        <record id="view_isy_budget_display_result" model="ir.ui.view">
+            <field name="name">CCM Budget</field>
+            <field name="model">budget.display.cost.manager.result</field>
+            <field name="arch" type="xml">
+                <list string="Budget" create="false" decoration-danger="remaining &lt; 0" default_order="name">
+                    <field name="name"/>
+                    <field name="user_id" groups="base.group_no_one"/>
+                    <field name="budget_id" column_invisible="True"/>
+                    <field name="group_id" column_invisible="True"/>
+                    <field name="budget" sum='Total'/>
+                    <field name="actual" sum='Total'/>
+                    <field name="remaining" sum='Total'/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_isy_budget_display_consolidated_wizard" model="ir.ui.view">
+            <field name="name"></field>
+            <field name="model">budget.display.consolidated.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Budget">
+                    <group>
+                        <field name="user_id" widget="selection" groups="capex_opex_report.group_budget_ccm_user_selection"/>
+                        <field name="name" required="1" domain="[('ccm_budget','=',1)]"/>
+                        <field name="use_default_rate" widget="boolean_toggle"/>
+                        <field name="currency_rate" invisible="use_default_rate == True"/>
+                    </group>
+                    <footer>
+                        <button name="generate_budget_list" string="Generate" type="object" class="oe_highlight"/>
+                        or
+                        <button string="Cancel" class="oe_link" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+        <record id="action_view_isy_budget_display_consolidated_wizard" model="ir.actions.act_window">
+            <field name="name">Consolidated Budget</field>
+            <field name="res_model">budget.display.consolidated.wizard</field>
+            <field name="view_id" ref="view_isy_budget_display_consolidated_wizard"/>
+            <field name="target">new</field>
+        </record>
+
+        <record id="view_isy_budget_display_consolidated_result" model="ir.ui.view">
+            <field name="name">Consolidated Budget</field>
+            <field name="model">budget.display.consolidated.result</field>
+            <field name="arch" type="xml">
+                <list string="Budget" create="false" decoration-danger="remaining &#60; 0" default_order="name">
+                    <field name="name"/>
+                    <field name="user_id" groups="base.group_no_one"/>
+                    <field name="budget_id" column_invisible="True"/>
+                    <field name="group_id"  column_invisible="True"/>
+                    <field name="budget_100" sum='Total'/>
+                    <field name="budget" sum='Total'/>
+                    <field name="actual" sum='Total'/>
+                    <field name="remaining_100" sum='Total'/>
+                    <field name="remaining" sum='Total'/>
+                </list>
+            </field>
+        </record>
+
+        <menuitem id="main_menu_isy_budget_display_consolidated_wizard" name="Consolidated Budget" sequence="17" groups="capex_opex_report.group_budget_cosolidated_user" action="view_isy_budget_display_result_menu_action"/>
+        <menuitem id="view_isy_budget_display_consolidated_result_menu" name="Consolidated Budget (Opex)" action="action_view_isy_budget_display_consolidated_wizard" parent="mt_isy.main_menu_isy_budget_display_consolidated_wizard" sequence="1"/>
+
+        <record id="view_isy_budget_display_ccm_wizard_capex" model="ir.ui.view">
+            <field name="name">CCM Budget</field>
+            <field name="model">budget.display.ccm.wizard.capex</field>
+            <field name="arch" type="xml">
+                <form string="Budget">
+                    <group>
+                        <field name="user_id" widget="selection" groups="capex_opex_report.group_budget_cosolidated_user"/>
+                        <field name="name" required="1" domain="[('ccm_budget','=',1)]"/>
+                        <field name="use_default_rate" widget="boolean_toggle"/>
+                        <field name="currency_rate" invisible="use_default_rate == True"/>
+                    </group>
+                    <footer>
+                        <button name="generate_budget_list" string="Generate" type="object" class="oe_highlight"/>
+                        or
+                        <button string="Cancel" class="oe_link" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+        <record id="action_view_isy_budget_display_ccm_wizard_capex" model="ir.actions.act_window">
+            <field name="name">CCM Budget</field>
+            <field name="res_model">budget.display.ccm.wizard.capex</field>
+            <field name="view_id" ref="view_isy_budget_display_ccm_wizard_capex"/>
+            <field name="target">new</field>
+        </record>
+
+        <record id="view_isy_budget_display_ccm_result_capex" model="ir.ui.view">
+            <field name="name">CCM Budget</field>
+            <field name="model">budget.display.ccm.result.capex</field>
+            <field name="arch" type="xml">
+                <list string="Budget" create="false" decoration-danger="remaining &#60; 0" default_order="sequence">
+                    <field name='sequence' column_invisible="True"/>
+                    <field name="name"/>
+                    <field name="budget_id" groups="base.group_no_one"/>
+                    <field name="budget" sum='Total'/>
+                    <field name="actual" sum='Total'/>
+                    <field name="remaining" sum='Total'/>
+                </list>
+            </field>
+        </record>
+
+        <menuitem id="view_isy_budget_display_ccm_result_capex_menu" name="CCM Budget (Capex)" action="action_view_isy_budget_display_ccm_wizard_capex" parent="mt_isy.main_menu_action_view_isy_budget_display_wizard" sequence="3" groups="capex_opex_report.group_budget_ccm_user_capex"/>
+
+        <record id="view_isy_budget_display_consolidated_wizard_capex" model="ir.ui.view">
+            <field name="name">Consolidated Budget</field>
+            <field name="model">budget.display.consolidated.wizard.capex</field>
+            <field name="arch" type="xml">
+                <form string="Budget">
+                    <group>
+                        <field name="user_id" widget="selection" groups="capex_opex_report.group_budget_cosolidated_user"/>
+                        <field name="name" required="1" domain="[('ccm_budget','=',1)]"/>
+                        <field name="use_default_rate" widget="boolean_toggle"/>
+                        <field name="currency_rate" invisible="use_default_rate == True"/>
+                    </group>
+                    <footer>
+                        <button name="generate_budget_list" string="Generate" type="object" class="oe_highlight"/>
+                        or
+                        <button string="Cancel" class="oe_link" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+        <record id="action_view_isy_budget_display_consolidated_wizard_capex" model="ir.actions.act_window">
+            <field name="name">Consolidated Budget</field>
+            <field name="res_model">budget.display.consolidated.wizard.capex</field>
+            <field name="view_id" ref="view_isy_budget_display_consolidated_wizard_capex"/>
+            <field name="target">new</field>
+        </record>
+
+        <record id="view_isy_budget_display_consolidated_result_capex" model="ir.ui.view">
+            <field name="name">Consolidated Budget</field>
+            <field name="model">budget.display.consolidated.result.capex</field>
+            <field name="arch" type="xml">
+                <list string="Budget" create="false" decoration-danger="remaining &#60; 0" default_order="sequence">
+                    <field name='sequence' column_invisible="True"/>
+                    <field name="name"/>
+                    <field name="budget_id" groups="base.group_no_one"/>
+                    <field name="budget_100" sum='Total'/>
+                    <field name="budget" sum='Total'/>
+                    <field name="actual" sum='Total'/>
+                    <field name="remaining_100" sum='Total'/>
+                    <field name="remaining" sum='Total'/>
+                </list>
+            </field>
+        </record>
+
+        <menuitem id="view_isy_budget_display_consolidated_result_capex_menu" name="Consolidated Budget (Capex)" action="action_view_isy_budget_display_consolidated_wizard_capex" parent="mt_isy.main_menu_isy_budget_display_consolidated_wizard" sequence="2" groups='capex_opex_report.group_budget_cosolidated_user'/>
+
+    </data>
+</odoo>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <record id="module_category_isy_employee" model="ir.module.category">
+            <field name="name">ISY Employee</field>
+            <field name="sequence">51</field>
+        </record>
+        <record id="privilege_isy_employee" model="res.groups.privilege">
+            <field name="name">ISY Employee</field>
+            <field name="sequence">51</field>
+            <field name="category_id" ref="module_category_isy_employee"/>
+        </record>
+    </data>
+</odoo>

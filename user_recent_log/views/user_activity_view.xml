@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="user_activity_view_tree" model="ir.ui.view">
+        <field name="name">user.recent.log.list</field>
+        <field name="model">user.recent.log</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="model" column_invisible="True"/>
+                <field name="res_id" column_invisible="True"/>
+                <field name="last_visited_on"/>
+                <field name="user_id"/>
+                <button name="redirect_on_record" string="Redirect on Record" type="object"
+                        class="btn-link" icon="fa-arrow-right"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="user_activity_view_form" model="ir.ui.view">
+        <field name="name">user.recent.log.form</field>
+        <field name="model">user.recent.log</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="redirect_on_record" string="Redirect on Record" type="object"
+                            class="btn-primary" icon="fa-arrow-right"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="model" invisible="True"/>
+                        <field name="res_id" invisible="True"/>
+                        <field name="last_visited_on"/>
+                        <field name="user_id"/>
+                    </group>
+                    <notebook>
+                        <page string="User Activity">
+                            <field name="activity" nolabel="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_user_activity" model="ir.actions.act_window">
+        <field name="name">User Recent Log(s)</field>
+        <field name="res_model">user.recent.log</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+<t t-name="isy_pos_addon.SelectCardCustomerPopup">
+    <div class="popup select-card-customer-popup" role="dialog">
+        <div class="modal-header"><h4 t-esc="props.title"/></div>
+
+        <main class="modal-body">
+            <div class="d-flex justify-content-between mb-2">
+                <span class="text-muted">Amount due</span>
+                <span class="fw-bold" t-esc="money(props.amountDue)"/>
+            </div>
+
+            <ul class="list-group" style="max-height: 340px; overflow-y: auto;">
+                <li t-foreach="props.partners" t-as="partner" t-key="partner.id"
+                    class="list-group-item d-flex align-items-center gap-3"
+                    t-att-class="partner.id === state.selectedId ? 'active' : ''"
+                    style="cursor: pointer;"
+                    t-on-click="() => state.selectedId = partner.id">
+
+                    <img t-att-src="imageUrl(partner)"
+                         class="rounded"
+                         style="width: 64px; height: 64px; object-fit: cover; background: #e9ecef;"
+                         onerror="this.style.visibility='hidden'"
+                         alt=""/>
+
+                    <div class="flex-grow-1">
+                        <div class="fw-bold" t-esc="partner.name"/>
+                        <div t-if="partner.card_barcode" class="small">
+                            Card: <t t-esc="partner.card_barcode"/>
+                        </div>
+                        <div class="small">
+                            Balance: <t t-esc="money(partner.card_balance)"/>
+                            <span t-if="partner.card_balance &lt; props.amountDue"
+                                  class="badge bg-danger ms-1">Insufficient</span>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </main>
+
+        <div class="modal-footer d-flex gap-2">
+            <button class="btn btn-lg btn-primary flex-grow-1"
+                    t-att-disabled="!canConfirm"
+                    t-on-click="confirm">
+                <t t-esc="props.confirmText"/>
+            </button>
+            <button class="btn btn-lg btn-secondary" t-on-click="cancel">
+                <t t-esc="props.cancelText"/>
+            </button>
+        </div>
+    </div>
+</t>
+
+</templates>

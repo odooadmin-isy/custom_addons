@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_payroll_report_view_pivot" model="ir.ui.view">
+        <field name="name">hr.payroll.report.view.pivot</field>
+        <field name="model">hr.payroll.report.view</field>
+        <field name="arch" type="xml">
+            <pivot string="Payslip Analysis">
+                <field name="name" type="row"/>
+                <field name="date_from" interval="month" type="col"/>
+                <field name="net" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="hr_payroll_report_view_graph" model="ir.ui.view">
+        <field name="name">hr.payroll.report.view.graph</field>
+        <field name="model">hr.payroll.report.view</field>
+        <field name="arch" type="xml">
+            <graph string="Payslip Analysis" type="bar" sample="1">
+                <field name="date_from" interval="month"/>
+                <field name="net" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="hr_payroll_report_view_list" model="ir.ui.view">
+        <field name="name">hr.payroll.report.view.list</field>
+        <field name="model">hr.payroll.report.view</field>
+        <field name="arch" type="xml">
+            <list string="Payslip Analysis" create="false" edit="false">
+                <field name="name"/>
+                <field name="job_id"/>
+                <field name="department_id"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="net" sum="Net"/>
+                <field name="state"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="hr_payroll_report_view_search" model="ir.ui.view">
+        <field name="name">hr.payroll.report.view.search</field>
+        <field name="model">hr.payroll.report.view</field>
+        <field name="arch" type="xml">
+            <search string="Payslip Analysis">
+                <field name="name"/>
+                <field name="date_from"/>
+                <field name="department_id"/>
+                <field name="job_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <filter string="Date" name="year" date="date_from" default_period="year"/>
+                <separator/>
+                <filter name="filter_validated" string="Validated" domain="[('state', '=', 'validated')]"/>
+                <filter name="filter_paid" string="Paid" domain="[('state', '=', 'paid')]"/>
+                <filter name="filter_draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="filter_cancel" string="Canceled" domain="[('state', '=', 'cancel')]"/>
+                <separator/>
+                <filter string="Employee" name="group_employee" context="{'group_by': 'name'}"/>
+                <filter string="Job" name="group_job" context="{'group_by': 'job_id'}"/>
+                <filter string="Department" name="group_department" context="{'group_by': 'department_id'}"/>
+                <filter string="Status" name="group_status" context="{'group_by': 'state'}"/>
+                <filter string="Company" name="group_company" groups="base.group_multi_company" context="{'group_by': 'company_id'}"/>
+                <filter string="Month" name="group_month" context="{'group_by': 'date_from:month'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_hr_payslip_view_report" model="ir.actions.act_window">
+        <field name="name">Payslip Report</field>
+        <field name="res_model">hr.payroll.report.view</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="context">{'search_default_year': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No payslips to analyze
+            </p>
+            <p>
+                Check payslip NET amounts by employee, job, department, company, and period.
+            </p>
+        </field>
+    </record>
+
+    <menuitem
+        id="menu_hr_payslip_view_report"
+        name="Payslip Report"
+        parent="hr_payroll.menu_hr_payroll_report"
+        action="action_hr_payslip_view_report"
+        groups="hr_payroll.group_hr_payroll_user"
+        sequence="40"/>
+</odoo>

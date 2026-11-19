@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="assets_reminder_inventory_opening" model="mail.template">
+          <field name="name">New Assets Entry Reminder</field>
+          <field name="email_from">odooadmin@isyedu.org</field>
+          <field name="subject">Reminder : To check new assets in stock opening- [ {{object.name}} ]</field>
+          <field name="email_to">slinn@isyedu.org</field>
+          <field name="email_cc"></field>
+          <field name="model_id" ref="isy_stock.model_internal_stock_transfer"/>
+          <field name="auto_delete" eval="False"/>
+          <field name="body_html">
+            <![CDATA[              
+                <p>Dear <t t-out="object.assets_responsible_person.name"/>,</p>
+
+                <p>New asset items are registered in stock report by <t t-out="object.create_uid.name"/>.</p>
+                <a t-attf-href="https://sas.isyedu.org/web#id={{object.id}}&amp;action=1174&amp;model=internal.stock.transfer&amp;view_type=form&amp;menu_id=424" class="btn btn-beta">Go to record</a>
+                <br>
+                <p></p>
+                <p>
+                <br></p>
+                <p>Sincerely,</p>
+                <p>Odoo Administrator<br></p>
+
+                ]]>
+          </field>
+        </record>
+
+        <record id="automatic_reminder_for_schedule_return_employee" model="mail.template">
+          <field name="name">Automatic Reminder For Schedule Return Employee</field>
+          <field name="email_from">odooadmin@isyedu.org</field>
+          <field name="subject">Stock Return Reminder</field>
+          <field name="email_to">{{object.assigned_person.work_email}}</field>
+          <field name="email_cc"></field>
+          <field name="reply_to">noreply@isyedu.org</field>
+          <!-- <field name="lang">${object.lang}</field> -->
+          <field name="model_id" ref="isy_stock.model_internal_stock_transfer_details"/>
+          <field name="auto_delete" eval="False"/>
+          <field name="body_html">
+            <![CDATA[              
+                <p>Dear <t t-out="object.assigned_person.name"/>,</p>
+                <br/>
+                <p>Please return your inventory items to <t t-out="object.assigned_department.name"/> as the return date was <t t-out='object.date_schedule_return'/>.</p>
+                <br/>
+                <p>Please contact <t t-out='object.assigned_department.name'/> if you have any questions regarding this notification. </p>
+                <p>
+                <br></p>
+                <p>Sincerely,</p>
+                <p>Odoo Admin<br></p>
+
+                ]]>
+          </field>
+        </record>
+
+        <record id="automatic_reminder_for_schedule_return_student" model="mail.template">
+          <field name="name">Automatic Reminder For Schedule Return Student</field>
+          <field name="email_from">odooadmin@isyedu.org</field>
+          <field name="subject">Stock Return Reminder</field>
+          <field name="email_to">{{object.assigned_student.email}}</field>
+          <field name="email_cc"></field>
+          <field name="reply_to">noreply@isyedu.org</field>
+          <!-- <field name="lang">${object.lang}</field> -->
+          <field name="model_id" ref="isy_stock.model_internal_stock_transfer_details"/>
+          <field name="auto_delete" eval="False"/>
+          <field name="body_html">
+            <![CDATA[              
+                <p>Dear <t t-out='object.assigned_student.display_name'/>,</p>
+                <br/>
+                <p>Please return your inventory items to <t t-out="object.assigned_department.name"/> as the return date was <t t-out="object.date_schedule_return"/>.</p>
+                <br/>
+                <p>Please contact <t t-out="object.assigned_department.name"/> if you have any questions regarding this notification. </p>
+                <p>
+                <br></p>
+                <p>Sincerely,</p>
+                <p>Odoo Admin<br></p>
+
+                ]]>
+          </field>
+        </record>
+
+
+
+        <record id="manual_reminder_for_schedule_return_" model="mail.template">
+          <field name="name">Manual Reminder For Schedule Return</field>
+          <field name="email_from">odooadmin@isyedu.org</field>
+          <field name="subject">Stock Return Reminder</field>
+          <field name="email_to">{{object.assigned_to.email}}</field>
+          <field name="email_cc"></field>
+          <field name="reply_to">noreply@isyedu.org</field>
+          <!-- <field name="lang">${object.lang}</field> -->
+          <field name="model_id" ref="isy_stock.model_isy_stock_report"/>
+          <field name="auto_delete" eval="False"/>
+          <field name="body_html">
+            <![CDATA[              
+                <p>Dear <t t-out="object.assigned_to.display_name"/>,</p>
+                <br/>
+                <p>Please return your inventory items to <t t-out="object.assigned_department.name"/> as it is due.</p>
+                <br/>
+                <p>Please contact <t t-out="object.assigned_department.name"/> if you have any questions regarding this notification. </p>
+                <p>
+                <br></p>
+                <p>Sincerely,</p>
+                <p>Odoo Admin<br></p>
+
+                ]]>
+          </field>
+        </record>
+
+
+        <record id="stock_reserve_inventory_user_noti" model="mail.template">
+          <field name="name">Stock Reserve from PS</field>
+          <field name="email_from">odooadmin@isyedu.org</field>
+          <field name="subject">IT Stock Reserved by {{object.contact_reserved.name}}</field>
+          <field name="email_to">zphtet@isyedu.org</field>
+          <!-- <field name="lang">${object.lang}</field> -->
+          <field name="model_id" ref="isy_stock.model_isy_stock_report"/>
+          <field name="auto_delete" eval="False"/>
+          <field name="body_html">
+            <![CDATA[              
+<p>Dear Zar Ni Phyo Htet,</p>
+<p>
+<t t-out="object.get_mail_product_name()"/> : <t t-out="object.serial_number"/> has been reserved by <t t-out="object.contact_reserved.name"/> &lt;<t t-out="object.user_email"/>&gt;. Please make that product checkout.
+</p>
+<p></p>
+<p>
+                <a t-attf-href="https://sas.isyedu.org/web#id={{object.id}}&amp;action=1176&amp;model=isy.stock.report&amp;view_type=form&amp;menu_id=424" class="btn btn-beta" style="border-image-width:1;border-image-source:none;border-image-slice:100%;border-image-repeat:stretch;border-image-outset:0;" data-original-title="" title="" aria-describedby="tooltip108011">Go to Stock Report</a>
+                
+          </p>
+<p>Sincerely,</p>
+<p>Odoo Administrator<br></p>
+                ]]>
+          </field>
+        </record>
+
+        <record id="stock_cancel_inventory_user_noti" model="mail.template">
+          <field name="name">Stock Cancel from PS</field>
+          <field name="email_from">odooadmin@isyedu.org</field>
+          <field name="subject">IT Stock Cancelled by {{object.contact_reserved.name}}</field>
+          <field name="email_to">zphtet@isyedu.org</field>
+          <!-- <field name="lang">${object.lang}</field> -->
+          <field name="model_id" ref="isy_stock.model_isy_stock_report"/>
+          <field name="auto_delete" eval="False"/>
+          <field name="body_html">
+            <![CDATA[              
+<p>Dear Zar Ni Phyo Htet,</p>
+<p>
+<t t-out="object.get_mail_product_name()"/> : <t t-out="object.serial_number"/> has been cancelled by <t t-out="object.contact_reserved.name"/> &lt;<t t-out="object.user_email"/>&gt;.
+</p>
+<p></p>
+<p>
+                <a t-attf-href="https://sas.isyedu.org/web#id={{object.id}}&amp;action=1176&amp;model=isy.stock.report&amp;view_type=form&amp;menu_id=424" class="btn btn-beta" style="border-image-width:1;border-image-source:none;border-image-slice:100%;border-image-repeat:stretch;border-image-outset:0;" data-original-title="" title="" aria-describedby="tooltip108011">Go to Stock Report</a>
+                
+          </p>
+
+<p>Sincerely,</p>
+<p>Odoo Administrator<br></p>
+                ]]>
+          </field>
+        </record>
+
+        <record id="stock_cancel_inventory_user_noti_tocheckin" model="mail.template">
+          <field name="name">Stock Cancel from PS to checkin</field>
+          <field name="email_from">odooadmin@isyedu.org</field>
+          <field name="subject">IT Stock Cancelled by {{object.contact_reserved.name}}</field>
+          <field name="email_to">zphtet@isyedu.org</field>
+          <!-- <field name="lang">${object.lang}</field> -->
+          <field name="model_id" ref="isy_stock.model_isy_stock_report"/>
+          <field name="auto_delete" eval="False"/>
+          <field name="body_html">
+            <![CDATA[              
+<p>Dear Zar Ni Phyo Htet,</p>
+<p>
+<t t-out="object.get_mail_product_name()"/> : <t t-out="object.serial_number"/> has been cancelled by <t t-out="object.contact_reserved.name"/> &lt;<t t-out="object.user_email"/>&gt;. Please make <t t-out="object.get_mail_product_name()"/> checkin.
+</p>
+<p></p>
+<p>
+                <a t-attf-href="https://sas.isyedu.org/web#id={{object.id}}&amp;action=1176&amp;model=isy.stock.report&amp;view_type=form&amp;menu_id=424" class="btn btn-beta" style="border-image-width:1;border-image-source:none;border-image-slice:100%;border-image-repeat:stretch;border-image-outset:0;" data-original-title="" title="" aria-describedby="tooltip108011">Go to Stock Report</a>
+                
+          </p>
+
+<p>Sincerely,</p>
+<p>Odoo Administrator<br></p>
+                ]]>
+          </field>
+        </record>
+
+        <record id="inventory_item_assigned" model="mail.template">
+          <field name="name">Inventory Item - Personal Assigned</field>
+          <field name="email_from">odooadmin@isyedu.org</field>
+          <field name="subject">[{{object.name}}] Inventory Item assigned to {{object.assigned_person.name or object.assigned_student.name}}</field>
+          <field name="email_to">{{object.assigned_person.work_email or object.assigned_student.email}}</field>
+          <field name="email_cc">{{object.create_uid.email}}</field>
+          <field name="reply_to">noreply@isyedu.org</field>
+          <field name="model_id" ref="isy_stock.model_internal_stock_transfer"/>
+          <field name="auto_delete" eval="False"/>
+          <field name="body_html">
+            <![CDATA[              
+                <p>Dear <t t-if="object.assigned_type=='employee'"><t t-out="object.assigned_person.name"/></t><t t-if="object.assigned_type=='student'"><t t-out="object.assigned_student.name"/></t>,</p>
+                <p>You have checked out the following items from the IT Department:</p>
+                <p><b>Newly Checked-Out Item(s):</b></p>
+                <ol>
+                  <t t-foreach="object.get_mail_assigned_item_lines()" t-as="item">
+                    <li><t t-out="item"/> </li>
+                  </t>
+                </ol>
+                <t t-if="ctx.get('products')">
+                  <p>After this checkout, the following items are currently assigned to you:</p>
+                  <p><b>All Assigned Item(s):</b></p>
+                  <ol>
+                    <t t-foreach="ctx.get('products') or []" t-as='item'>
+                      <li><t t-out="item"/> </li>
+                    </t>
+                  </ol>
+                </t>
+                <p>If you have any questions or need assistance, please contact <i>TechSupport</i>.</p>
+                
+                <p>Sincerely,<br/>
+                <t t-out="object.create_uid.name"/><br></p>
+
+                ]]>
+          </field>
+        </record>
+
+
+        <record id="inventory_item_checkout" model="mail.template">
+          <field name="name">Inventory Item - Personal Checkout</field>
+          <field name="email_from">odooadmin@isyedu.org</field>
+          <field name="subject">[{{object.name}}] Inventory Item Returned from {{ctx.get('owner') and ctx.get('owner').name or ''}}</field>
+          <field name="email_to">{{ctx.get('owner') and ctx.get('owner').email or ''}}</field>
+          <field name="email_cc">{{object.create_uid.email}}</field>
+          <field name="reply_to">noreply@isyedu.org</field>
+          <field name="model_id" ref="isy_stock.model_internal_stock_transfer"/>
+          <field name="auto_delete" eval="False"/>
+          <field name="body_html">
+            <![CDATA[              
+                <p>Dear <t t-out="ctx.get('owner') and ctx.get('owner').name or ''"/>,</p>
+                <p>The following items have been successfully returned and checked back into our inventory:</p>
+                <p><b>Returned Item(s):</b></p>
+                <ol>
+                  <t t-foreach="ctx.get('checkout_items') or []" t-as='item'>
+                    <li><t t-out='item'/> </li>
+                  </t>
+                </ol>
+
+                <t t-if="ctx.get('products')">
+                  <p>The following items are still assigned to you:</p>
+                  <p><b>Currently Assigned Item(s):</b></p>
+                  <ol>
+                    <t t-foreach="ctx.get('products') or []" t-as='item'>
+                      <li><t t-out="item"/> </li>
+                    </t>
+                  </ol>
+                </t>
+
+                <p><i>TechSupport</i>.</p>
+                
+                <p>Sincerely,<br/>
+                <t t-out="object.create_uid.name"/><br></p>
+
+                ]]>
+          </field>
+        </record>
+
+
+    </data>
+</odoo>

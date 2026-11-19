@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_create_capex_line" model="ir.actions.act_window">
+        <field name="name">Generate Capex Line</field>
+        <field name="res_model">x_capex.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="x_capex_wizard" model="ir.ui.view">
+        <field name="name">x.capex.wizard</field>
+        <field name="model">x_capex.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <p>It will generate capex lines for the month you chose according to the capex group mapping if it doesn't exist.
+                </p>
+                <group>
+                    <field name="month_for" class="oe_inline"/>
+                    <field name="year_for" class="oe_inline"/>
+                </group>
+                <footer>
+                    <button string="Generate"
+                        class="btn-primary"
+                        name="action_create_line"
+                        type="object"/>
+                    <button string="Cancel"
+                        class="btn-secondary"
+                        special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="x_capex_group_form_view" model="ir.ui.view">
+        <field name="name">x.capex.group.form</field>
+        <field name="model">x.capex.group</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="name"/>
+                    <field name="account_ids" widget="many2many_tags"/>
+                </group>
+            </form>
+        </field>
+    </record>
+
+    <record id="x_capex_group_view" model="ir.ui.view">
+        <field name="name">x.capex.group.list</field>
+        <field name="model">x.capex.group</field>
+        <field name="arch" type="xml">
+            <list default_order="sequence" editable="bottom">
+                <field name="sequence"/>
+                <field name="name"/>
+                <field name="account_ids" widget="many2many_tags"/>
+                <field name="user_ids" widget="many2many_tags"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_x_capex_group" model="ir.actions.act_window">
+        <field name="name">Capex Groups</field>
+        <field name="res_model">x.capex.group</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="x_capex_group_view"/>
+    </record>
+    <menuitem
+        name="Capex Groups"
+        id="x_capex_group_menu"
+        parent="accounting_budget_extension_V7.menu_financial_report_root"
+        action="action_x_capex_group"
+        sequence="0"/>
+</odoo>

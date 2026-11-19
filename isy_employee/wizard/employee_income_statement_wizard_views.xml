@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_isy_employee_wizard" model="ir.ui.view">
+        <field name="name">employee.income.statement.wizard.form</field>
+        <field name="model">employee.income.statement.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="name" required="1" placeholder="2026"/>
+                    <field name="date_from" readonly="1" force_save="1"/>
+                    <field name="date_to" readonly="1" force_save="1"/>
+                    <field name="tag_ids" widget="many2many_tags"/>
+                </group>
+                <footer>
+                    <button name="generate_income_statement" string="Generate" type="object" class="oe_highlight"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_isy_employee_wizard" model="ir.actions.act_window">
+        <field name="name">Employee Income Statement Wizard</field>
+        <field name="res_model">employee.income.statement.wizard</field>
+        <field name="view_id" ref="view_isy_employee_wizard"/>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_isy_employee_wizard"
+        name="Generate Employee Income Statement"
+        parent="menu_isy_employee_root"
+        action="action_isy_employee_wizard"
+        sequence="10"/>
+</odoo>

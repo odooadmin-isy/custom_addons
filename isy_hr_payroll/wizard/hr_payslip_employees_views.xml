@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_hr_payslip_by_employees" model="ir.ui.view">
+        <field name="name">hr.payslip.employees.form</field>
+        <field name="model">hr.payslip.employees</field>
+        <field name="arch" type="xml">
+            <form string="Generate Payslips">
+                <field name="company_id" invisible="1"/>
+                <p>This wizard will generate payslips for all selected employee(s) based on the dates and credit note specified on Payslips Run.</p>
+                <group string="Salary Structure">
+                    <p class="text-muted" colspan="2">Set a specific structure if you wish to make an extra payslip (eg: End of the year bonus). If you leave this field empty, a regular payslip will be generated for all the selected employees, based on their contracts configuration.</p>
+                    <field name="structure_id" nolabel="1" domain="[('company_id', '=', company_id)]"/>
+                </group>
+                <group string="Department">
+                    <p class="text-muted" colspan="2">Set a specific department if you wish to select all the employees from this department (and subdepartments) at once.</p>
+                    <field name="department_id" nolabel="1"/>
+                </group>
+                <separator string="Employees"/>
+                <field name="employee_ids" nolabel="1">
+                    <list>
+                        <field name="name" string="Employee Name"/>
+                        <field name="work_email"/>
+                        <field name="department_id"/>
+                    </list>
+                </field>
+                <footer>
+                    <button string="Generate" name="compute_sheet" type="object" class="btn-primary" data-hotkey="q"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_hr_payslip_by_employees" model="ir.actions.act_window">
+        <field name="name">Generate Payslips</field>
+        <field name="res_model">hr.payslip.employees</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_hr_payslip_by_employees"/>
+        <field name="target">new</field>
+    </record>
+
+    <record id="view_hr_payslip_run_add" model="ir.ui.view">
+        <field name="name">hr.payslip.run.add.form</field>
+        <field name="model">hr.payslip.run.add</field>
+        <field name="arch" type="xml">
+            <form string="Add Payslips">
+                <field name="company_id" invisible="1"/>
+                <field name="payslip_ids" nolabel="1">
+                    <list>
+                        <field name="name" string="Reference"/>
+                        <field name="employee_id"/>
+                        <field name="struct_id" string="Structure"/>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </list>
+                </field>
+                <footer>
+                    <button string="Add" name="action_add" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

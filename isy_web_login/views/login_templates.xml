@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="website_login_layout" inherit_id="website.login_layout" name="ISY Login Page" priority="30">
+        <xpath expr="//t[@t-call='website.layout']" position="replace">
+            <t t-call="web.frontend_layout">
+                <t t-set="html_data" t-value="{'style': 'height: 100%;'}"/>
+                <t t-set="body_classname" t-value="'isy_login'"/>
+                <t t-set="no_header" t-value="True"/>
+                <t t-set="no_footer" t-value="True"/>
+                <div class="isy-login"
+                     t-att-style="'background-image: url(%s)' % isy_login_background_url if isy_login_background_url else None">
+                    <div class="container py-5">
+                        <div class="card border-0 mx-auto o_database_list">
+                            <div class="card-body">
+                                <div class="text-center pb-3 mb-3">
+                                    <img t-attf-src="/web/binary/company_logo{{ '?dbname='+db if db else '' }}"
+                                         alt="Logo"
+                                         style="max-height:120px; max-width: 100%; width:auto"/>
+                                </div>
+                                <t t-out="0"/>
+                                <div class="text-center small mt-4 pt-3 border-top" t-if="not disable_footer">
+                                    <t t-if="not disable_database_manager">
+                                        <a class="border-end pe-2 me-1" href="/web/database/manager">Manage Databases</a>
+                                    </t>
+                                    <a href="https://www.isyedu.org" target="_blank" rel="noopener">The International School Yangon</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </xpath>
+    </template>
+
+    <template id="login_form_isy" inherit_id="web.login" name="ISY Login Form" priority="99">
+        <xpath expr="//owl-component[@name='web.user_switch']" position="replace"/>
+        <xpath expr="//form[contains(@t-attf-class, 'oe_login_form')]" position="attributes">
+            <attribute name="t-attf-class">oe_login_form</attribute>
+        </xpath>
+        <xpath expr="//div[hasclass('field-login')]" position="replace">
+            <div class="mb-3 field-login">
+                <input type="text" placeholder="Email" name="login" t-att-value="login" id="login" class="form-control" required="required" autocapitalize="off" autocomplete="username"/>
+            </div>
+        </xpath>
+        <xpath expr="//input[@id='password']" position="replace">
+            <input type="password" placeholder="Password" name="password" id="password" class="form-control" required="required" autocomplete="current-password" t-att-autofocus="'autofocus' if login else None" maxlength="4096"/>
+        </xpath>
+        <xpath expr="//button[hasclass('o_show_password')]" position="attributes">
+            <attribute name="class">btn btn-sm o_show_password</attribute>
+        </xpath>
+    </template>
+
+    <template id="login_reset_password_under_field" inherit_id="auth_signup.login" name="ISY Reset Password Under Field">
+        <xpath expr="//div[hasclass('o_caps_lock_warning')]/div[hasclass('input-group')]" position="after">
+            <xpath expr="//a[contains(@t-attf-href, '/web/reset_password')]" position="move"/>
+        </xpath>
+    </template>
+
+    <template id="login_oauth_google_only" inherit_id="web.login_oauth" name="ISY Google Login Only" priority="50">
+        <xpath expr="//t[@t-set='auth_btns']" position="before">
+            <t t-set="providers" t-value="providers or []"/>
+        </xpath>
+        <xpath expr="//div[hasclass('o_login_auth')]" position="replace">
+            <t t-set="auth_btns" t-value="[p for p in (providers or []) if 'google' in (p.get('name') or '').lower() or 'google' in (p.get('css_class') or '')]"/>
+            <div t-if="auth_btns" class="o_login_auth">
+                <em class="d-block my-3 small text-center text-muted">- or -</em>
+                <div class="list-group">
+                    <a t-foreach="auth_btns" t-as="p"
+                       t-attf-class="{{p.get('list_item_class')}} list-group-item list-group-item-action d-flex align-items-center gap-2 py-2"
+                       t-att-href="p.get('auth_link') or '#'">
+                        <i t-att-class="p['css_class']" role="presentation"/>
+                        <span class="mx-auto" t-out="p['body']"/>
+                    </a>
+                </div>
+            </div>
+        </xpath>
+    </template>
+</odoo>

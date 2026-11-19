@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_isy_employee_new_year_income_tax_root"
+        name="Employee New Year Income Tax"
+        parent="hr_work_entry_enterprise.menu_hr_payroll_root"
+        groups="hr_payroll.group_hr_payroll_user"
+        sequence="5"/>
+
+    <record id="view_isy_employee_new_year_income_tax_tree" model="ir.ui.view">
+        <field name="name">employee.new.year.income.tax.list</field>
+        <field name="model">employee.new.year.income.tax</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="school_year_monthly_gross_amount" string="Gross Amount" widget="monetary"/>
+                <field name="school_year_monthly_net_amount" string="School Year Net Amount" widget="monetary"/>
+                <field name="financial_year_monthly_average_tax_amount" string="Financial Year Average Tax" widget="monetary"/>
+                <field name="tax_difference_amount" string="Tax Difference Amount" widget="monetary"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'" decoration-success="state == 'check'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_employee_new_year_income_tax_search" model="ir.ui.view">
+        <field name="name">employee.new.year.income.tax.search</field>
+        <field name="model">employee.new.year.income.tax</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="employee_tag_ids" string="Tags"/>
+                <group>
+                    <filter string="Name" name="group_by_name" context="{'group_by': 'name'}"/>
+                    <filter string="Tags" name="group_by_tags" context="{'group_by': 'employee_tag_ids'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_isy_employee_new_year_income_tax_form" model="ir.ui.view">
+        <field name="name">employee.new.year.income.tax.form</field>
+        <field name="model">employee.new.year.income.tax</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="btn_check" string="Check" type="object"
+                            class="oe_highlight"
+                            invisible="state != 'draft'"/>
+                    <button name="btn_draft" string="Draft" type="object"
+                            class="oe_highlight"
+                            invisible="state != 'check'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,check"/>
+                </header>
+                <sheet>
+                    <h1>
+                        <field name="name" readonly="1"/>
+                    </h1>
+                    <group>
+                        <field name="employee_id"/>
+                        <field name="employee_tag_ids" widget="many2many_tags"/>
+                        <field name="increase_percentage"/>
+                        <field name="currency_id" invisible="1"/>
+                    </group>
+                    <notebook>
+                        <page string="School Year">
+                            <group>
+                                <field name="school_year_date_from" string="Date From"/>
+                                <field name="school_year_date_to" string="Date To"/>
+                            </group>
+                            <group>
+                                <group>
+                                    <separator string="Gross Salary"/>
+                                    <field name="school_year_monthly_gross_amount" widget="monetary" string="Monthly"/>
+                                    <field name="school_year_yearly_gross_amount" widget="monetary" string="Yearly"/>
+                                </group>
+                                <group>
+                                    <separator string="Net Salary"/>
+                                    <field name="school_year_monthly_net_amount" widget="monetary" string="Monthly"/>
+                                    <field name="school_year_yearly_net_amount" widget="monetary" string="Yearly"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Financial Year">
+                            <group>
+                                <field name="financial_year_date_from" string="Date From"/>
+                                <field name="financial_year_date_to" string="Date To"/>
+                            </group>
+                            <group>
+                                <separator string="Average Tax"/>
+                                <field name="financial_year_monthly_average_tax_amount" widget="monetary" string="Monthly"/>
+                                <field name="financial_year_yearly_average_tax_amount" widget="monetary" string="Yearly"/>
+                            </group>
+                            <group>
+                                <separator string="Tax Difference"/>
+                                <field name="tax_difference_amount" widget="monetary" string="Tax Difference"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_isy_employee_new_year_income_tax" model="ir.actions.act_window">
+        <field name="name">Employee New Year Income Tax</field>
+        <field name="res_model">employee.new.year.income.tax</field>
+        <field name="view_id" ref="view_isy_employee_new_year_income_tax_tree"/>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_employee_new_year_income_tax_search"/>
+    </record>
+
+    <menuitem id="menu_isy_employee_new_year_income_tax"
+        name="Employee New Year Income Tax"
+        parent="menu_isy_employee_new_year_income_tax_root"
+        action="action_isy_employee_new_year_income_tax"
+        sequence="11"/>
+</odoo>

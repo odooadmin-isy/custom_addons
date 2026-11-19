@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="pdf_export_main_isy" inherit_id="account_reports.pdf_export_main">
+        <xpath expr="//header" position="replace">
+            <header class="o_isy_pdf_header">
+                <div class="o_isy_pdf_title">
+                    <h1>
+                        <t t-if="report.filter_show_draft and options['all_entries']">[Draft]</t>
+                        <t t-out="report_title"/>
+                    </h1>
+                </div>
+                <div class="row o_header_font">
+                    <div class="col-8">
+                        <t t-call="account_report_customization.isy_company_information"/>
+                    </div>
+                    <div class="col-4">
+                        <t t-call="{{custom_templates.get('pdf_export_filters', 'account_reports.pdf_export_filters')}}"/>
+                    </div>
+                </div>
+            </header>
+        </xpath>
+    </template>
+
+    <template id="isy_company_information">
+        <t t-set="company_names" t-value="[company['name'] for company in options['companies']]"/>
+        <div class="row o_isy_company_information">
+            <div class="col-10">
+                <t t-out="date_filter"/><br/>
+                Companies:
+                <t t-foreach="company_names" t-as="cname">
+                    <t t-out="cname"/><br/>
+                </t>
+            </div>
+        </div>
+    </template>
+
+    <template id="pdf_export_cell_isy" inherit_id="account_reports.pdf_export_cell">
+        <xpath expr="//span" position="replace">
+            <span t-att-class="o_classes">
+                <t t-if="cell.get('name')">
+                    <t t-out="env.company.currency_id.symbol"/>
+                </t>
+                <t t-out="cell.get('name')"/>
+            </span>
+        </xpath>
+    </template>
+</odoo>

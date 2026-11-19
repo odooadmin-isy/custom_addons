@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="isy_pos_addon.ReceiptHeader" t-inherit="point_of_sale.ReceiptHeader" t-inherit-mode="extension">
+        <xpath expr="//img[hasclass('pos-receipt-logo')]" position="after">
+            <div class="pos-receipt-company text-center pt-2" style="font-size: 75%;">
+                <div class="fw-bolder" t-out="order.company.name"/>
+                <div t-if="order.company.phone">
+                    Tel: <span dir="ltr"><t t-out="order.company.phone"/></span>
+                </div>
+                <div t-if="order.company.email" t-out="order.company.email"/>
+                <div t-if="order.company.website" class="d-inline-block">
+                    <div t-out="order.company.website"/>
+                    <div class="pos-receipt-separator"/>
+                </div>
+                <div t-else="" class="pos-receipt-separator mx-auto" style="width: 40%;"/>
+            </div>
+        </xpath>
+        <xpath expr="//span[hasclass('pos-receipt-vat')]/parent::div" position="replace"/>
+        <xpath expr="//div[hasclass('cashier')]" position="replace">
+            <div t-if="order.employee_id?.name || order.user_id?.name" class="cashier">
+                <div>Served by: <t t-esc="order.employee_id?.name || order.user_id?.name" /></div>
+            </div>
+        </xpath>
+        <xpath expr="//div[hasclass('pos-receipt-customer')]" position="replace">
+            <div t-if="order.partner_id" class="pos-receipt-customer">
+                <div t-if="order.partner_id.name" class="fw-bolder">
+                    <t t-if="order.partner_id.parent_name">
+                        <span t-esc="order.partner_id.parent_name" />,
+                    </t>
+                    Customer Name: <span t-esc="order.partner_id.name" />
+                </div>
+            </div>
+        </xpath>
+    </t>
+</templates>

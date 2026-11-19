@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="seq_employee_new_year_income_tax" model="ir.sequence">
+        <field name="name">Employee New Year Income Tax</field>
+        <field name="code">employee.new.year.income.tax</field>
+        <field name="prefix">NYIT/%(year)s-</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

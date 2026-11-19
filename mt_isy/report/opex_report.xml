@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+
+        <record id="report_x_opex" model="ir.actions.report">
+            <field name="name">Opex Export</field>
+            <field name="model">x_opex</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">mt_isy.report_x_opex_view</field>
+            <field name="report_file">mt_isy.report_x_opex</field>
+            <field name="binding_model_id" model="ir.model" search="[('model', '=', 'x_opex')]"/>
+            <field name="binding_type">report</field>
+            <field name="paperformat_id" ref="paperformat_headerspacing"/>
+        </record>
+
+        <template id="report_x_opex_view">
+            <t t-call="web.html_container">
+                <t t-call="web.basic_layout">
+                    <div class="page" style="font-size: 15px; font-family: Helvetica, Arial, sans-serif;">
+                        <strong>The International School Yangon</strong>
+                        <div>
+                            <strong>Opex Report</strong>
+                            <strong style="float: right;">(In Thousand)</strong>
+                        </div>
+                        <br/>
+                        <table class="table table-sm table-bordered" style="width: 100%; table-layout: fixed; font-family: Helvetica, Arial, sans-serif;">
+                            <colgroup>
+                                <col style="width:22%"/>
+                                <col style="width:4.6%"/><col style="width:4.6%"/><col style="width:4.6%"/>
+                                <col style="width:4.6%"/><col style="width:4.6%"/><col style="width:4.6%"/>
+                                <col style="width:4.6%"/><col style="width:4.6%"/><col style="width:4.6%"/>
+                                <col style="width:4.6%"/><col style="width:4.6%"/><col style="width:4.6%"/>
+                                <col style="width:7%"/><col style="width:8%"/><col style="width:7%"/>
+                            </colgroup>
+                            <t t-set="ytd" t-value="datetime.datetime.now().month-1"/>
+                            <t t-set="ytd_amt" t-value="ytd+6 if ytd &lt; 7 else ytd-6"/>
+                            <thead>
+                                <tr>
+                                    <th style="background-color: #292929; color: #ffffff;">Name</th>
+                                    <th class="text-center" style="background-color: #292929; color: #ffffff;">JUL</th>
+                                    <th class="text-center" style="background-color: #292929; color: #ffffff;">AUG</th>
+                                    <th class="text-center" style="background-color: #292929; color: #ffffff;">SEP</th>
+                                    <th class="text-center" style="background-color: #292929; color: #ffffff;">OCT</th>
+                                    <th class="text-center" style="background-color: #292929; color: #ffffff;">NOV</th>
+                                    <th class="text-center" style="background-color: #292929; color: #ffffff;">DEC</th>
+                                    <th class="text-center" style="background-color: #292929; color: #ffffff;">JAN</th>
+                                    <th class="text-center" style="background-color: #292929; color: #ffffff;">FEB</th>
+                                    <th class="text-center" style="background-color: #292929; color: #ffffff;">MAR</th>
+                                    <th class="text-center" style="background-color: #292929; color: #ffffff;">APR</th>
+                                    <th class="text-center" style="background-color: #292929; color: #ffffff;">MAY</th>
+                                    <th class="text-center" style="background-color: #292929; color: #ffffff;">JUN</th>
+                                    <th class="text-center" style="background-color: #292929; color: #ffffff;">Total</th>
+                                    <th class="text-center" style="background-color: #292929; color: #ffffff;">Budget</th>
+                                    <th class="text-center" style="background-color: #292929; color: #ffffff;">YTD <t t-esc="'{0:,.0f}%'.format(int(ytd_amt/12*100))"/></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="opex_type" t-value="[]" />
+
+                                <t t-foreach="docs" t-as="o">
+                                    <t t-set="opex_type" t-value="opex_type+[o.x_opex_type]" />
+                                </t>
+
+                                <t t-foreach="sorted(list(set(opex_type)),key=lambda x:x.x_sequence)" t-as="type">
+                                    <tr>
+                                        <!-- <t t-foreach="type.sorted(key=lambda x:x.x_sequence)" t-as="t"> -->
+                                            <td t-esc="type.x_name"  style="font-weight: bold" />
+                                        <!-- </t> -->
+                                    </tr>
+
+                                    <t t-set="jul_subtotal" t-value="0" />
+                                    <t t-set="aug_subtotal" t-value="0" />
+                                    <t t-set="sep_subtotal" t-value="0" />
+                                    <t t-set="oct_subtotal" t-value="0" />
+                                    <t t-set="nov_subtotal" t-value="0" />
+                                    <t t-set="dec_subtotal" t-value="0" />
+                                    <t t-set="jan_subtotal" t-value="0" />
+                                    <t t-set="feb_subtotal" t-value="0" />
+                                    <t t-set="mar_subtotal" t-value="0" />
+                                    <t t-set="apr_subtotal" t-value="0" />
+                                    <t t-set="may_subtotal" t-value="0" />
+                                    <t t-set="jun_subtotal" t-value="0" />
+                                    <t t-set="total_subtotal" t-value="0" />
+                                    <t t-set="budget_subtotal" t-value="0" />
+
+                                    <t t-foreach="docs.filtered(lambda x:x.x_opex_type.id==type.id)" t-as="o">
+                                        <!-- <t t-if="type.id==o.x_opex_type.id"> -->
+                                        <t>
+                                            <t t-set="jul_subtotal" t-value="jul_subtotal+o.x_jul" />
+                                            <t t-set="aug_subtotal" t-value="aug_subtotal+o.x_aug" />
+                                            <t t-set="sep_subtotal" t-value="sep_subtotal+o.x_sep" />
+                                            <t t-set="oct_subtotal" t-value="oct_subtotal+o.x_oct" />
+                                            <t t-set="nov_subtotal" t-value="nov_subtotal+o.x_nov" />
+                                            <t t-set="dec_subtotal" t-value="dec_subtotal+o.x_dec" />
+                                            <t t-set="jan_subtotal" t-value="jan_subtotal+o.x_jan" />
+                                            <t t-set="feb_subtotal" t-value="feb_subtotal+o.x_feb" />
+                                            <t t-set="mar_subtotal" t-value="mar_subtotal+o.x_mar" />
+                                            <t t-set="apr_subtotal" t-value="apr_subtotal+o.x_apr" />
+                                            <t t-set="may_subtotal" t-value="may_subtotal+o.x_may" />
+                                            <t t-set="jun_subtotal" t-value="jun_subtotal+o.x_jun" />
+                                            <t t-set="total_subtotal" t-value="total_subtotal+o.x_total" />
+                                            <t t-set="budget_subtotal" t-value="budget_subtotal+o.x_budget_total" />
+
+                                            <tr>
+                                                <td><span t-field="o.x_name" /></td>
+                                                <td class="text-center"><span t-field="o.x_jul"  t-options='{"widget" : "integer"}'/></td>
+                                                <td class="text-center"><span t-field="o.x_aug"  t-options='{"widget" : "integer"}'/></td>
+                                                <td class="text-center"><span t-field="o.x_sep"  t-options='{"widget" : "integer"}'/></td>
+                                                <td class="text-center"><span t-field="o.x_oct"  t-options='{"widget" : "integer"}'/></td>
+                                                <td class="text-center"><span t-field="o.x_nov"  t-options='{"widget" : "integer"}'/></td>
+                                                <td class="text-center"><span t-field="o.x_dec"  t-options='{"widget" : "integer"}'/></td>
+                                                <td class="text-center"><span t-field="o.x_jan"  t-options='{"widget" : "integer"}'/></td>
+                                                <td class="text-center"><span t-field="o.x_feb"  t-options='{"widget" : "integer"}'/></td>
+                                                <td class="text-center"><span t-field="o.x_mar"  t-options='{"widget" : "integer"}'/></td>
+                                                <td class="text-center"><span t-field="o.x_apr"  t-options='{"widget" : "integer"}'/></td>
+                                                <td class="text-center"><span t-field="o.x_may"  t-options='{"widget" : "integer"}'/></td>
+                                                <td class="text-center"><span t-field="o.x_jun"  t-options='{"widget" : "integer"}'/></td>
+                                                <td class="text-center"><span t-field="o.x_total"  t-options='{"widget" : "integer"}'/></td>
+                                                <td class="text-center"><span t-field="o.x_budget_total"  t-options='{"widget" : "integer"}'/></td>
+                                                <td class="text-center"><t t-esc="'{0:,.0f}%'.format(int(o.x_percentage))" /></td>
+                                            </tr>
+
+                                        </t>
+
+                                    </t>
+                                    <tr>
+                                        <td style="background-color: #ebe8e8;">Subtotal</td>
+                                        <td class="text-center" style="background-color: #ebe8e8;"><span t-esc="jul_subtotal" t-options='{"widget" : "integer"}'/></td>
+                                        <td class="text-center" style="background-color: #ebe8e8;"><span t-esc="aug_subtotal" t-options='{"widget" : "integer"}'/></td>
+                                        <td class="text-center" style="background-color: #ebe8e8;"><span t-esc="sep_subtotal" t-options='{"widget" : "integer"}'/></td>
+                                        <td class="text-center" style="background-color: #ebe8e8;"><span t-esc="oct_subtotal" t-options='{"widget" : "integer"}'/></td>
+                                        <td class="text-center" style="background-color: #ebe8e8;"><span t-esc="nov_subtotal" t-options='{"widget" : "integer"}'/></td>
+                                        <td class="text-center" style="background-color: #ebe8e8;"><span t-esc="dec_subtotal" t-options='{"widget" : "integer"}'/></td>
+                                        <td class="text-center" style="background-color: #ebe8e8;"><span t-esc="jan_subtotal" t-options='{"widget" : "integer"}'/></td>
+                                        <td class="text-center" style="background-color: #ebe8e8;"><span t-esc="feb_subtotal" t-options='{"widget" : "integer"}'/></td>
+                                        <td class="text-center" style="background-color: #ebe8e8;"><span t-esc="mar_subtotal" t-options='{"widget" : "integer"}'/></td>
+                                        <td class="text-center" style="background-color: #ebe8e8;"><span t-esc="apr_subtotal" t-options='{"widget" : "integer"}'/></td>
+                                        <td class="text-center" style="background-color: #ebe8e8;"><span t-esc="may_subtotal" t-options='{"widget" : "integer"}'/></td>
+                                        <td class="text-center" style="background-color: #ebe8e8;"><span t-esc="jun_subtotal" t-options='{"widget" : "integer"}'/></td>
+                                        <td class="text-center" style="background-color: #ebe8e8;"><span t-esc="total_subtotal" t-options='{"widget" : "integer"}'/></td>
+                                        <td class="text-center" style="background-color: #ebe8e8;"><span t-esc="budget_subtotal" t-options='{"widget" : "integer"}'/></td>
+                                        <td class="text-center" style="background-color: #ebe8e8;"/>
+                                    </tr>
+
+                                </t>
+
+                                <t t-set="jul_total" t-value="0"/>
+                                <t t-set="aug_total" t-value="0"/>
+                                <t t-set="sep_total" t-value="0"/>
+                                <t t-set="oct_total" t-value="0"/>
+                                <t t-set="nov_total" t-value="0"/>
+                                <t t-set="dec_total" t-value="0"/>
+                                <t t-set="jan_total" t-value="0"/>
+                                <t t-set="feb_total" t-value="0"/>
+                                <t t-set="mar_total" t-value="0"/>
+                                <t t-set="apr_total" t-value="0"/>
+                                <t t-set="may_total" t-value="0"/>
+                                <t t-set="jun_total" t-value="0"/>
+                                <t t-set="total_total" t-value="0" />
+                                <t t-set="budget_total" t-value="0"/>
+
+                                <t t-foreach="docs" t-as="o">
+                                    <t t-set="jul_total" t-value="jul_total+o.x_jul"/>
+                                    <t t-set="aug_total" t-value="aug_total+o.x_aug"/>
+                                    <t t-set="sep_total" t-value="sep_total+o.x_sep"/>
+                                    <t t-set="oct_total" t-value="oct_total+o.x_oct"/>
+                                    <t t-set="nov_total" t-value="nov_total+o.x_nov"/>
+                                    <t t-set="dec_total" t-value="dec_total+o.x_dec"/>
+                                    <t t-set="jan_total" t-value="jan_total+o.x_jan"/>
+                                    <t t-set="feb_total" t-value="feb_total+o.x_feb"/>
+                                    <t t-set="mar_total" t-value="mar_total+o.x_mar"/>
+                                    <t t-set="apr_total" t-value="apr_total+o.x_apr"/>
+                                    <t t-set="may_total" t-value="may_total+o.x_may"/>
+                                    <t t-set="jun_total" t-value="jun_total+o.x_jun"/>
+                                    <t t-set="total_total" t-value="total_total+o.x_total"/>
+                                    <t t-set="budget_total" t-value="budget_total+o.x_budget_total"/>
+                                </t>
+                                <tr>
+                                    <td style="background-color: #292929; color: #ffffff;"><strong>Total</strong></td>
+                                    <td class="text-center" style="background-color: #292929; color: #ffffff;"><strong t-esc="jul_total" t-options='{"widget" : "integer"}'/></td>
+                                    <td class="text-center" style="background-color: #292929; color: #ffffff;"><strong t-esc="aug_total" t-options='{"widget" : "integer"}'/></td>
+                                    <td class="text-center" style="background-color: #292929; color: #ffffff;"><strong t-esc="sep_total" t-options='{"widget" : "integer"}'/></td>
+                                    <td class="text-center" style="background-color: #292929; color: #ffffff;"><strong t-esc="oct_total" t-options='{"widget" : "integer"}'/></td>
+                                    <td class="text-center" style="background-color: #292929; color: #ffffff;"><strong t-esc="nov_total" t-options='{"widget" : "integer"}'/></td>
+                                    <td class="text-center" style="background-color: #292929; color: #ffffff;"><strong t-esc="dec_total" t-options='{"widget" : "integer"}'/></td>
+                                    <td class="text-center" style="background-color: #292929; color: #ffffff;"><strong t-esc="jan_total" t-options='{"widget" : "integer"}'/></td>
+                                    <td class="text-center" style="background-color: #292929; color: #ffffff;"><strong t-esc="feb_total" t-options='{"widget" : "integer"}'/></td>
+                                    <td class="text-center" style="background-color: #292929; color: #ffffff;"><strong t-esc="mar_total" t-options='{"widget" : "integer"}'/></td>
+                                    <td class="text-center" style="background-color: #292929; color: #ffffff;"><strong t-esc="apr_total" t-options='{"widget" : "integer"}'/></td>
+                                    <td class="text-center" style="background-color: #292929; color: #ffffff;"><strong t-esc="may_total" t-options='{"widget" : "integer"}'/></td>
+                                    <td class="text-center" style="background-color: #292929; color: #ffffff;"><strong t-esc="jun_total" t-options='{"widget" : "integer"}'/></td>
+                                    <td class="text-center" style="background-color: #292929; color: #ffffff;"><strong t-esc="total_total" t-options='{"widget" : "integer"}'/></td>
+                                    <td class="text-center" style="background-color: #292929; color: #ffffff;"><strong t-esc="budget_total" t-options='{"widget" : "integer"}'/></td>
+                                    <td class="text-center" style="background-color: #292929; color: #ffffff;"/>
+                                </tr>
+                            </tbody>
+
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>

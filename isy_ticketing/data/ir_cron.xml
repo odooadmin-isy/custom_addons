@@ -1,0 +1,16 @@
+<odoo noupdate="1">
+    <record id="ir_cron_send_email_if_over_25_hours_ir_actions_server" model="ir.actions.server">
+        <field name="name">Send Email if Over 25 Hours</field>
+        <field name="model_id" ref="model_isy_ticketing_requests"/>
+        <field name="state">code</field>
+        <field name="usage">ir_cron</field>
+        <field name="code">model.send_email_if_over_25_hours()</field>
+    </record>
+    <record id="ir_cron_send_email_if_over_25_hours" model="ir.cron">
+        <field name="name">Send Email if Over 25 Hours</field>
+        <field name="ir_actions_server_id" ref="ir_cron_send_email_if_over_25_hours_ir_actions_server"/>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+</odoo>

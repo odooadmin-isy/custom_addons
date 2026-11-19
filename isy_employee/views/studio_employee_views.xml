@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="employee_studio_inherit_form_view" model="ir.ui.view">
+            <field name="name">hr.employee.studio.form</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='bank_account_ids']" position="after">
+                    <field name="x_studio_passport_expiration_date" string="Passport Expiration Date"/>
+                    <field name="x_studio_field_doyUi" string="Bank 1"/>
+                    <field name="x_studio_bank_2" string="Bank 2"/>
+                    <field name="x_studio_bank_3" string="Bank 3"/>
+                    <field name="x_studio_social_security_number" string="Social Security Number"/>
+                </xpath>
+                <field name="category_ids" position="before">
+                    <field name="x_studio_preferred_name" string="Preferred Name"/>
+                </field>
+                <xpath expr="//field[@name='address_id']" position="before">
+                    <field name="x_studio_private_email" string="Private Email"/>
+                    <field name="x_studio_private_phone" string="Private Phone"/>
+                </xpath>
+                <xpath expr="//field[@name='work_phone']" position="after">
+                    <field name="x_studio_employee_staff_id" string="Employee Staff ID"/>
+                </xpath>
+                <xpath expr="//field[@name='parent_id']" position="after">
+                    <field name="x_studio_is_manager" string="Is Manager"/>
+                    <field name="is_scholarship_staff"/>
+                </xpath>
+                <xpath expr="//field[@name='tz']" position="after">
+                    <field name="x_studio_joining_date" string="Joining Date" invisible="1"/>
+                </xpath>
+                <xpath expr="//field[@name='emergency_contact']" position="after">
+                    <field name="x_studio_emergency_email" string="Emergency Email"/>
+                </xpath>
+                <xpath expr="//field[@name='marital']" position="after">
+                    <field name="x_studio_spouse_has_taxable_income" string="Spouse has taxable income"/>
+                </xpath>
+                <xpath expr="//field[@name='children']" position="after">
+                    <field name="x_studio_spouse_income" string="Spouse Income"/>
+                    <field name="x_studio_registered_child" string="Registered Child"/>
+                    <field name="x_studio_registered_parent" string="Registered Parent"/>
+                </xpath>
+                <xpath expr="//field[@name='visa_expire']" position="after">
+                    <field name="x_studio_parent_name" string="Parent Name"/>
+                    <field name="x_studio_mailing_address" string="Mailing Address"/>
+                    <field name="x_studio_personnel_tax_id" string="Personnel tax ID"/>
+                </xpath>
+                <xpath expr="//field[@name='study_field']" position="after">
+                    <field name="x_studio_teaching_certificatelicense" string="Teaching Certificate/License"/>
+                    <field name="x_studio_teaching_certificatelicense_expiry_date" string="Teaching Certificate/License Expiry Date"/>
+                </xpath>
+                <xpath expr="//field[@name='user_id']" position="after">
+                    <field name="x_studio_termination_date" string="Termination Date"/>
+                    <field name="x_studio_status_of_the_contract" string="Status of the contract"/>
+                </xpath>
+                <xpath expr="//notebook" position="inside">
+                    <page name="studio_page_msin3" string="Employee Report">
+                        <group>
+                            <field name="x_studio_date" string="Date" widget="date"/>
+                        </group>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

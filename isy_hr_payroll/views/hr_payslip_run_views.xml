@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_payslip_run_form_structure_company" model="ir.ui.view">
+        <field name="name">hr.payslip.run.form.structure.company</field>
+        <field name="model">hr.payslip.run</field>
+        <field name="inherit_id" ref="hr_payroll.hr_payslip_run_form"/>
+        <field name="arch" type="xml">
+            <field name="structure_id" position="attributes">
+                <attribute name="domain">[('company_id', '=', company_id)]</attribute>
+            </field>
+        </field>
+    </record>
+
+    <record id="hr_payslip_run_list" model="ir.ui.view">
+        <field name="name">hr.payslip.run.list</field>
+        <field name="model">hr.payslip.run</field>
+        <field name="arch" type="xml">
+            <list string="Payslips Batches" default_order="date_end desc, date_start desc">
+                <field name="name"/>
+                <field name="date_start" string="Date From"/>
+                <field name="date_end" string="Date To"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="hr_payslip_run_batch_form" model="ir.ui.view">
+        <field name="name">hr.payslip.run.batch.form</field>
+        <field name="model">hr.payslip.run</field>
+        <field name="priority">1</field>
+        <field name="arch" type="xml">
+            <form string="Payslips Batches">
+                <header>
+                    <button name="%(action_hr_payslip_by_employees)d" type="action"
+                            string="Generate Payslips" class="oe_highlight"
+                            invisible="state != '01_ready' or payslip_count"
+                            context="{'default_company_id': company_id}"/>
+                    <button name="action_add_payslips" type="object" string="Add Payslips"
+                            invisible="state != '01_ready' or payslip_count"/>
+                    <button name="action_validate" type="object" string="Create Draft Entry"
+                            class="oe_highlight"
+                            invisible="state != '01_ready' or not payslip_count or empty_payslips"
+                            context="{'payslip_generate_pdf': True}"
+                            confirm="Are you sure you want to proceed?"/>
+                    <button name="action_draft" type="object" string="Set to Draft"
+                            invisible="state not in ('01_ready', '02_close') or not payslip_count"/>
+                    <field name="state" invisible="1"/>
+                    <field name="payslip_count" invisible="1"/>
+                    <field name="empty_payslips" invisible="1"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_payslips" class="oe_stat_button" icon="fa-book"
+                                type="object" help="Generated Payslips" invisible="not payslip_count">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_value"><field name="payslip_count"/></span>
+                                <span class="o_stat_text">Payslips</span>
+                            </div>
+                        </button>
+                    </div>
+                    <label for="name" string="Batch Name"/>
+                    <h1>
+                        <field name="name" placeholder="e.g. April 2021" readonly="state != '01_ready'"/>
+                    </h1>
+                    <group>
+                        <group>
+                            <label for="date_start" string="Period"/>
+                            <div class="o_row">
+                                <field name="date_start" class="oe_inline" readonly="state != '01_ready'"/>
+                                <span>-</span>
+                                <field name="date_end" class="oe_inline" readonly="state != '01_ready'"/>
+                            </div>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="hr_payroll.action_hr_payslip_run" model="ir.actions.act_window">
+        <field name="name">Payslips Batches</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{}</field>
+    </record>
+
+    <record id="action_hr_payslip_run_list_view" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="hr_payslip_run_list"/>
+        <field name="act_window_id" ref="hr_payroll.action_hr_payslip_run"/>
+    </record>
+
+    <record id="action_hr_payslip_run_form_view" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="hr_payslip_run_batch_form"/>
+        <field name="act_window_id" ref="hr_payroll.action_hr_payslip_run"/>
+    </record>
+</odoo>

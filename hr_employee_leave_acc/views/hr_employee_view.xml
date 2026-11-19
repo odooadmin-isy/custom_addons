@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="employee_report_menu" name="Reports" parent="hr.menu_hr_root" sequence="30"
+              groups="hr.group_hr_manager,hr.group_hr_user"/>
+    <menuitem id="menu_hr_management" name="HR Management" parent="hr.menu_hr_root" sequence="5"
+              groups="hr.group_hr_manager,hr.group_hr_user"/>
+
+    <record id="hr_employee_inherit_form_view" model="ir.ui.view">
+        <field name="name">hr.employee.form.accumulated.leave</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='personal_information']" position="inside">
+                <group string="Accumulated Leave" name="accumulated_leave_group">
+                    <group>
+                        <field name="accumulated_leave"/>
+                        <field name="unpaid_accumulated_leave"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_hr_leave_type_inherit_hr_accumulated" model="ir.ui.view">
+        <field name="name">hr.leave.type.form.accumulated.leave</field>
+        <field name="model">hr.leave.type</field>
+        <field name="inherit_id" ref="hr_holidays.edit_holiday_status_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='allocation_validation']" position="inside">
+                <field name="accumulated_leave"/>
+                <field name="unpaid_accumulated_leave"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

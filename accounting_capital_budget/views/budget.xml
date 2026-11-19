@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="budget_view_search" model="ir.ui.view">
+        <field name="name">capital.budget.search</field>
+        <field name="model">capital.budget</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="account_id"/>
+                <field name="name"/>
+                <field name="planned_amount"/>
+                <field name="practical_amount"/>
+                <field name="different_amount"/>
+                <filter name="this_fiscal_year" string="This fiscal year" domain="[('state', '=', '2')]"/>
+                <filter name="past_fiscal_years" string="Past fiscal years" domain="[('state', '=', '1')]"/>
+                <filter name="future_fiscal_years" string="Future fiscal years" domain="[('state', '=', '3')]"/>
+                <group>
+                    <filter name="group_by_account_id" string="Account" context="{'group_by': 'account_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="budget_view_list" model="ir.ui.view">
+        <field name="name">capital.budget.list</field>
+        <field name="model">capital.budget</field>
+        <field name="arch" type="xml">
+            <list string="Capital Budgets">
+                <field name="name"/>
+                <field name="account_id"/>
+                <field name="start_date"/>
+                <field name="end_date"/>
+                <field name="planned_amount" sum="Total"/>
+                <field name="practical_amount" sum="Total"/>
+                <field name="different_amount" sum="Total"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="budget_view_form" model="ir.ui.view">
+        <field name="name">capital.budget.form</field>
+        <field name="model">capital.budget</field>
+        <field name="arch" type="xml">
+            <form string="Capital Budget">
+                <header>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="e.g. 1600 Budget 2026"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="account_id"/>
+                            <field name="planned_amount"/>
+                            <field name="practical_amount"/>
+                            <field name="last_year_planned_amount"/>
+                            <field name="different_amount"/>
+                        </group>
+                        <group>
+                            <field name="start_date"/>
+                            <field name="end_date"/>
+                            <field name="duration_days"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="budget_view_graph" model="ir.ui.view">
+        <field name="name">capital.budget.graph</field>
+        <field name="model">capital.budget</field>
+        <field name="arch" type="xml">
+            <graph string="Budget amount by account">
+                <field name="account_id"/>
+                <field name="planned_amount" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="budget_action" model="ir.actions.act_window">
+        <field name="name">Capital Budgets</field>
+        <field name="res_model">capital.budget</field>
+        <field name="view_mode">list,form,graph</field>
+        <field name="context">{'search_default_this_fiscal_year': 1, 'search_default_group_by_account_id': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create the first capital budget</p>
+        </field>
+    </record>
+
+    <menuitem
+        id="budget_menu"
+        name="Capital Budgets"
+        parent="account.menu_finance_configuration"
+        action="budget_action"
+        sequence="10"/>
+</odoo>

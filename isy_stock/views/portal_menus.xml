@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_website_inventory_portal" model="ir.actions.act_url">
+        <field name="name">Inventory Transfer</field>
+        <field name="type">ir.actions.act_url</field>
+        <field name="target">self</field>
+        <field name="url">/my/home</field>
+    </record>
+    <menuitem action="action_website_inventory_portal" name="Inventory Transfer" id="menu_inventory_portal" groups="base.group_portal" sequence="2"/>
+
+    <record id="action_website_inventory_schedule_return_portal" model="ir.actions.act_url">
+        <field name="name">Schedule Return List</field>
+        <field name="type">ir.actions.act_url</field>
+        <field name="target">self</field>
+        <field name="url">/my/home</field>
+    </record>
+    <menuitem action="action_website_inventory_schedule_return_portal" name="Schedule Return List" id="menu_inventory_schedule_return_list_portal" groups="base.group_portal" sequence="2"/>
+
+    <record id="action_portal_stock_report" model="ir.actions.act_url">
+        <field name="name">Stock Report</field>
+        <field name="type">ir.actions.act_url</field>
+        <field name="target">self</field>
+        <field name="url">/my/home</field>
+    </record>
+    <menuitem action="action_portal_stock_report" name="Stock Report" id="menu_portal_stock_report" groups="base.group_portal" sequence="2"/>
+</odoo>

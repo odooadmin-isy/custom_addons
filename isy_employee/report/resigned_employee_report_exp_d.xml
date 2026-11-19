@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data>
+
+      <record id="report_resigned_employee_report_exp_d" model="ir.actions.report">
+        <field name="name">Resigned Employee Report (Expatriate/Director)</field>
+        <field name="model">hr.employee</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">isy_employee.resigned_report_employee_exp_d</field>
+        <field name="report_file">isy_employee.resigned_report_employee_exp_d</field>
+        <field name="paperformat_id" ref='isy_employee.paperformat_employment_letter' />
+    </record>
+
+    <template id="resigned_report_employee_exp_d">
+      <t t-call="web.basic_layout">
+        <t t-foreach="docs" t-as="doc">
+          <div class="page" style="font-size:18px; text-align:justify; font-family:Georgia,serif; line-height:1.5;">
+
+            <p>
+              Date :
+              <t t-if="doc.x_studio_date" t-out="doc.x_studio_date.strftime('%B %d, %Y')"/>
+            </p>
+
+            <h5 style="text-align:center; margin-top:12mm; margin-bottom:8mm;">To Whom It May Concern</h5>
+
+            <p>
+              The International School Yangon (ISY) is an organization providing an American Curriculum
+              education to the children of diplomats and the international business community. It is
+              accredited by Western Association of School and Colleges of United States of America.
+            </p>
+
+            <p>
+              This is to formally verify that <span t-field="doc.name"/>
+              (<span t-field="doc.x_enthnicity"/> Passport Number: <span t-field="doc.x_nrc_passport"/>)
+              worked full-time as a <span t-field="doc.x_job"/> at the International School Yangon from
+              <t t-if="doc.x_hire_date" t-out="datetime.datetime.strptime(doc.x_hire_date, '%Y-%m-%d').strftime('%B %d, %Y')"/>
+              to <t t-if="doc.x_last_date" t-out="datetime.datetime.strptime(doc.x_last_date, '%Y-%m-%d').strftime('%B %d, %Y')"/>.
+            </p>
+
+            <p>
+              If you have any further queries, please contact us through the information provided below.
+            </p>
+
+            <div style="margin-top:20mm;">
+              Yours sincerely,
+              <div style="height:25mm;"/>
+              Mike Simpson<br/>
+              Director
+            </div>
+
+          </div>
+          <div t-if="not doc_last" style="page-break-after:always;"/>
+        </t>
+      </t>
+    </template>
+
+  </data>
+</odoo>

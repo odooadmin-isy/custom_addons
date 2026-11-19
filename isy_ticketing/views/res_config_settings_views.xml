@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_isy_ticketing_config_form" model="ir.ui.view">
+        <field name="name">isy.ticketing.config.form</field>
+        <field name="model">isy.ticketing.config</field>
+        <field name="arch" type="xml">
+            <form string="Record URL" create="false" delete="false">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>Record URL</h1>
+                    </div>
+                    <field name="name" invisible="1"/>
+                    <group>
+                        <group string="Request links">
+                            <field name="facility_url"/>
+                            <field name="technology_url"/>
+                            <field name="transportation_url"/>
+                            <field name="schedule_url"/>
+                            <field name="audio_url"/>
+                            <field name="clinic_url"/>
+                            <field name="communication_url"/>
+                            <field name="stationary_url"/>
+                        </group>
+                    </group>
+                    <div class="text-muted">
+                        Put the full link used in emails. Use {id} where the request id should go.
+                        For Stationery, use {email} and {staff_id}.
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_isy_ticketing_config" model="ir.actions.server">
+        <field name="name">Record URL</field>
+        <field name="model_id" ref="model_isy_ticketing_config"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_config()</field>
+    </record>
+
+    <menuitem
+        name="Configuration"
+        id="menu_ticketing_configuration"
+        parent="isy_ticketing.menu_settings"
+        sequence="90"/>
+    <menuitem
+        name="Record URL"
+        id="menu_ticketing_record_url"
+        parent="menu_ticketing_configuration"
+        action="action_isy_ticketing_config"
+        sequence="10"/>
+</odoo>

@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_employee_contract_list" model="ir.ui.view">
+        <field name="name">hr.version.contract.list</field>
+        <field name="model">hr.version</field>
+        <field name="arch" type="xml">
+            <list string="Contracts" default_order="contract_date_start desc">
+                <field name="employee_id" widget="many2one_avatar_employee"/>
+                <field name="job_title"/>
+                <field name="name" string="Contract Reference"/>
+                <field name="department_id"/>
+                <field name="contract_date_start" string="Start Date"/>
+                <field name="contract_date_end" string="End Date"/>
+                <field name="contract_type_id"/>
+                <field name="contract_status" widget="badge"
+                       decoration-info="contract_status == 'new'"
+                       decoration-success="contract_status == 'running'"
+                       decoration-warning="contract_status == 'expired'"
+                       decoration-danger="contract_status == 'cancelled'"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="wage" string="Monthly Wage" widget="monetary" sum="Monthly Wage"/>
+                <field name="contract_wage" widget="monetary" sum="Contract Wage"/>
+                <field name="x_studio_to_calculate" sum="To Calculate"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="hr_employee_contract_form" model="ir.ui.view">
+        <field name="name">hr.version.contract.form</field>
+        <field name="model">hr.version</field>
+        <field name="arch" type="xml">
+            <form string="Contract">
+                <header>
+                    <field name="contract_status" widget="statusbar"
+                           statusbar_visible="new,running,expired,cancelled"/>
+                </header>
+                <sheet>
+                    <div class="oe_title" name="title">
+                        <h1>
+                            <field name="name" placeholder="Contract Reference"/>
+                        </h1>
+                    </div>
+                    <group name="contract_info">
+                        <group name="contract" string="Contract">
+                            <field name="employee_id" widget="many2one_avatar_employee"/>
+                            <field name="active_employee" string="Employee Status"/>
+                            <field name="department_id"/>
+                            <field name="job_title"/>
+                            <field name="job_id" string="Job Position"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="currency_id" readonly="1"/>
+                        </group>
+                        <group name="structure_info" string="Structure Info">
+                            <field name="structure_type_id" domain="[('company_id', '=', company_id)]"/>
+                            <field name="contract_date_start" string="Contract Start Date"/>
+                            <field name="contract_date_end" string="Contract End Date"/>
+                            <field name="contract_type_id"/>
+                            <field name="resource_calendar_id"/>
+                            <field name="work_entry_source" widget="radio"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="hr_employee_contract_search" model="ir.ui.view">
+        <field name="name">hr.version.contract.search</field>
+        <field name="model">hr.version</field>
+        <field name="arch" type="xml">
+            <search string="Contracts">
+                <field name="employee_id"/>
+                <field name="name" string="Contract Reference"/>
+                <field name="department_id"/>
+                <field name="job_id"/>
+                <field name="contract_type_id"/>
+                <filter string="New" name="new" domain="[('contract_status', '=', 'new')]"/>
+                <filter string="Running" name="running" domain="[('contract_status', '=', 'running')]"/>
+                <filter string="Expired" name="expired" domain="[('contract_status', '=', 'expired')]"/>
+                <filter string="Cancelled" name="cancelled" domain="[('contract_status', '=', 'cancelled')]"/>
+                <separator/>
+                <filter string="Status" name="group_by_contract_status" context="{'group_by': 'contract_status'}"/>
+                <filter string="Department" name="group_by_department" context="{'group_by': 'department_id'}"/>
+                <filter string="Job Position" name="group_by_job" context="{'group_by': 'job_id'}"/>
+                <filter string="Company" name="group_by_company" groups="base.group_multi_company" context="{'group_by': 'company_id'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_hr_employee_contracts" model="ir.actions.act_window">
+        <field name="name">Contracts</field>
+        <field name="res_model">hr.version</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="hr_employee_contract_search"/>
+        <field name="domain">[
+            ('employee_id', '!=', False),
+            ('contract_date_start', '!=', False),
+            ('company_id', 'in', allowed_company_ids),
+        ]</field>
+        <field name="context">{'search_default_group_by_contract_status': 1}</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('hr_employee_contract_list')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('hr_employee_contract_form')})]"/>
+    </record>
+
+    <menuitem id="menu_hr_employee_employees"
+              name="Employees"
+              parent="hr.menu_hr_employee_payroll"
+              action="hr.open_view_employee_list_my"
+              groups="hr.group_hr_user"
+              sequence="1"/>
+
+    <menuitem id="menu_hr_employee_contracts"
+              name="Contracts"
+              parent="hr.menu_hr_employee_payroll"
+              action="action_hr_employee_contracts"
+              groups="hr.group_hr_user"
+              sequence="2"/>
+</odoo>

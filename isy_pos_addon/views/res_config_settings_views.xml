@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_isy_pos" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.isy.pos</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="point_of_sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='pos_show_category_images']/.." position="after">
+                <div>
+                    <field name="pos_show_product_price"/>
+                    <label for="pos_show_product_price" string="Show product prices" class="fw-normal me-1"/>
+                </div>
+            </xpath>
+            <xpath expr="//setting[@id='set_maximum_difference']" position="after">
+                <setting id="show_closing_cash_count" string="Show Closing Cash Count" help="Show the cash and payment count boxes on the Closing Register. When disabled, counted amounts are filled with the expected totals.">
+                    <field name="pos_show_closing_cash_count"/>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

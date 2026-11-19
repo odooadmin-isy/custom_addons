@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!--- Only Send Email to channel by using this template -->
+        <record id="tnr_received" model="mail.template">
+            <field name="name">Transportation Request Received</field>
+            <field name="email_from">odooadmin@isyedu.org</field>
+            <field name="subject">{{object.name}} - {{object.create_uid.partner_id.name}} transportation request created</field>
+            <field name="email_to">{{object.get_emails_list('tnr_received')}}</field>
+            <field name="model_id" ref="isy_ticketing.model_isy_ticketing_requests"/>
+            <field name="auto_delete" eval="False"/>
+            <field name="use_default_to" eval="False"/>
+            <field name="body_html">
+                <![CDATA[
+                <t t-out="object.create_uid.partner_id.name"/> has issued a new transportation request.
+                Please assign the vehicle and driver and then request to approve.
+                    <ul>
+                        <li>Request By: <t t-out="object.create_uid.partner_id.name"/> </li>
+                        <li>Request Type: <t t-out="object.request_type_id.name"/> </li>
+                        <li>Due Date: <t t-out="object.due_date"/> </li>
+                        <li>Description: <t t-out="object.description"/></li>
+                        <li>Status: <t t-out="object.get_isy_ticketing_status()"/> </li>
+                    </ul>
+                    <a t-att-href="object.get_record_url()"
+                    style="
+                        display: inline-block;
+                        padding: 6px 12px;
+                        font-size: 17px;
+                        font-weight: 500;
+                        line-height: 1.5;
+                        text-align: center;
+                        text-decoration: none;
+                        white-space: nowrap;
+                        color: #ffffff;
+                        background-color: #875a7b;
+                        border: 1px solid #875a7b;
+                        border-radius: 4px;
+                        cursor: pointer;
+                    ">
+                        Go to Request
+                    </a>
+                ]]>
+            </field>
+        </record>
+        <record id="tnr_received_toapprove" model="mail.template">
+            <field name="name">Transportation Request Received To Approve</field>
+            <field name="email_from">odooadmin@isyedu.org</field>
+            <field name="subject">{{object.name}} - {{object.create_uid.partner_id.name}} transportation request to approve</field>
+            <field name="email_to">{{object.get_emails_list('tnr_received_toapprove')}}</field>
+            <field name="model_id" ref="isy_ticketing.model_isy_ticketing_requests"/>
+            <field name="auto_delete" eval="False"/>
+            <field name="use_default_to" eval="False"/>
+            <field name="body_html">
+                <![CDATA[
+                Dear John Whalen,<br/><br/>
+                A transportation request needs your approval.
+                    <ul>
+                        <li>Request By: <t t-out="object.create_uid.partner_id.name"/> </li>
+                        <li>Request Type: <t t-out="object.request_type_id.name"/> </li>
+                        <li>Due Date: <t t-out="object.due_date"/> </li>
+                        <li>Description: <t t-out="object.description"/></li>
+                        <li>Driver: <t t-out="object.driver_id.name"/> </li>
+                        <li>Vehicle: <t t-out="object.fleet.name"/> </li>
+                    </ul>
+                    <a t-att-href="object.get_record_url()"
+                    style="
+                        display: inline-block;
+                        padding: 6px 12px;
+                        font-size: 17px;
+                        font-weight: 500;
+                        line-height: 1.5;
+                        text-align: center;
+                        text-decoration: none;
+                        white-space: nowrap;
+                        color: #ffffff;
+                        background-color: #875a7b;
+                        border: 1px solid #875a7b;
+                        border-radius: 4px;
+                        cursor: pointer;
+                    ">
+                        Go to Request
+                    </a>
+                ]]>
+            </field>
+        </record>
+        <!--- Only Send Email to channel by using this template -->
+        <record id="tnr_received_approved" model="mail.template">
+            <field name="name">Transportation Request Approved</field>
+            <field name="email_from">odooadmin@isyedu.org</field>
+            <field name="subject">{{object.name}} - {{object.create_uid.partner_id.name}} transportation request approved</field>
+            <field name="email_to">{{object.get_emails_list('tnr_received_approved')}}</field>
+            <field name="model_id" ref="isy_ticketing.model_isy_ticketing_requests"/>
+            <field name="auto_delete" eval="False"/>
+            <field name="use_default_to" eval="False"/>
+            <field name="body_html">
+                <![CDATA[
+                <t t-out="object.write_uid.partner_id.name"/> has approved:
+                    <ul>
+                        <li>Request By: <t t-out="object.create_uid.partner_id.name"/> </li>
+                        <li>Request Type: <t t-out="object.request_type_id.name"/> </li>
+                        <li>Assigned Users: <t t-out="object.get_assign_users()"/></li>
+                        <li>Due Date: <t t-out="object.due_date"/> </li>
+                        <li>Description: <t t-out="object.description"/></li>
+                        <li>Driver: <t t-out="object.driver_id.name"/> </li>
+                        <li>Vehicle: <t t-out="object.fleet.model_id.name"/></li>
+                        <li>Status: <t t-out="object.get_isy_ticketing_status()"/> </li>
+                    </ul>
+                    <a t-att-href="object.get_record_url()"
+                    style="
+                        display: inline-block;
+                        padding: 6px 12px;
+                        font-size: 17px;
+                        font-weight: 500;
+                        line-height: 1.5;
+                        text-align: center;
+                        text-decoration: none;
+                        white-space: nowrap;
+                        color: #ffffff;
+                        background-color: #875a7b;
+                        border: 1px solid #875a7b;
+                        border-radius: 4px;
+                        cursor: pointer;
+                    ">
+                        Go to Request
+                    </a>
+                ]]>
+            </field>
+        </record>
+        <!--- Only Send Email to channel by using this template -->
+        <record id="tnr_received_approved_resolved" model="mail.template">
+            <field name="name">Transportation Request Resolved</field>
+            <field name="email_from">odooadmin@isyedu.org</field>
+            <field name="subject">{{object.name}} - {{object.create_uid.partner_id.name}} transportation request resolved</field>
+            <field name="email_to">{{object.get_emails_list('tnr_received_approved_resolved')}}</field>
+            <field name="model_id" ref="isy_ticketing.model_isy_ticketing_requests"/>
+            <field name="auto_delete" eval="False"/>
+            <field name="use_default_to" eval="False"/>
+            <field name="body_html">
+                <![CDATA[
+                <t t-out="object.write_uid.partner_id.name"/> request has resolved:
+                    <ul>
+                        <li>Request By: <t t-out="object.create_uid.partner_id.name"/> </li>
+                        <li>Request Type: <t t-out="object.request_type_id.name"/> </li>
+                        <li>Due Date: <t t-out="object.due_date"/> </li>
+                        <li>Status: <t t-out="object.get_isy_ticketing_status()"/> </li>
+                    </ul>
+                    <a t-att-href="object.get_record_url()"
+                    style="
+                        display: inline-block;
+                        padding: 6px 12px;
+                        font-size: 17px;
+                        font-weight: 500;
+                        line-height: 1.5;
+                        text-align: center;
+                        text-decoration: none;
+                        white-space: nowrap;
+                        color: #ffffff;
+                        background-color: #875a7b;
+                        border: 1px solid #875a7b;
+                        border-radius: 4px;
+                        cursor: pointer;
+                    ">
+                        Go to Request
+                    </a>
+                ]]>
+            </field>
+        </record>
+        <record id="tnr_cancelled" model="mail.template">
+            <field name="name">Transportation Request Cancelled</field>
+            <field name="email_from">odooadmin@isyedu.org</field>
+            <field name="subject">Ref - {{object.name}} Transportation request cancelled</field>
+            <field name="email_to">{{object.get_emails_list('tnr_cancelled')}}</field>
+            <field name="model_id" ref="isy_ticketing.model_isy_ticketing_requests"/>
+            <field name="auto_delete" eval="False"/>
+            <field name="use_default_to" eval="False"/>
+            <field name="body_html">
+                <![CDATA[
+                Dear <t t-out="object.create_uid.partner_id.name"/>, <br/>
+                Your transportation request has been cancelled.
+                    <ul>
+                        <li>Request By: <t t-out="object.create_uid.partner_id.name"/> </li>
+                        <li>Request Type: <t t-out="object.request_type_id.name"/> </li>
+                        <li>Request: <t t-out="object.event_name"/> </li>
+                        <li>Start: <t t-out="object.schedule_start_date"/></li>
+                        <li>Cancellation Reason: <t t-out="object.cancellation_reason"/> </li>
+                    </ul>
+                    <a t-att-href="object.get_record_url()"
+                    style="
+                        display: inline-block;
+                        padding: 6px 12px;
+                        font-size: 17px;
+                        font-weight: 500;
+                        line-height: 1.5;
+                        text-align: center;
+                        text-decoration: none;
+                        white-space: nowrap;
+                        color: #ffffff;
+                        background-color: #875a7b;
+                        border: 1px solid #875a7b;
+                        border-radius: 4px;
+                        cursor: pointer;
+                    ">
+                        Go to Request
+                    </a>
+                ]]>
+            </field>
+        </record>
+        <record id="tnr_driver_assign" model="mail.template">
+            <field name="name">Transportation Request Assign Driver</field>
+            <field name="email_from">odooadmin@isyedu.org</field>
+            <field name="subject">{{object.name}} - {{object.driver_id.partner_id.name}} [ Driver Assigned ]</field>
+            <!-- <field name="email_to">{{object.driver_id.partner_id.email}}</field> -->
+            <field name="email_to">{{object.get_emails_list('tnr_driver_assign')}}</field>
+            <field name="model_id" ref="isy_ticketing.model_isy_ticketing_requests"/>
+            <field name="auto_delete" eval="False"/>
+            <field name="use_default_to" eval="False"/>
+            <field name="body_html">
+                <![CDATA[
+                    <t t-out="object.driver_id.partner_id.name"/> have been assign as driver for transportation request.
+                    <ul>
+                        <li>Request By: <t t-out="object.create_uid.partner_id.name"/> </li>
+                        <li>Request Type: <t t-out="object.request_type_id.name"/> </li>
+                        <li>Driver: <t t-out="object.driver_id.partner_id.name"/></li>
+                        <li>Vehicle: <t t-out="object.fleet.model_id.name"/></li>
+                        <li>Due Date: <t t-out="object.due_date"/> </li>
+                        <li>From Date: <t t-out="object.date_from_toshow"/> </li>
+                        <li>To Date: <t t-out="object.date_to_toshow"/> </li>
+                        <li>Pickup Location: <t t-out="object.pick_up_location"/> </li>
+                        <li>Dropoff Location: <t t-out="object.dropoff_location"/> </li>
+                        <li>Number of Passengers: <t t-out="object.no_of_passengers"/> </li>
+                        <li>Description: <t t-out="object.description"/></li>
+                    </ul>
+                    <a t-att-href="object.get_record_url()"
+                    style="
+                        display: inline-block;
+                        padding: 6px 12px;
+                        font-size: 17px;
+                        font-weight: 500;
+                        line-height: 1.5;
+                        text-align: center;
+                        text-decoration: none;
+                        white-space: nowrap;
+                        color: #ffffff;
+                        background-color: #875a7b;
+                        border: 1px solid #875a7b;
+                        border-radius: 4px;
+                        cursor: pointer;
+                    ">
+                        Go to Request
+                    </a>
+                ]]>
+            </field>
+        </record>
+        <record id="tnr_driver_assign_requestor_info" model="mail.template">
+            <field name="name">Transportation Request Driver Assign Information</field>
+            <field name="email_from">odooadmin@isyedu.org</field>
+            <field name="subject">{{object.name}} - {{object.driver_id.partner_id.name}} [ Driver Assigned Information ]</field>
+            <!-- <field name="email_to">{{object.driver_id.partner_id.email}</field> -->
+            <field name="email_to">{{object.get_emails_list('tnr_driver_assign_requestor_info')}}</field>
+            <field name="model_id" ref="isy_ticketing.model_isy_ticketing_requests"/>
+            <field name="auto_delete" eval="False"/>
+            <field name="use_default_to" eval="False"/>
+            <field name="body_html">
+                <![CDATA[
+                    Please see the information below to see the allocated driver for your transportation request.
+                    <ul>
+                        <li>Request By: <t t-out="object.create_uid.partner_id.name"/> </li>
+                        <li>Request Type: <t t-out="object.request_type_id.name"/> </li>
+                        <li>Due Date: <t t-out="object.due_date"/> </li>
+                        <li>Description: <t t-out="object.description"/></li>
+                        <li>Driver: <t t-out="object.driver_id.partner_id.name"/></li>
+                        <li>Vehicle: <t t-out="object.fleet.model_id.name"/></li>
+                    </ul>
+                    <a t-att-href="object.get_record_url()"
+                    style="
+                        display: inline-block;
+                        padding: 6px 12px;
+                        font-size: 17px;
+                        font-weight: 500;
+                        line-height: 1.5;
+                        text-align: center;
+                        text-decoration: none;
+                        white-space: nowrap;
+                        color: #ffffff;
+                        background-color: #875a7b;
+                        border: 1px solid #875a7b;
+                        border-radius: 4px;
+                        cursor: pointer;
+                    ">
+                        Go to Request
+                    </a>
+                ]]>
+            </field>
+        </record>
+    </data>
+</odoo>

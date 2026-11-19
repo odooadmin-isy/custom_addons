@@ -1,0 +1,94 @@
+/* Keep the standard POS receipt layout; only override typeface and size. */
+
+.pos-receipt {
+    font-family: Helvetica, sans-serif;
+    font-size: 12px;
+}
+
+.pos-receipt .pos-receipt-logo {
+    width: 25%;
+}
+
+.pos-receipt .cashier,
+.pos-receipt .pos-receipt-customer {
+    line-height: 1;
+    margin: 0;
+    padding: 0;
+}
+
+.pos-receipt .pos-receipt-customer {
+    margin-top: 0.5em !important;
+}
+
+.pos-receipt .pos-receipt-separator {
+    border-top: 1px dotted #000;
+    margin: 6px 0;
+    width: 100%;
+}
+
+.pos-receipt .pos-receipt-amount,
+.pos-receipt .paymentlines,
+.pos-receipt div:has(> .pos-receipt-right-align) {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    width: 100%;
+}
+
+.pos-receipt .pos-receipt-right-align {
+    float: none;
+    display: block;
+    margin-left: auto;
+    text-align: right;
+}
+
+.pos-receipt .receipt-total .pos-receipt-right-align {
+    border-top: 1px dotted #000;
+    padding-top: 2px;
+    margin-top: 2px;
+}
+
+.pos-receipt .pos-receipt-amount.receipt-total {
+    line-height: 3;
+}
+
+.pos-receipt .footer-powered-by {
+    line-height: 3;
+    padding-top: 2.5em !important;
+}
+
+.pos-receipt-print {
+    font-family: Helvetica, sans-serif;
+    font-size: 16px;
+}
+
+@media print {
+    .render-container .pos-receipt {
+        font-family: Helvetica, sans-serif !important;
+        font-size: 11px !important;
+    }
+
+    .render-container .pos-receipt .pos-receipt-logo {
+        width: 25% !important;
+    }
+
+    .render-container .pos-receipt .cashier,
+    .render-container .pos-receipt .pos-receipt-customer {
+        line-height: 1 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .render-container .pos-receipt .pos-receipt-customer {
+        margin-top: 0.5em !important;
+    }
+
+    .render-container .pos-receipt .pos-receipt-amount.receipt-total {
+        line-height: 3 !important;
+    }
+
+    .render-container .pos-receipt .footer-powered-by {
+        line-height: 3 !important;
+        padding-top: 2.5em !important;
+    }
+}

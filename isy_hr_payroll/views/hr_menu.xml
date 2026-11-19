@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record model="ir.ui.menu" id="hr_payroll.menu_hr_payroll_payslips">
+        <field name="sequence">1</field>
+    </record>
+    <record model="ir.ui.menu" id="hr_payroll.menu_hr_payroll_work_entries_root">
+        <field name="group_ids" eval="[(6,0,[ref('base.group_no_one')])]"/>
+    </record>
+    <record model="ir.ui.menu" id="hr_payroll.menu_hr_payslip_run">
+        <field name="name">Payslip Batches</field>
+        <field name="sequence">2</field>
+        <field name="parent_id" ref="hr_work_entry_enterprise.menu_hr_payroll_root"/>
+    </record>
+    <record model="ir.ui.menu" id="hr_work_entry_enterprise.menu_hr_payroll_root">
+        <field name="sequence">6</field>
+    </record>
+    <record model="ir.ui.menu" id="isy_hr_payroll.menu_hr_payroll_process_root">
+        <field name="sequence">8</field>
+    </record>
+</odoo>

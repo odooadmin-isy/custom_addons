@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Audio Visual Request related email templates-->
+        <record id="alr_received" model="mail.template">
+            <field name="name">Audio / Visual Request Received</field>
+            <field name="email_from">odooadmin@isyedu.org</field>
+            <field name="subject">{{object.name}} - {{object.create_uid.partner_id.name}} audio / visual request created</field>
+            <field name="email_to">{{object.approver_id.login}}</field>
+            <field name="model_id" ref="isy_ticketing.model_isy_audio_request"/>
+            <field name="auto_delete" eval="False"/>
+            <field name="use_default_to" eval="False"/>
+            <field name="body_html">
+                <![CDATA[
+                Dear <t t-out="object.approver_id.name"/>,<br/><br/>
+                <t t-out="object.create_uid.partner_id.name"/> has issued a new audio / visual request and needs your approval.<br/>
+                    <ul>
+                        <li>Request By: <t t-out="object.create_uid.partner_id.name"/> </li>
+                        <li>Event Date: <t t-out="object.event_date"/> </li>
+                        <li>Start Time: <t t-esc="object.get_start_time_str()"/></li>
+                        <li>End Time: <t t-esc="object.get_end_time_str()"/> </li>
+                        <li>Location: <t t-out="object.location_id.complete_name"/> </li>
+                    </ul>
+                    <a t-att-href="object.get_record_url()"
+                    style="
+                        display: inline-block;
+                        padding: 6px 12px;
+                        font-size: 17px;
+                        font-weight: 500;
+                        line-height: 1.5;
+                        text-align: center;
+                        text-decoration: none;
+                        white-space: nowrap;
+                        color: #ffffff;
+                        background-color: #875a7b;
+                        border: 1px solid #875a7b;
+                        border-radius: 4px;
+                        cursor: pointer;
+                    ">Go to Request</a>
+                ]]>
+            </field>
+        </record>
+        <record id="alr_approved" model="mail.template">
+            <field name="name">Audio / Visual Request Approved</field>
+            <field name="email_from">odooadmin@isyedu.org</field>
+            <field name="subject">{{object.name}} - {{object.create_uid.partner_id.name}} audio / visual request approved</field>
+            <field name="email_to">{{object.get_emails_list('alr_approved')}}</field>
+            <field name="model_id" ref="isy_ticketing.model_isy_audio_request"/>
+            <field name="auto_delete" eval="False"/>
+            <field name="use_default_to" eval="False"/>
+            <field name="body_html">
+                <![CDATA[
+                Dear <t t-out="object.assign_person.name"/>,<br/><br/>
+                <t t-out="object.approver_id.name"/> has approved: <br/>
+                    <ul>
+                        <li>Request By: <t t-out="object.create_uid.partner_id.name"/> </li>
+                        <li>Event Date: <t t-out="object.event_date"/> </li>
+                        <li>Start Time: <t t-esc="object.get_start_time_str()"/></li>
+                        <li>End Time: <t t-esc="object.get_end_time_str()"/> </li>
+                        <li>Location: <t t-out="object.location_id.complete_name"/> </li>
+                    </ul>
+                    <a t-att-href="object.get_record_url()"
+                    style="
+                        display: inline-block;
+                        padding: 6px 12px;
+                        font-size: 17px;
+                        font-weight: 500;
+                        line-height: 1.5;
+                        text-align: center;
+                        text-decoration: none;
+                        white-space: nowrap;
+                        color: #ffffff;
+                        background-color: #875a7b;
+                        border: 1px solid #875a7b;
+                        border-radius: 4px;
+                        cursor: pointer;
+                    ">Go to Request</a>
+                ]]>
+            </field>
+        </record>
+        <record id="alr_done" model="mail.template">
+            <field name="name">Audio / Visual Request Resolved</field>
+            <field name="email_from">odooadmin@isyedu.org</field>
+            <field name="subject">{{object.name}} - {{object.create_uid.partner_id.name}} audio / visual request resolved</field>
+            <field name="email_to">{{object.create_uid.partner_id.email}}</field>
+            <field name="model_id" ref="isy_ticketing.model_isy_audio_request"/>
+            <field name="auto_delete" eval="False"/>
+            <field name="use_default_to" eval="False"/>
+            <field name="body_html">
+                <![CDATA[
+
+                <t t-out="object.name"/> has resolved: <br/>
+                    <ul>
+                        <li>Request By: <t t-out="object.create_uid.partner_id.name"/> </li>
+                        <li>Event Date: <t t-out="object.event_date"/> </li>
+                        <li>Start Time: <t t-esc="object.get_start_time_str()"/></li>
+                        <li>End Time: <t t-esc="object.get_end_time_str()"/> </li>
+                        <li>Location: <t t-out="object.location_id.complete_name"/> </li>
+                    </ul>
+                    <a t-att-href="object.get_record_url()"
+                    style="
+                        display: inline-block;
+                        padding: 6px 12px;
+                        font-size: 17px;
+                        font-weight: 500;
+                        line-height: 1.5;
+                        text-align: center;
+                        text-decoration: none;
+                        white-space: nowrap;
+                        color: #ffffff;
+                        background-color: #875a7b;
+                        border: 1px solid #875a7b;
+                        border-radius: 4px;
+                        cursor: pointer;
+                    ">Go to Request</a>
+                ]]>
+            </field>
+        </record>
+        <record id="alr_cancelled" model="mail.template">
+            <field name="name">Audio / Visual Request Cancelled</field>
+            <field name="email_from">odooadmin@isyedu.org</field>
+            <field name="subject">{{object.name}} - {{object.create_uid.partner_id.name}} audio / visual request cancelled</field>
+            <field name="email_to">{{object.get_emails_list('alr_cancelled')}}</field>
+            <field name="model_id" ref="isy_ticketing.model_isy_audio_request"/>
+            <field name="auto_delete" eval="False"/>
+            <field name="use_default_to" eval="False"/>
+            <field name="body_html">
+                <![CDATA[
+                Dear <t t-out="object.create_uid.partner_id.name"/>,<br/><br/>
+                Your request has been cancelled. <br/>
+                    <ul>
+                        <li>Request By: <t t-out="object.create_uid.partner_id.name"/> </li>
+                        <li>Event Date: <t t-out="object.event_date"/> </li>
+                        <li>Start Time: <t t-esc="object.get_start_time_str()"/></li>
+                        <li>End Time: <t t-esc="object.get_end_time_str()"/> </li>
+                        <li>Location: <t t-out="object.location_id.complete_name"/> </li>
+                    </ul>
+                    <a t-att-href="object.get_record_url()"
+                    style="
+                        display: inline-block;
+                        padding: 6px 12px;
+                        font-size: 17px;
+                        font-weight: 500;
+                        line-height: 1.5;
+                        text-align: center;
+                        text-decoration: none;
+                        white-space: nowrap;
+                        color: #ffffff;
+                        background-color: #875a7b;
+                        border: 1px solid #875a7b;
+                        border-radius: 4px;
+                        cursor: pointer;
+                    ">Go to Request</a>
+                ]]>
+            </field>
+        </record>
+        <record id="alr_reject" model="mail.template">
+            <field name="name">Audio / Visual Request Rejected</field>
+            <field name="email_from">odooadmin@isyedu.org</field>
+            <field name="subject">{{object.name}} - {{object.create_uid.partner_id.name}} audio / visual request rejected</field>
+            <field name="email_to">{{object.get_emails_list('alr_cancelled')}}</field>
+            <field name="model_id" ref="isy_ticketing.model_isy_audio_request"/>
+            <field name="auto_delete" eval="False"/>
+            <field name="use_default_to" eval="False"/>
+            <field name="body_html">
+                <![CDATA[
+                Dear <t t-out="object.create_uid.partner_id.name"/>,<br/><br/>
+                Your request has been rejected. <br/>
+                    <ul>
+                        <li>Request By: <t t-out="object.create_uid.partner_id.name"/> </li>
+                        <li>Event Date: <t t-out="object.event_date"/> </li>
+                        <li>Start Time: <t t-esc="object.get_start_time_str()"/></li>
+                        <li>End Time: <t t-esc="object.get_end_time_str()"/> </li>
+                        <li>Location: <t t-out="object.location_id.complete_name"/> </li>
+                    </ul>
+                    <a t-att-href="object.get_record_url()"
+                    style="
+                        display: inline-block;
+                        padding: 6px 12px;
+                        font-size: 17px;
+                        font-weight: 500;
+                        line-height: 1.5;
+                        text-align: center;
+                        text-decoration: none;
+                        white-space: nowrap;
+                        color: #ffffff;
+                        background-color: #875a7b;
+                        border: 1px solid #875a7b;
+                        border-radius: 4px;
+                        cursor: pointer;
+                    ">Go to Request</a>
+                ]]>
+            </field>
+        </record>
+    </data>
+</odoo>

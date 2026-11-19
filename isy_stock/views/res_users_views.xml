@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record model="ir.ui.view" id="res_user_form_view_inventory">
+        <field name="name">res.users.form.inventory</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='access_rights']/group[1]" position="after">
+                <group string="Portal Inventory">
+                    <field name="portal_inventory_user"/>
+                    <field name="portal_inventory_own"/>
+                    <field name="default_location_id"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

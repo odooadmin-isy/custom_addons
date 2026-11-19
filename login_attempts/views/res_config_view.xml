@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.login.attempts</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='users_setting_container']" position="after">
+                <block title="Login Security" name="login_attempts_setting_container">
+                    <setting id="login_attempts_unblock_setting" string="Lift Block In"
+                             help="Time before a blocked user is automatically unblocked.">
+                        <div class="content-group">
+                            <div class="d-flex gap-2">
+                                <field name="period_to_unblock"/>
+                                <field name="period_to_unblock_unit"/>
+                            </div>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

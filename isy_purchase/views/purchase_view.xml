@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  	<data>
+        <record id="purchase_order_form_Inherit" model="ir.ui.view">
+            <field name="name">purchase.order.form.isy</field>
+            <field name="model">purchase.order</field>
+            <field name="inherit_id" ref="purchase.purchase_order_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//header/button[@name='action_rfq_send'][1]" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+                <xpath expr="//header/button[@name='action_rfq_send'][2]" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+                <xpath expr="//header/button[@name='action_rfq_send'][3]" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+                <xpath expr="//button[@name='print_quotation']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+                <xpath expr="//button[@name='%(purchase.action_report_purchase_order)d']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+                <xpath expr="//header/button[@name='button_confirm'][1]" position="attributes">
+                    <attribute name="groups">purchase.group_purchase_user</attribute>
+                </xpath>
+                <xpath expr="//header/button[@name='button_confirm'][2]" position="attributes">
+                    <attribute name="groups">purchase.group_purchase_user</attribute>
+                </xpath>
+                <xpath expr="//button[@name='button_approve']" position="attributes">
+                    <attribute name="groups">purchase.group_purchase_manager</attribute>
+                </xpath>
+                <xpath expr="//header/button[@name='action_view_picking']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+                <xpath expr="//div[@name='button_box']/button[@name='action_view_picking']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+                <button name="button_confirm" position="after">
+                    <button string="Check" class="oe_highlight" name="button_check" type="object" invisible="state != 'to_check'"
+                      groups="isy_purchase.group_po_checker"/>
+                    <button string="First Check" class="oe_highlight" name="button_first_check" type="object" invisible="state != 'to_first_check'"
+                      groups="isy_purchase.group_po_first_checker"/>
+                    <button string="First Approve" class="oe_highlight" name="button_first_approve" type="object" invisible="state != 'to_first_approve'"
+                      groups="isy_purchase.group_po_approver"/>
+                </button>
+                <!-- Studio Purchase View -->
+
+                  <!-- <xpath expr="//field[@name='qty_invoiced']" position="replace"/> -->
+                  <xpath expr="//field[@name='qty_received']" position="replace"/>
+                  <xpath expr="//button[@name='button_cancel']" position="attributes">
+                    <attribute name="invisible">x_studio_reason_for_cancellation == False or state == 'cancel'</attribute>
+                  </xpath>
+                  <xpath expr="//button[@name='button_cancel']" position="after">
+                      <button name="button_cancel_greg" 
+                          type="object" 
+                          string="Cancel" 
+                          invisible="state not in ('draft','to_first_check', 'to_check', 'to_first_approve', 'to approve', 'sent', 'purchase')"
+                          groups="isy_purchase.group_po_cancel_user"/>
+                  </xpath>
+
+                  <xpath expr="//field[@name='partner_id']" position="attributes">
+                    
+                    <attribute name="widget"/>
+                  </xpath>
+                  <xpath expr="//field[@name='partner_ref']" position="attributes">
+                    <attribute name="string">Vendor Invoice Number</attribute>
+                    <attribute name="groups">base.group_no_one</attribute>
+                  </xpath>
+                  <xpath expr="//field[@name='partner_ref']" position="after">
+                    <field name="is_asset" string="Capital Asset" help="All school assets with an individual item cost exceeding or equivalent to USD 500/- in value will be captured on the fixed asset register and capitalized. Those under the value are directly charged to statement of comprehensive income."/>
+                    <field name="p_type" required="invoice_status == 'no'" readonly="invoice_status != 'no'"/>
+                    <field name="x_studio_attachment_name" string="Attachment Name" invisible="1"/>
+                    <field name="x_studio_attachment" filename="x_studio_attachment_name" string="Attachment" widget="binary"  required="1"/>
+                    <field name="x_studio_attachment_name2" string="Attachment Name 2" invisible="1"/>
+                    <field name="x_studio_attachment2" filename="x_studio_attachment_name2" string="Attachment 2" widget="binary" />
+                    <field name="x_studio_attachment_name3" string="Attachment Name 3" invisible="1"/>
+                    <field name="x_studio_attachment3" filename="x_studio_attachment_name3" string="Attachment 3" widget="binary" />
+                    <field invisible="1" name="x_studio_attachment_4_filename"/>
+                    <field filename="x_studio_attachment_4_filename" name="x_studio_attachment_4" string="Attachment 4"/>
+                    <field invisible="1" name="x_studio_attachment_5_filename"/>
+                    <field filename="x_studio_attachment_5_filename" name="x_studio_attachment_5" string="Attachment 5"/>
+                  </xpath>
+                  <xpath expr="//form[1]/sheet[1]/group[1]/group[1]/field[@name='currency_id']" position="after">
+                    <field name="x_studio_lub" string="LUB"  invisible="1"/>
+                  </xpath>
+                  <xpath expr="//field[@name='date_order']" position="attributes">
+                    <attribute name="readonly">state == 'draft'</attribute>
+                  </xpath>
+                  <xpath expr="//field[@name='date_order']" position="after">
+                    <field name="x_studio_approver" string="Approver"  options="{'no_create':True}"/>
+                    <field name="x_studio_notes_1" string="Notes"  required="1"/>
+                    <field name="x_studio_pick_up_at_cashier" string="Vendor Pickup Payment"/>
+                    <field name="x_studio_reason_for_cancellation" string="Reason for Cancellation" invisible="state == 'to approve'"/>
+                    <field name="x_studio_reimbursement" string="Reimbursement"  invisible="1"/>
+                    <field name="x_studio_field_YvZf6"  string="Purchaser" domain="[[&quot;x_studio_vendor_pickup&quot;,&quot;=&quot;,True]]" invisible="1"/>
+                    <field name="x_studio_field_fBSQI"  readonly="1" string="State" invisible="1"/>
+                    <field name="write_date"  invisible="1"/>
+                  </xpath>
+                  <xpath expr="//field[@name='company_id']" position="attributes">
+                    <attribute name="readonly">state in ["purchase","done","cancel"]</attribute>
+                  </xpath>
+
+                  <xpath expr="//form[1]/sheet[1]/notebook[1]/page[1]/field[@name='order_line']/list[1]/field[@name='product_id']" position="attributes">
+                    <attribute name="string">Account Code &amp; Description</attribute>
+                  </xpath>
+
+                  <xpath expr="//form[1]/sheet[1]/notebook[1]/page[1]/field[@name='order_line']/list[1]/field[@name='name']" position="attributes">
+                    
+                    <attribute name="invisible">1</attribute>
+                  </xpath>
+                  <xpath expr="//form[1]/sheet[1]/notebook[1]/page[1]/field[@name='order_line']/list[1]/field[@name='date_planned']" position="attributes">
+                    
+                  </xpath>
+                  <xpath expr="//form[1]/sheet[1]/notebook[1]/page[1]/field[@name='order_line']/list[1]/field[@name='date_planned']" position="after">
+                    <field name='company_currency_id' column_invisible="True"/>
+                    <field name="amount_difference" widget="monetary" options="{'currency_field':'company_currency_id'}" groups="purchase.group_purchase_user,purchase.group_purchase_user,purchase.group_purchase_manager"/>
+                    <field name="id"  column_invisible="True"/>
+                    <field name="create_uid"  column_invisible="True"/>
+                  </xpath>
+                  <xpath expr="//form[1]/sheet[1]/notebook[1]/page[1]/field[@name='order_line']/list[1]/field[@name='product_qty']" position="attributes">
+                    <attribute name="readonly">state == 'purchase'</attribute>
+                  </xpath>
+                  <xpath expr="//form[1]/sheet[1]/notebook[1]/page[1]/field[@name='order_line']/list[1]/field[@name='product_qty']" position="after">
+                    <field name='qty_to_invoice' invisible='1'/>
+                  </xpath>
+                  <xpath expr="//form[1]/sheet[1]/notebook[1]/page[1]/field[@name='order_line']/list[1]/field[@name='product_uom_id']" position="attributes">
+                    <attribute name="readonly">state in ["purchase","done","cancel"]</attribute>
+                    <attribute name="invisible">1</attribute>
+                  </xpath>
+                  <xpath expr="//form[1]/sheet[1]/notebook[1]/page[1]/field[@name='order_line']/list[1]/field[@name='price_unit']" position="attributes">
+                    <attribute name="readonly">state == 'purchase'</attribute>
+                  </xpath>
+                  <xpath expr="//form[1]/sheet[1]/notebook[1]/page[1]/field[@name='order_line']/list[1]/field[@name='tax_ids']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                  </xpath>
+                  <xpath expr="//form[1]/sheet[1]/notebook[1]/page[1]/field[@name='order_line']/list[1]/control" position="replace">
+                    <control>
+                      <create name="add_product_control" string="Add a product"/>
+                    </control>
+                  </xpath>
+
+                  <xpath expr="//div[@name='date_planned_div']" position="after">
+                    <field name="expiry_date" string="Expiry Date"/>
+                  </xpath>
+
+                  <field name='partner_id' position='attributes'>
+                    <attribute name='options'>{'no_create': True, 'no_create_edit': True, 'no_open':True}</attribute>
+                  </field>
+            </field>
+        </record>
+  	</data>
+ </odoo>

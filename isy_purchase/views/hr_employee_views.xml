@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="employee_form_vendor_pickup" model="ir.ui.view">
+        <field name="name">hr.employee.form.vendor.pickup</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="x_studio_vendor_pickup" string="To Pay"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

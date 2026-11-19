@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates>
+    <t t-name="isy_rowno_in_tree.ListRenderer.Header"
+       t-inherit="web.ListRenderer"
+       t-inherit-mode="extension"
+       owl="1">
+        <xpath expr="//thead/tr/th[@t-if='hasSelectors']" position="before">
+            <th class="o_list_row_number_header" tabindex="-1">#</th>
+        </xpath>
+    </t>
+
+    <t t-name="isy_rowno_in_tree.ListRenderer.Rows"
+       t-inherit="web.ListRenderer.Rows"
+       t-inherit-mode="extension"
+       owl="1">
+        <xpath expr="//t[@t-foreach='list.records']" position="before">
+            <t t-set="rowNumber" t-value="0"/>
+        </xpath>
+        <xpath expr="//t[@t-call='{{ constructor.recordRowTemplate }}']" position="before">
+            <t t-set="rowNumber" t-value="rowNumber + 1"/>
+        </xpath>
+    </t>
+
+    <t t-name="isy_rowno_in_tree.ListRenderer.RecordRow"
+       t-inherit="web.ListRenderer.RecordRow"
+       t-inherit-mode="extension"
+       owl="1">
+        <xpath expr="//tr/td[@t-if='hasSelectors']" position="before">
+            <td class="o_list_row_number_cell" tabindex="-1">
+                <span t-esc="rowNumber"/>
+            </td>
+        </xpath>
+    </t>
+</templates>
