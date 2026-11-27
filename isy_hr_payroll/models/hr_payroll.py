@@ -820,6 +820,7 @@ class HrPayslipSettlement(models.Model):
 
 class HrPayslipApproval(models.Model):
     _name = 'hr.payslip.approval'
+    _description = 'Pre-Payslip Process Approval'
     _inherit = ['mail.thread']
     _order = "id desc"
 

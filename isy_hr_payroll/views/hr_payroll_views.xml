@@ -103,8 +103,8 @@
             <field name="arch" type="xml">
                 <form string="Payslip Approval Form">
                     <header>
-                        <button string="Request for Check" type="object" class="oe_highlight " name="request_for_check" groups="isy_hr_payroll.group_isy_hrpayslip_approval_checker" invisible="state != 'draft'"/>
-                        <button string="Request for Approval" type="object" class="oe_highlight " name="request_for_first_approval" groups="isy_hr_payroll.group_isy_hrpayslip_approval_checker" invisible="state != 'waitingforcheck'"/>
+                        <button string="Request for Check" type="object" class="oe_highlight " name="request_for_check" groups="isy_hr_payroll.group_isy_hrpayslip_process_requester" invisible="state != 'draft'"/>
+                        <button string="Request for Approval" type="object" class="oe_highlight " name="request_for_first_approval" groups="isy_hr_payroll.group_isy_hrpayslip_process_checker" invisible="state != 'waitingforcheck'"/>
                         <button string="Approve" type="object" class="oe_highlight " name="request_for_second_approval" invisible="state != 'waitingforfirstapproval'"/>
                         <button string="Approve" type="object" class="oe_highlight " name="second_approved" invisible="state != 'waitingforsecondapproval'"/>
                         <button string="Cancel" type="object" name="cancel_approve" class="oe_highlight" invisible="state in ('done','cancelled')"/>
@@ -163,16 +163,10 @@
                             </page>
                         </notebook>
                     </sheet>
-                    <div class="oe_chatter">
-                        <field name="message_follower_ids" widget="mail_followers" />
-                        <field name="message_ids" widget="mail_thread" />
-                    </div>
+                    <chatter/>
                 </form>
             </field>
         </record>
-        
-
-        
 
         <record model="ir.actions.act_window" id="action_view_hr_payslip_approval_tree">
             <field name="name">Payslip Approval</field>
@@ -180,13 +174,9 @@
             <field name="view_mode">list,form</field>
         </record>
 
-
         <menuitem id="menu_action_view_hr_payslip_approval_tree" name="Payslip Approval" action="action_view_hr_payslip_approval_tree" parent="isy_hr_payroll.menu_hr_pre_payslip" sequence="12"/>
-
         <menuitem id="menu_hr_payroll_process_root" name="Payroll Request" sequence="7" groups="base.group_user" web_icon="hr_payroll,static/description/icon.png"/>
-
         <menuitem id="menu_hr_payroll_process_sub_root" name="Payroll Request" parent="isy_hr_payroll.menu_hr_payroll_process_root" sequence="1"/>
-
 
         <record id="view_hr_payslip_process_request_search" model="ir.ui.view">
             <field name="name">hr.payslip.process.request.search</field>
@@ -363,10 +353,6 @@
                     </sheet>
                     <div class="o_attachment_preview"/>
                     <chatter reload_on_post="True" reload_on_attachment="True"/>
-                    <!-- <div class="oe_chatter">
-                        <field name="message_follower_ids" widget="mail_followers" />
-                        <field name="message_ids" widget="mail_thread" />
-                    </div> -->
                 </form>
             </field>
         </record>
