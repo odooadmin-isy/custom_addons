@@ -44,6 +44,7 @@ def _mail_product_id_from_table(env, table, record_id):
 class InternalStockTransfer(models.Model):
     _name = 'internal.stock.transfer'
     _description = 'Internal Stock Transfer'
+    _inherit = ['mail.thread', 'mail.activity.mixin']
 
     name = fields.Char(string="Name", readonly=True,  required=True, copy=False, default='New')
     date_transfer = fields.Datetime(string="Transfer Date", help="DateTime of stock transfer")

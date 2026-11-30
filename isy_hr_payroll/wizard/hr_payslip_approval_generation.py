@@ -76,6 +76,8 @@ class HrPayslipApprovalGeneration(models.TransientModel):
         #===================== Done for hrpayslipapproval header information=====================
         obj_contracts = self.env['hr.version'].sudo().search([('contract_status', '=', 'running')]).sudo()
         for obj_contract in obj_contracts:
+            # if obj_contract.employee_id.name == 'Sandra Lee Sheppard':
+            #     import pdb; pdb.set_trace()
 
             employee_type = 'local' if 'Local' in [
                 x.name for x in obj_contract.employee_id.category_ids] else 'expatriate'

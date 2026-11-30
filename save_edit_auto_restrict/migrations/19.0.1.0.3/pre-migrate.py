@@ -51,7 +51,12 @@ def _fill_required_amounts(cr):
 
 
 def _archive_duplicate_versions(cr):
-    """Keep one active version per employee, company, and date."""
+    """Keep one active version per employee, company, and date.
+
+    The version that has a contract start date is the contract. A later
+    employee version can share that date when the employee was hired on
+    the contract start date, and that shell must not replace the contract.
+    """
     cr.execute(
         """
         UPDATE hr_version
@@ -62,7 +67,7 @@ def _archive_duplicate_versions(cr):
                     SELECT id,
                            row_number() OVER (
                                PARTITION BY employee_id, company_id, date_version
-                               ORDER BY id DESC
+                               ORDER BY (contract_date_start IS NOT NULL) DESC, id DESC
                            ) AS rn
                       FROM hr_version
                      WHERE active

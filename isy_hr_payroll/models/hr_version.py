@@ -48,10 +48,10 @@ class HrVersion(models.Model):
         for version in self:
             if not version.active:
                 version.contract_status = 'cancelled'
+            elif version.contract_date_end and version.contract_date_end <= today:
+                version.contract_status = 'expired'
             elif not version.contract_date_start or version.contract_date_start > today:
                 version.contract_status = 'new'
-            elif version.contract_date_end and version.contract_date_end < today:
-                version.contract_status = 'expired'
             else:
                 version.contract_status = 'running'
 

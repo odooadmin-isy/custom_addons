@@ -1090,7 +1090,7 @@ class HrPayslipApproval(models.Model):
                 col+=1
                 worksheet.write(row,col,line.name.name,format_cell)
                 col+=1
-                worksheet.write(row,col,line.name.x_department or '',format_cell)
+                worksheet.write(row,col,line.name.department_id.name if line.name.department_id else '',format_cell)
                 col+=1
                 worksheet.write(row,col,line.job_title or '',format_cell)
                 col+=1
@@ -1128,6 +1128,13 @@ class HrPayslipApprovalDetails(models.Model):
     hr_payslip_approval_id = fields.Many2one(
         "hr.payslip.approval", ondelete='cascade')
     name = fields.Many2one('hr.employee', string="Employee")
+    department_id = fields.Many2one(
+        'hr.department',
+        string='Department',
+        related='name.department_id',
+        store=True,
+        readonly=True,
+    )
     employee_type = fields.Selection([('local','Local'),('expatriate','Expatriate')], string="Employee Type")
     job_title = fields.Char(string="Job Title")
     wage = fields.Float(string="Wage")

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'ISY HR Payroll',
-    'version': '19.0.1.0.37',
+    'version': '19.0.1.0.42',
     'summary': 'ISY payslip, payroll request, and salary customizations',
     'description': """
 Payslip approval, payroll process requests, salary/tax fields on

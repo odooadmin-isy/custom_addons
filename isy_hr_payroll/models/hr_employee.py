@@ -100,7 +100,6 @@ class HrEmployee(models.Model):
             ],
             'domain': [
                 ('employee_id', '=', self.id),
-                ('contract_date_start', '!=', False),
                 ('company_id', 'in', self.env.companies.ids),
             ],
             'context': {'default_employee_id': self.id},

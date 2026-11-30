@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'ISY Stock',
-    'version': '19.0.1.0.9',
+    'version': '19.0.1.0.10',
     'summary': 'ISY inventory transfer, stock report, portal, and auditing',
     'description': """
 Internal stock transfers, barcode stock report, portal inventory,
