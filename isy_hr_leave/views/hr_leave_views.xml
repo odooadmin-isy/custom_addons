@@ -49,7 +49,11 @@
                 <button string="Back to Approval" name="action_back_to_approval" type="object" invisible="not can_back_to_approve or not id or state in ['validate']"/>
             </xpath>
 
+            <xpath expr="//form/field[@name='employee_id']" position="replace"/>
             <xpath expr="//field[@name='holiday_status_id']" position="before">
+                <field name="employee_id" widget="many2one_avatar_employee"
+                       readonly="state in ['cancel', 'refuse', 'validate', 'validate1']"
+                       options="{'no_create': True, 'no_open': True}"/>
                 <field name="sequence_id"/>
             </xpath>
             <xpath expr="//field[@name='holiday_status_id']" position="after">
@@ -84,6 +88,28 @@
                 <attribute name="string">Reason For Request</attribute>
             </xpath>
 
+        </field>
+    </record>
+
+    <record id="hr_leave_view_form_dashboard_employee" model="ir.ui.view">
+        <field name="name">hr.leave.form.dashboard.employee</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_view_form_dashboard"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='employee_id'][@readonly='1']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_leave_view_form_manager_employee" model="ir.ui.view">
+        <field name="name">hr.leave.form.manager.employee</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_view_form_manager"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='employee_id'][@groups='hr_holidays.group_hr_holidays_responsible']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
         </field>
     </record>
 
