@@ -28,6 +28,11 @@ class HolidaysRequest(models.Model):
         string='Valid Sub Leave Types', store=True
     )
 
+    # v19 computes these and hides the checkbox. Keep them editable, as in v17:
+    # the leave type only turns them off when that type does not allow them.
+    request_unit_half = fields.Boolean(readonly=False)
+    request_unit_hours = fields.Boolean(readonly=False)
+
     #Override fields
     first_approver_id = fields.Many2one(
         'hr.employee', string='First Approval', readonly=True, copy=False,
@@ -65,6 +70,7 @@ class HolidaysRequest(models.Model):
                 raise ValidationError(_("Please take Unpaid Accumulated Leave Type First."))
             if not vals.get('name'):
                 raise ValidationError(_("Please enter the reason for request."))
+            self._align_half_day_period(vals)
 
         return super(HolidaysRequest, self.with_context(
             mail_create_nolog=True, mail_create_nosubscribe=True)).create(vals_list)
@@ -127,10 +133,53 @@ class HolidaysRequest(models.Model):
             return True
         return False
 
+    @api.depends('holiday_status_id', 'leave_type_request_unit', 'request_unit_hours')
+    def _compute_request_unit_half(self):
+        for holiday in self:
+            if (
+                holiday.holiday_status_id
+                and holiday.leave_type_request_unit not in ('half_day', 'hour')
+            ) or holiday.request_unit_hours:
+                holiday.request_unit_half = False
+
+    @api.depends('holiday_status_id', 'leave_type_request_unit', 'request_unit_half')
+    def _compute_request_unit_hours(self):
+        for holiday in self:
+            if (
+                holiday.holiday_status_id
+                and holiday.leave_type_request_unit != 'hour'
+            ) or holiday.request_unit_half:
+                holiday.request_unit_hours = False
+
+    def write(self, vals):
+        if 'request_unit_half' in vals or 'request_date_from_period' in vals:
+            for leave in self:
+                values = dict(vals)
+                self._align_half_day_period(values, leave)
+                super(HolidaysRequest, leave).write(values)
+            return True
+        return super().write(vals)
+
+    @api.model
+    def _align_half_day_period(self, vals, leave=None):
+        """A half day is one period. The end period follows the start period."""
+        half = vals.get('request_unit_half')
+        if half is None and leave is not None:
+            half = leave.request_unit_half
+        if not half:
+            return
+        period = vals.get('request_date_from_period')
+        if not period and leave is not None:
+            period = leave.request_date_from_period
+        vals['request_date_to_period'] = period or 'am'
+
+    @api.onchange('request_unit_half', 'request_date_from_period')
+    def _onchange_half_day_period(self):
+        if self.request_unit_half:
+            self.request_date_to_period = self.request_date_from_period or 'am'
+
     @api.onchange('holiday_status_id')
     def _onchange_holiday_status_id(self):
-        self.request_unit_half = False
-        self.request_unit_hours = False
         self.sub_leave_type_id = False
         self.check_sub_leave_type = self._get_check_sub_leave_type()
         if self.holiday_status_id.requires_allocation:
@@ -156,7 +205,7 @@ class HolidaysRequest(models.Model):
             if not holiday.employee_id or not holiday.holiday_status_id:
                 continue
 
-            remaining_leave_map = self._get_remaining_leave_for_employees(
+            remaining_leave_map = holiday._get_remaining_leave_for_employees(
                 holiday.employee_id, holiday.holiday_status_id)
             if not holiday.holiday_status_id.requires_allocation:
                 if holiday.holiday_status_id.accumulated_leave and holiday.employee_id.accumulated_leave <= 0:
@@ -166,18 +215,18 @@ class HolidaysRequest(models.Model):
                 else:
                     continue
 
-            if self.state == 'validate':
-                break
+            if holiday.state == 'validate':
+                continue
             if holiday.employee_id:
                 remaining_leaves = remaining_leave_map.get(holiday.employee_id.id, 0)
-                if remaining_leaves < self.number_of_days:
+                if remaining_leaves < holiday.number_of_days:
                     raise ValidationError(_('The number of remaining time off is not sufficient for this time off type.\n'
                                             'Please also check the time off waiting for validation.'))
             else:
                 unallocated_employees = []
                 for employee in holiday.employee_id:
                     remaining_leaves = remaining_leave_map.get(employee.id, 0)
-                    if remaining_leaves < self.number_of_days:
+                    if remaining_leaves < holiday.number_of_days:
                         unallocated_employees.append(employee.name)
                 if unallocated_employees:
                     raise ValidationError(_('The number of remaining time off is not sufficient for this time off type.\n'

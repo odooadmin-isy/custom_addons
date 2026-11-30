@@ -72,7 +72,19 @@
                 <field name="x_studio_reason_for_refusal" string="Reason for Refusal" invisible="state == 'confirm' or state != 'validate1'"/>
             </xpath>
 
+            <xpath expr="//field[@name='request_date_to_period']" position="attributes">
+                <attribute name="invisible">1</attribute>
+                <attribute name="force_save">1</attribute>
+            </xpath>
             <label for="request_date_from" position="before">
+                <field name="leave_type_request_unit" invisible="1"/>
+                <label for="request_unit_half" invisible="leave_type_request_unit == 'day'"/>
+                <div class="o_row" invisible="leave_type_request_unit == 'day'">
+                    <field name="request_unit_half" readonly="state not in ('confirm',)"/>
+                    <label for="request_unit_half" invisible="leave_type_request_unit == 'day'"/>
+                    <field name="request_unit_hours" invisible="leave_type_request_unit != 'hour'" readonly="state not in ('confirm',)" class="ms-5"/>
+                    <label for="request_unit_hours" invisible="leave_type_request_unit != 'hour'"/>
+                </div>
                 <label for="leave_balance" string="Leave Balance"/>
                 <div>
                     <div>

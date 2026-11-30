@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'ISY HR Leave',
-    'version': '19.0.1.0.5',
+    'version': '19.0.1.0.8',
     'summary': 'ISY time-off request, approval, and leave-type customizations',
     'description': """
 Leave request form, sub leave types, accumulated leave checks, and
