@@ -3,6 +3,7 @@ from lxml import etree
 
 from odoo import api, fields, models, _
 from odoo.exceptions import ValidationError, UserError
+from odoo.tools import date_utils
 
 
 class HolidaysRequest(models.Model):
@@ -294,3 +295,22 @@ class HolidaysRequest(models.Model):
         if self.employee_id.id and self.env.user.login not in (self._get_director_mail(),'odooadmin@isyedu.org'):
             raise UserError("You are not allowed to approve it. Director is the second approver.")
         return super(HolidaysRequest, self)._action_validate(check_state=check_state)
+
+    @api.model
+    def get_leave_summary_period(self, on_date=None):
+        """Fiscal year containing ``on_date``, for the leave form summary.
+
+        The company fiscal year ends on ``fiscalyear_last_month`` /
+        ``fiscalyear_last_day``. With a 30 June close, 17 Nov 2026 belongs
+        to 1 Jul 2026 – 30 Jun 2027, labeled ``26-27``.
+        """
+        on_date = fields.Date.to_date(on_date) or fields.Date.context_today(self)
+        company = self.env.company
+        day = int(company.fiscalyear_last_day or 30)
+        month = int(company.fiscalyear_last_month or 6)
+        date_from, date_to = date_utils.get_fiscal_year(on_date, day=day, month=month)
+        return {
+            'date_from': fields.Date.to_string(date_from),
+            'date_to': fields.Date.to_string(date_to),
+            'label': '%02d-%02d' % (date_from.year % 100, date_to.year % 100),
+        }
