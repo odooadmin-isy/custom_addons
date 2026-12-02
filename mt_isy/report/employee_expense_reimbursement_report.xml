@@ -2,15 +2,6 @@
 <odoo>
     <data>
 
-        <!-- <report
-            id="report_employee_expense_reimbursement"
-            model="employee.advance.expense"
-            string="Expense Reimbursement"
-            report_type="qweb-pdf"
-            name="mt_isy.report_expense_reimbursement"
-            file="mt_isy.report_expense_reimbursement"
-        /> -->
-
         <record id="report_employee_expense_reimbursement" model="ir.actions.report">
             <field name="name">Expense Reimbursement</field>
             <field name="model">employee.advance.expense</field>

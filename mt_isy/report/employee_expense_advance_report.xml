@@ -1,15 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <data>
-        
-        <!-- <report
-            id="report_employee_advance_expense"
-            model="employee.advance.expense"
-            string="Advance Expense"
-            report_type="qweb-pdf"
-            name="mt_isy.report_expense_advance"
-            file="mt_isy.report_expense_advance"
-        /> -->
 
         <record id="report_employee_advance_expense" model="ir.actions.report">
             <field name="name">Advance Expense</field>

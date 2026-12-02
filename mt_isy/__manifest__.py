@@ -22,6 +22,7 @@ and assets for The International School Yangon.
         'mail',
         'portal',
         'web',
+        'account_report_customization',
         'accounting_budget_extension_V7',
         'capex_opex_report',
         'report_xlsx',

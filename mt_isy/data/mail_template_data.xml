@@ -25,43 +25,19 @@
           </field>
         </record>
 
-        <!--<record id="scholarship_acc_for_eom_mail_template" model="mail.template">
-          <field name="name">Community Deposit Balance Noti Monthly</field>
-          <field name="email_from">odooadmin@isyedu.org</field>
-          <field name="subject">Community Deposit Balance</field>
-          <field name="email_to">amnaing@isyedu.org</field>
-          <field name="email_cc">slinn@isyedu.org,osoe@isyedu.org</field>
-          <field name="lang">${object.lang}</field>
-          <field name="model_id" ref="account.model_account_move_line"/>
-          <field name="auto_delete" eval="False"/>
-          <field name="body_html">
-            <![CDATA[              
-<p>Dear Aung Myint Naing,</p>
-<p>
-This email is sent monthly for the Community Deposit Balance from Odoo system.
-</p>
-<p></p>
-<p>Sincerely,</p>
-<p>Odoo Administrator<br></p>
-                ]]>
-          </field>
-        </record>-->
-
         <record id="inventory_item_incoming_alert" model="mail.template">
           <field name="name">Inventory Item Incoming Alert - Advanced</field>
           <field name="email_from">odooadmin@isyedu.org</field>
           <field name="subject">Inventory Item Incoming Reminder</field>
           <field name="email_to">kko@isyedu.org</field>
-          <!-- <field name="email_cc">slinn@isyedu.org,osoe@isyedu.org</field> -->
           <field name="reply_to">noreply@isyedu.org</field>
-          <!-- <field name="lang">${object.lang}</field> -->
           <field name="model_id" ref="purchase.model_purchase_order"/>
           <field name="auto_delete" eval="False"/>
           <field name="body_html">
             <![CDATA[              
                 <p>Dear Kaung Kyaw Ko,</p>
                 <p>Inventory Item has been purchased so please record at inventory management and barcode accordingly.</p>
-                <p>Record number: <a t-attf-href="https://sas.isyedu.org/web#id={{object.id}}&amp;action=1103&model=employee.advance.expense&view_type=form&menu_id=489" ><t t-out="object.name"/></a></p>
+                <p>Record number: <t t-out="object.name"/></p>
                 <p>Sincerely,</p>
                 <p><t t-out="object.create_uid.name"/><br></p>
 
