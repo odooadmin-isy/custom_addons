@@ -1,2 +1,2 @@
 # -*- coding: utf-8 -*-
-from . import main, downloader
+from . import main, downloader, attachment

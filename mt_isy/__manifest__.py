@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'ISY Budget and Accounting Enhancements',
-    'version': '19.0.1.0.18',
+    'version': '19.0.1.0.19',
     'summary': 'ISY budget and accounting customizations',
     'description': """
 Cost-center budget display, invoice budget checks, functional currency rates,
@@ -65,6 +65,7 @@ and assets for The International School Yangon.
     'assets': {
         'web.assets_backend': [
             'mt_isy/static/src/css/isy_style.css',
+            'mt_isy/static/src/js/attachment_thumbnail.js',
         ],
         'web.assets_frontend': [
             'mt_isy/static/src/css/isy_style.css',
