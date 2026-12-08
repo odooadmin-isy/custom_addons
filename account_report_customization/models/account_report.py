@@ -25,3 +25,27 @@ class AccountReport(models.Model):
             additional_context=additional_context,
             template=template,
         )
+
+
+class AccountCashFlowReportHandler(models.AbstractModel):
+    _inherit = 'account.cash.flow.report.handler'
+
+    def _custom_options_initializer(self, report, options, previous_options):
+        # The standard handler keeps only bank, cash, and general journals.
+        # A custom statement that pulls profit from the Profit and Loss report
+        # must keep every journal, including sales and purchase. Otherwise the
+        # profit line cannot match the Profit and Loss or the Balance Sheet.
+        if report.line_ids:
+            return
+        super()._custom_options_initializer(report, options, previous_options=previous_options)
+
+    def _dynamic_lines_generator(self, report, options, all_column_groups_expression_totals, warnings=None):
+        # The standard handler always inserts its own layout (opening cash,
+        # advance payments, unclassified activities, closing cash, and the
+        # bank accounts). A report that already has its own lines should show
+        # that format only.
+        if report.line_ids:
+            return []
+        return super()._dynamic_lines_generator(
+            report, options, all_column_groups_expression_totals, warnings=warnings
+        )

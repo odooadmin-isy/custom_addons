@@ -1,6 +1,6 @@
 {
     'name': 'Accounting Report Customization',
-    'version': '19.0.1.0.27',
+    'version': '19.0.1.0.29',
     'category': 'Accounting/Accounting',
     'summary': 'Customize accounting report formats and styles',
     'description': """
