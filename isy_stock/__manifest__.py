@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'ISY Stock',
-    'version': '19.0.1.0.11',
+    'version': '19.0.1.0.12',
     'summary': 'ISY inventory transfer, stock report, portal, and auditing',
     'description': """
 Internal stock transfers, barcode stock report, portal inventory,
@@ -20,6 +20,7 @@ International School of Yangon.
         'product',
         'account_asset',
         'isy_purchase',
+        'isy_sync_powerschool_data',
     ],
     'data': [
         'security/security.xml',
