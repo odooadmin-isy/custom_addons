@@ -1,6 +1,6 @@
 {
     'name': 'Accounting Report Customization',
-    'version': '19.0.1.0.29',
+    'version': '19.0.1.0.30',
     'category': 'Accounting/Accounting',
     'summary': 'Customize accounting report formats and styles',
     'description': """
@@ -17,8 +17,9 @@
     'author': 'ISY',
     'company': 'The International School Yangon',
     'website': 'https://www.isyedu.org',
-    'depends': ['account', 'account_reports'],
+    'depends': ['account', 'account_reports', 'employee_expense_advance', 'isy_purchase'],
     'data': [
+        'data/general_ledger.xml',
         'data/pdf_export_template.xml',
         'custom_report/paperformat.xml',
         'views/account_account_views.xml',

@@ -70,36 +70,6 @@ class AccountMove(models.Model):
             else:
                 move.access_url = '/my/journalentry/%s' % (move.id)
 
-    #CRON --override func
-    def _autopost_draft_entries(self):
-        ''' This method is called from a cron job.
-        It is used to post entries such as those created by the module
-        account_asset and recurring entries created in _post().
-        '''
-        moves = self.search([
-            ('state', '=', 'draft'),
-            ('date', '<=', fields.Date.context_today(self)),
-            ('auto_post', '!=', 'no'),
-            ('to_check', '=', False),
-        ], limit=100)
-
-        if not moves:
-            return
-
-        for move in moves:
-            try:
-                with self.env.cr.savepoint():
-                    move._post()
-            except UserError as e:
-                move.to_check = True
-                msg = _('The move could not be posted for the following reason: %(error_message)s', error_message=e)
-                move.message_post(body=msg, message_type='comment')
-
-        if len(moves) == 100:  # assumes there are more whenever search hits limit
-            cron = self.env.ref("account.ir_cron_auto_post_draft_entry", raise_if_not_found=False)
-            if cron:
-                cron._trigger()
-
     def _auto_create_asset(self):
         # not used by ISY. create asset manually.
         create_list = []
