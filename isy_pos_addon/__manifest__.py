@@ -2,7 +2,7 @@
 
 {
     'name': "ISY POS",
-    'version': '19.0.1.0.23',
+    'version': '19.0.1.0.24',
     'summary': """
         ISY card barcode payments, vendor commission, and POS reports
     """,
@@ -38,6 +38,8 @@
         'point_of_sale._assets_pos': [
             'isy_pos_addon/static/src/css/pos_receipt.css',
             'isy_pos_addon/static/src/js/pos_order.js',
+            'isy_pos_addon/static/src/js/orderline_receipt.js',
+            'isy_pos_addon/static/src/app/screens/receipt_screen/orderline_receipt.xml',
             'isy_pos_addon/static/src/js/payment_screen.js',
             'isy_pos_addon/static/src/js/action_pad.js',
             'isy_pos_addon/static/src/js/product_card.js',

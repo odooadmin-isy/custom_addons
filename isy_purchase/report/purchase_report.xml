@@ -78,7 +78,7 @@
 					<br />
 					<table class="table table-sm o_main_table">
 						<thead>
-							<tr>
+							<tr style="border-top: 1px solid #000000; border-bottom: 1px solid #000000;">
 								<th name="th_description"><strong>Account Code &amp; Description</strong></th>
 								<th name="th_quantity" class="text-right"><strong>Quantity</strong></th>
 								<th name="th_price_unit" class="text-right"><strong>Unit Price</strong></th>
@@ -183,5 +183,120 @@
             <field name="report_file">isy_purchase.report_purchase_withlog</field>
             <field name="print_report_name">"Audit Report - "+(object.name)</field>
         </record>
+
+        <template id="report_purchaseorder_document_isy" inherit_id="purchase.report_purchaseorder_document" priority="99">
+            <xpath expr="//t[@t-call='web.external_layout']" position="attributes">
+                <attribute name="t-call">account_report_customization.external_layout_isy_invoice</attribute>
+            </xpath>
+            <xpath expr="//div[hasclass('page')]" position="replace">
+                <div class="page" style="font-family: Arial, Helvetica, sans-serif; color: #000000; font-size: 13px;">
+                    <style>
+                        .page, .page * {
+                            font-family: Arial, Helvetica, sans-serif !important;
+                        }
+                        .page table.o_po_lines th {
+                            border: 0;
+                            border-bottom: 1px solid #000000;
+                            padding: 6px 4px;
+                            font-weight: bold;
+                        }
+                        .page table.o_po_lines td {
+                            border: 0;
+                            padding: 4px;
+                            vertical-align: top;
+                        }
+                        .page table.o_po_total td {
+                            border: 0;
+                            padding: 6px 4px 2px;
+                        }
+                        .page table.o_po_total tr.o_total td {
+                            border-top: 1px solid #000000;
+                        }
+                        .page .text-end, .page table.o_po_total td:last-child {
+                            text-align: right;
+                        }
+                    </style>
+                    <table class="o_ignore_layout_styling" style="width: 100%; border: 1px solid #FFFFFF; border-collapse: collapse; margin-bottom: 16px; font-size: 15px;">
+                        <tr>
+                            <td style="width: 50%; vertical-align: top; padding-right: 12px;">
+                                <strong>Shipping address:</strong>
+                                <t t-if="o.dest_address_id">
+                                    <div t-field="o.dest_address_id" t-options='{"widget": "contact", "fields": ["address", "name", "phone"], "no_marker": True, "phone_icons": True}'/>
+                                </t>
+                                <t t-elif="o.picking_type_id.warehouse_id.partner_id">
+                                    <div t-field="o.picking_type_id.warehouse_id.partner_id" t-options='{"widget": "contact", "fields": ["address", "name", "phone"], "no_marker": True, "phone_icons": True}'/>
+                                </t>
+                            </td>
+                            <td style="width: 50%; vertical-align: top;">
+                                <div t-field="o.partner_id" t-options='{"widget": "contact", "fields": ["address", "name", "phone"], "no_marker": True, "phone_icons": True}'/>
+                            </td>
+                        </tr>
+                    </table>
+                    <h2 style="font-family: Arial, Helvetica, sans-serif; font-size: 26px; font-weight: normal; margin: 28px 0 22px;">
+                        <t t-if="o.state in ('draft', 'sent')">Request for Quotation #<span t-field="o.name"/></t>
+                        <t t-elif="o.state == 'cancel'">Cancelled Purchase Order #<span t-field="o.name"/></t>
+                        <t t-else="">Purchase Order #<span t-field="o.name"/></t>
+                    </h2>
+                    <table class="o_ignore_layout_styling" style="width: 60%; border: 1px solid #FFFFFF; border-collapse: collapse; margin-bottom: 16px; font-size: 15px;">
+                        <tr>
+                            <td style="width: 50%; vertical-align: top;">
+                                <strong>Buyer:</strong>
+                                <div t-field="o.user_id"/>
+                            </td>
+                            <td style="width: 50%; vertical-align: top;">
+                                <strong>Order Date:</strong>
+                                <div t-if="o.date_approve" t-field="o.date_approve"/>
+                                <div t-else="" t-field="o.date_order"/>
+                            </td>
+                        </tr>
+                    </table>
+                    <table class="o_po_lines o_ignore_layout_styling" style="width: 100%; border: 1px solid #FFFFFF; border-collapse: collapse; margin-top: 18px;">
+                        <thead>
+                            <tr style="border-top: 1px solid #000000; border-bottom: 1px solid #000000;">
+                                <th style="width: 34%; text-align: center;"><strong>Description</strong></th>
+                                <th style="width: 16%; text-align: center;"><strong>Date Req.</strong></th>
+                                <th style="width: 12%; text-align: center;"><strong>Qty</strong></th>
+                                <th style="width: 12%; text-align: center;"><strong>Unit Price</strong></th>
+                                <th style="width: 8%; text-align: center;"><strong>Disc.</strong></th>
+                                <th style="width: 8%; text-align: center;"><strong>Taxes</strong></th>
+                                <th style="width: 10%; text-align: center;"><strong>Amount</strong></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="o.order_line.filtered(lambda l: l.display_type or l.product_qty != 0)" t-as="line">
+                                <tr t-if="not line.display_type">
+                                    <td style="padding: 4px;"><span t-field="line.name"/></td>
+                                    <td style="padding: 4px;"><span t-field="line.date_planned"/></td>
+                                    <td style="text-align: right; padding: 4px;">
+                                        <span t-field="line.product_qty"/>
+                                        <span t-field="line.product_uom_id.name" groups="uom.group_uom"/>
+                                    </td>
+                                    <td style="text-align: right; padding: 4px;"><span t-field="line.price_unit"/></td>
+                                    <td style="text-align: right; padding: 4px;"><span t-field="line.discount"/>%</td>
+                                    <td style="text-align: right; padding: 4px;"><span t-out="', '.join(tax.tax_label for tax in line.tax_ids if tax.tax_label)"/></td>
+                                    <td style="text-align: right; padding: 4px;">
+                                        <span t-field="line.price_subtotal" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                    </td>
+                                </tr>
+                                <tr t-if="line.display_type in ('line_section', 'line_subsection', 'line_note')">
+                                    <td colspan="7" style="padding: 4px;"><span t-field="line.name"/></td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                    <table class="o_po_total o_ignore_layout_styling" style="width: 36%; margin-left: auto; margin-top: 8px; border: 1px solid #FFFFFF; border-collapse: collapse;">
+                        <t t-call="purchase.document_tax_totals">
+                            <t t-set="tax_totals" t-value="o.tax_totals"/>
+                            <t t-set="currency" t-value="o.currency_id"/>
+                        </t>
+                    </table>
+                    <p t-if="o.note" t-field="o.note" style="margin-top: 12px;"/>
+                    <div t-if="o.payment_term_id" style="margin-top: 8px;">
+                        <strong>Payment Terms: </strong>
+                        <span t-field="o.payment_term_id"/>
+                    </div>
+                </div>
+            </xpath>
+        </template>
   </data>
 </odoo>

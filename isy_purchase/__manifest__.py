@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'ISY Purchase',
-    'version': '19.0.1.0.5',
+    'version': '19.0.1.0.8',
     'summary': 'ISY purchase order approval, budget checks, and audit report',
     'description': """
 Purchase order multi-step check/approval, capital-asset and attachment

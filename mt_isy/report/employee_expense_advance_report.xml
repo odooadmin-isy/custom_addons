@@ -124,7 +124,7 @@
                       <span t-field="o.cash_cleared_amount" t-options="{'widget': 'float', 'precision': 2}"/>
                     </p>
                   </div>
-
+                  <br/><br/><br/>
                   <div style="margin-top: 36px;">--------------------------------</div>
                 </div>
               </t>

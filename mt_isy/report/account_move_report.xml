@@ -18,93 +18,68 @@
             <field name="report_type">qweb-pdf</field>
             <field name="report_name">mt_isy.report_account_move</field>
             <field name="report_file">mt_isy.report_account_move</field>
+            <field name="paperformat_id" ref="account_report_customization.paperformat_isy_invoice"/>
+            <field name="binding_model_id" ref="account.model_account_move"/>
+            <field name="binding_type">report</field>
+            <field name="binding_view_types">list,form</field>
+            <field name="print_report_name">(object.name)</field>
         </record>
 
         <template id="report_account_move">
           <t t-call="web.html_container">
-            <t t-call="web.external_layout">
-              <t t-foreach="docs" t-as="o">
-                <div class="page">
-
-									<div id="header">
-											<h3><span t-field="o.name" /></h3>
-									</div>
-
-									<br />
-
-									<div class="row">
-
-										<div class="col-2">
-											<strong>Date : </strong>
-										</div>
-										<div class="col-4">
-											<span t-field="o.date" />
-										</div>
-
-										<div class="col-2">
-											<strong>Journal : </strong>
-										</div>
-										<div class="col-4">
-											<span t-field="o.journal_id" />
-										</div>
-
-									</div>
-
-									<br />
-
-									<div class="row">
-
-										<div class="col-2">
-											<strong>Reference : </strong>
-										</div>
-										<div class="col-4">
-											<span t-field="o.ref" />
-										</div>
-
-									</div>
-
-									<br />
-
-									<table class="table table-sm table-bordered" name="move_lines" style="font-size: 15px;page-break-inside: auto;">
-										<thead>
-											<tr class="text-center" style="page-break-inside:avoid; page-break-after:auto;">
-												<th>Account</th>
-												<th>Partner</th>
-												<th>Label</th>
-												<th>Amount Currency</th>
-												<th>Currency</th>
-												<th>Debit</th>
-												<th>Credit</th>
-											</tr>
-										</thead>
-										<tbody>
-											<t t-foreach="o.line_ids" t-as="l">
-												<tr style="page-break-inside:avoid; page-break-after:auto;">
-                          <td><span t-field="l.account_id"/></td>
-                          <td><span t-field="l.partner_id"/></td>
-													<td><span t-field="l.name"/></td>
-                          <td class="text-right"><span t-field="l.amount_currency"/></td>
-                          <td class="text-center"><span t-field="l.currency_id"/></td>
-                          <td class="text-right"><span t-field="l.debit"/></td>
-													<td class="text-right"><span t-field="l.credit"/></td>
+            <t t-foreach="docs" t-as="o">
+              <t t-call="account_report_customization.external_layout_isy_invoice">
+                <div class="page" style="font-family: Arial, Helvetica, sans-serif; color: #000000; font-size: 13px;">
+                  <style>
+                    .page, .page * {
+                      font-family: Arial, Helvetica, sans-serif !important;
+                    }
+                  </style>
+                  <h2 style="font-family: Arial, Helvetica, sans-serif; font-size: 22px; font-weight: normal; margin: 0 0 12px;">
+                    <span t-field="o.name"/>
+                  </h2>
+                  <table style="width: 100%; border: 1px solid #FFFFFF; border-collapse: collapse; margin-bottom: 12px;font-size: 15px;">
+                    <tr>
+                      <td style="width: 18%; padding: 2px 4px;"><strong>Date :</strong></td>
+                      <td style="width: 32%; padding: 2px 4px;"><span t-field="o.date"/></td>
+                      <td style="width: 18%; padding: 2px 4px;"><strong>Journal :</strong></td>
+                      <td style="width: 32%; padding: 2px 4px;"><span t-field="o.journal_id"/></td>
+                    </tr>
+                    <tr>
+                      <td style="padding: 2px 4px;"><strong>Reference :</strong></td>
+                      <td colspan="3" style="padding: 2px 4px;"><span t-field="o.ref"/></td>
+                    </tr>
+                  </table>
+				  <br/>
+                  <table name="move_lines" style="width: 100%; border: 1px solid #FFFFFF; border-collapse: collapse;">
+                      <tr style="border-top: 1px solid #000000; border-bottom: 1px solid #000000;">
+                        <th style="text-align: center; border: 1px solid #000; padding: 4px;"><strong>Account</strong></th>
+                        <th style="text-align: center; border: 1px solid #000; padding: 4px;"><strong>Partner</strong></th>
+                        <th style="text-align: center; border: 1px solid #000; padding: 4px;"><strong>Label</strong></th>
+                        <th style="text-align: center; border: 1px solid #000; padding: 4px;"><strong>Amount Currency</strong></th>
+                        <th style="text-align: center; border: 1px solid #000; padding: 4px;"><strong>Currency</strong></th>
+                        <th style="text-align: center; border: 1px solid #000; padding: 4px;"><strong>Debit</strong></th>
+                        <th style="text-align: center; border: 1px solid #000; padding: 4px;"><strong>Credit</strong></th>
+                      </tr>
+                      <t t-foreach="o.line_ids" t-as="l">
+                        <tr>
+                          <td style="border: 1px solid #000; padding: 4px;"><span t-field="l.account_id"/></td>
+                          <td style="border: 1px solid #000; padding: 4px;"><span t-field="l.partner_id"/></td>
+                          <td style="border: 1px solid #000; padding: 4px;"><span t-field="l.name"/></td>
+                          <td style="border: 1px solid #000; padding: 4px; text-align: right;"><span t-field="l.amount_currency"/></td>
+                          <td style="border: 1px solid #000; padding: 4px; text-align: center;"><span t-field="l.currency_id"/></td>
+                          <td style="border: 1px solid #000; padding: 4px; text-align: right;"><span t-field="l.debit"/></td>
+                          <td style="border: 1px solid #000; padding: 4px; text-align: right;"><span t-field="l.credit"/></td>
                         </tr>
-											</t>
-										</tbody>
-									</table>
-
-									<br />
-
-									<div class="row">
-										<div class="col-2">
-											<strong>Note : </strong>
-										</div>
-										<div class="col-8">
-											<span t-field="o.narration" />
-										</div>
-									</div>
-
-
-								</div>
+                      </t>
+                  </table>
+                  <table t-if="o.narration" class="o_ignore_layout_styling" style="width: 100%; border-collapse: collapse; margin-top: 12px;">
+                    <tr>
+                      <td style="width: 18%; vertical-align: top; padding: 2px 4px;"><strong>Note :</strong></td>
+                      <td style="padding: 2px 4px;"><span t-field="o.narration"/></td>
+                    </tr>
+                  </table>
+                </div>
               </t>
             </t>
           </t>
@@ -281,6 +256,9 @@
             <field name="print_report_name">"Audit Report - "+(object.name)</field>
         </record>
     <record id="isy_purchase.report_purchase_withlog_action" model="ir.actions.report">
+            <field name="paperformat_id" ref="account_report_customization.paperformat_isy_invoice"/>
+        </record>
+    <record id="purchase.action_report_purchase_order" model="ir.actions.report">
             <field name="paperformat_id" ref="account_report_customization.paperformat_isy_invoice"/>
         </record>
   </data>
