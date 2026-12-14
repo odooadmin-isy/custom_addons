@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'ISY Budget and Accounting Enhancements',
-    'version': '19.0.1.0.19',
+    'version': '19.0.1.0.26',
     'summary': 'ISY budget and accounting customizations',
     'description': """
 Cost-center budget display, invoice budget checks, functional currency rates,
@@ -55,6 +55,9 @@ and assets for The International School Yangon.
         'data/ir_cron.xml',
         'report/opex_report.xml',
         'report/capex_report.xml',
+        'report/employee_expense_advance_report.xml',
+        'report/employee_expense_reimbursement_report.xml',
+        'report/advanced_report.xml',
         'report/employee_payable_receivable_report.xml',
         'report/account_move_report.xml',
         'report/asset_report_action.xml',

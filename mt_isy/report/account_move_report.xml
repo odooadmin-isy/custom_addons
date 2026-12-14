@@ -112,8 +112,14 @@
 
         <template id="report_account_move_amn">
           <t t-call="web.html_container">
-            <t t-call="web.external_layout">
-              <t t-foreach="docs" t-as="o">
+            <t t-foreach="docs" t-as="o">
+              <t t-call="account_report_customization.external_layout_isy_invoice">
+                <div class="o_audit_report" style="font-family: Arial, Helvetica, sans-serif; color: #000000; font-size: 13px;">
+                <style>
+                  .o_audit_report, .o_audit_report * {
+                    font-family: Arial, Helvetica, sans-serif !important;
+                  }
+                </style>
                 <div class="page">
 
 									<div id="header">
@@ -238,7 +244,7 @@
 															<t t-set='new_value' t-value="track.new_value_char or track.new_value_datetime or track.new_value_integer or ''" />
 															<li>
 																<div>
-																	<span><t t-esc='field_desc'/>:</span> &#160;&#160;&#160;
+																	<span><t t-esc="track.field_id.field_description"/>:</span> &#160;&#160;&#160;
 																	<span><t t-esc='old_value'/></span>
 																	<span class='fa fa-long-arrow-right'></span>
 																	<span><t t-esc='new_value'/></span>
@@ -256,6 +262,7 @@
 										</t>
 									</div>
 								</div>
+                </div>
               </t>
             </t>
           </t>
@@ -267,7 +274,14 @@
             <field name="report_type">qweb-pdf</field>
             <field name="report_name">mt_isy.report_account_move_amn</field>
             <field name="report_file">mt_isy.report_account_move_amn</field>
+            <field name="paperformat_id" ref="account_report_customization.paperformat_isy_invoice"/>
+            <field name="binding_model_id" ref="account.model_account_move"/>
+            <field name="binding_type">report</field>
+            <field name="binding_view_types">list,form</field>
             <field name="print_report_name">"Audit Report - "+(object.name)</field>
+        </record>
+    <record id="isy_purchase.report_purchase_withlog_action" model="ir.actions.report">
+            <field name="paperformat_id" ref="account_report_customization.paperformat_isy_invoice"/>
         </record>
   </data>
 </odoo>

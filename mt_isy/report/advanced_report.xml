@@ -1,18 +1,40 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <data>
+
+        <record id="report_advanced_withlog_action" model="ir.actions.report">
+            <field name="name">Audit Report - PDF</field>
+            <field name="model">employee.advance.expense</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">mt_isy.report_advanced_withlog</field>
+            <field name="report_file">mt_isy.report_advanced_withlog</field>
+            <field name="paperformat_id" ref="account_report_customization.paperformat_isy_invoice"/>
+            <field name="binding_model_id" model="ir.model" search="[('model', '=', 'employee.advance.expense')]"/>
+            <field name="binding_type">report</field>
+            <field name="print_report_name">'Audit Report - %s' % (object.name)</field>
+        </record>
+	
         <template id="report_advanced_withlog">
           <t t-call="web.html_container">
-            <t t-call="web.external_layout">
-              <t t-foreach="docs" t-as="o">
+            <t t-foreach="docs" t-as="o">
+              <t t-call="account_report_customization.external_layout_isy_invoice">
+                <div class="o_audit_report" style="font-family: Arial, Helvetica, sans-serif; color: #000000; font-size: 13px;">
+                <style>
+                  .o_audit_report, .o_audit_report * {
+                    font-family: Arial, Helvetica, sans-serif !important;
+                  }
+                  .o_audit_report table.o_lines th,
+                  .o_audit_report table.o_lines td {
+                    border: 1px solid #000000;
+                    padding: 4px;
+                  }
+                </style>
                 <div class="page">
-                	<div class="oe_title">
-                      <h3>
-                          <span t-field="o.name" />
-                      </h3>
-                  </div>
+                  <h3 style="text-align: center; text-decoration: underline; font-family: Arial, Helvetica, sans-serif;">
+                    <span t-field="o.name"/>
+                  </h3>
                   <!-- body -->
-                  <table class='table table-sm table-borderless'>
+                  <table style="width: 100%; border: 1px solid #FFFFFF; border-collapse: collapse; font-family: Arial, Helvetica, sans-serif; font-size: 13px; margin-bottom: 12px;">
                   	<tr>
                   		<td width='20%'><strong>Employee : </strong></td>
                   		<td width='30%'><span t-field="o.employee_id" /></td>
@@ -86,9 +108,9 @@
                   	</tr>
                   </table>
 
-									<br />
+				<br />
 
-									<table class="table table-sm o_main_table">
+				<table class="o_lines o_ignore_layout_styling" style="width: 100%; border-collapse: collapse; font-family: Arial, Helvetica, sans-serif; font-size: 13px;">
                 <thead>
                     <tr>
                         <th name="th_description">
@@ -124,83 +146,74 @@
                 </tbody>
             </table>
 
-									<div class="row">
-										<div class="col-8">
-											<span t-field="o.reason_for_advance" />
-										</div>
-										<div class="col-2">
-										</div>
-									</div> 
-									<div class="row">
-										<div class="col-8">
-											<span t-field="o.comment" />
-										</div>
-										<div class="col-2">
-										</div>
-									</div> 
+					<div class="row">
+						<div class="col-8">
+							<span t-field="o.reason_for_advance" />
+						</div>
+						<div class="col-2">
+						</div>
+					</div> 
+					<div class="row">
+						<div class="col-8">
+							<span t-field="o.comment" />
+						</div>
+						<div class="col-2">
+						</div>
+					</div> 
 
 
+				</div>
+				<p/>
+				<p/>
+				<br/>
+				<div class="oe_chatter" style="background-color:#f6f7fa;padding:5px;">
+					<div style="background-color:white;padding:10px 10px 0px 10px;">
+						<t t-set='date' t-value='False'/>
+						<t t-foreach="o.sudo().message_ids" t-as='log' style="page-break-inside:avoid;page-break-after:auto;">
+							<t t-if="date!=log.date.date()">
+								<div style="width: 100%; height: 12px; border-bottom: 1px solid #C9CCD2; text-align: center">
+									<span style="font-size: 12px; background-color: white; padding: 0 10px;">
+									<t t-esc='log.date.strftime("%B %d, %Y")'/> <!--Padding is optional-->
+									</span>
 								</div>
-								<p/>
-								<p/>
+							</t>
+							<t t-set='date' t-value='log.date.date()'/>
+							<p/>
+							<div style='width:100%;background-color:#f6f7fa;font-size: 12px;font-weight:400;color:#444B5A;padding-top:5px;'> 
+								<span style="font-weight:500;" t-esc='log.author_id.name'/> - <span style="color:#80848F;" t-esc='log.date.strftime("%I:%M%p")'/>
 								<br/>
-								<div class="oe_chatter" style="background-color:#f6f7fa;padding:5px;">
-									<div style="background-color:white;padding:10px 10px 0px 10px;">
-										<t t-set='date' t-value='False'/>
-										<t t-foreach="o.sudo().message_ids" t-as='log' style="page-break-inside:avoid;page-break-after:auto;">
-											<t t-if="date!=log.date.date()">
-												<div style="width: 100%; height: 12px; border-bottom: 1px solid #C9CCD2; text-align: center">
-												  <span style="font-size: 12px; background-color: white; padding: 0 10px;">
-												    <t t-esc='log.date.strftime("%B %d, %Y")'/> <!--Padding is optional-->
-												  </span>
+								<t t-if='log.message_type!="email"'>
+									<t t-if='log.subtype_id.description'><span t-esc='log.subtype_id.description'/></t>
+									<t t-if='log.body'><span t-esc='log.body'/></t>
+									<ul>
+										<t t-foreach="log.sudo().tracking_value_ids" t-as='track'>
+											<t t-set='old_value' t-value="track.old_value_char or track.old_value_datetime or track.old_value_integer or ''" />
+											<t t-set='new_value' t-value="track.new_value_char or track.new_value_datetime or track.new_value_integer or ''" />
+											<li>
+												<div>
+													<span><t t-esc="track.field_id.field_description"/>:</span> &#160;&#160;&#160;
+													<span><t t-esc='old_value'/></span>
+													<span class='fa fa-long-arrow-right'></span>
+													<span><t t-esc='new_value'/></span>
 												</div>
-											</t>
-											<t t-set='date' t-value='log.date.date()'/>
-											<p/>
-											<div style='width:100%;background-color:#f6f7fa;font-size: 12px;font-weight:400;color:#444B5A;padding-top:5px;'> 
-												<span style="font-weight:500;" t-esc='log.author_id.name'/> - <span style="color:#80848F;" t-esc='log.date.strftime("%I:%M%p")'/>
-												<br/>
-												<t t-if='log.message_type!="email"'>
-													<t t-if='log.subtype_id.description'><span t-esc='log.subtype_id.description'/></t>
-													<t t-if='log.body'><span t-esc='log.body'/></t>
-													<ul>
-														<t t-foreach="log.sudo().tracking_value_ids" t-as='track'>
-															<t t-set='old_value' t-value="track.old_value_char or track.old_value_datetime or track.old_value_integer or ''" />
-															<t t-set='new_value' t-value="track.new_value_char or track.new_value_datetime or track.new_value_integer or ''" />
-															<li>
-																<div>
-																	<span><t t-esc='field_desc'/>:</span> &#160;&#160;&#160;
-																	<span><t t-esc='old_value'/></span>
-																	<span class='fa fa-long-arrow-right'></span>
-																	<span><t t-esc='new_value'/></span>
-																</div>
-															</li>
-														</t>
-													</ul>
-												</t>
-												<t t-else=''>
-													<span style='font-style:italic;'>Subject: <t t-esc="log.subject"/></span>
-													<p t-esc='log.body'>
-													</p>
-												</t>
-											</div>
+											</li>
 										</t>
-									</div>
-								</div>
+									</ul>
+								</t>
+								<t t-else=''>
+									<span style='font-style:italic;'>Subject: <t t-esc="log.subject"/></span>
+									<p t-esc='log.body'>
+									</p>
+								</t>
+							</div>
+						</t>
+					</div>
+				</div>
+                </div>
               </t>
             </t>
           </t>
-        </template>
+	</template>
 
-    <record id="report_advanced_withlog_action" model="ir.actions.report">
-            <field name="name">Audit Report - PDF</field>
-            <field name="model">employee.advance.expense</field>
-            <field name="binding_type">report</field>
-            <field name="binding_model_id" eval="ref('mt_isy.model_employee_advance_expense')" />
-            <field name="report_type">qweb-pdf</field>
-            <field name="report_name">mt_isy.report_advanced_withlog</field>
-            <field name="report_file">mt_isy.report_advanced_withlog</field>
-            <field name="print_report_name">"Audit Report - "+(object.name)</field>
-        </record>
   </data>
 </odoo>

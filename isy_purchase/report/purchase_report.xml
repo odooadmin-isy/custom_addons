@@ -4,8 +4,14 @@
 
         <template id="report_purchase_withlog">
           <t t-call="web.html_container">
-            <t t-call="web.external_layout">
-              <t t-foreach="docs" t-as="o">
+            <t t-foreach="docs" t-as="o">
+              <t t-call="account_report_customization.external_layout_isy_invoice">
+                <div class="o_audit_report" style="font-family: Arial, Helvetica, sans-serif; color: #000000; font-size: 13px;">
+                <style>
+                  .o_audit_report, .o_audit_report * {
+                    font-family: Arial, Helvetica, sans-serif !important;
+                  }
+                </style>
                 <div class="page">
                 	<div class="oe_title">
 						<t t-if="o.state in ('draft','sent')">
@@ -109,7 +115,7 @@
 
 					<div class="row">
 						<div class="col-8">
-							<span t-field="o.notes" />
+							<span t-field="o.note" />
 						</div>
 						<div class="col-2">
 						</div>
@@ -143,7 +149,7 @@
 											<li>
 												<div>
 													<!-- <span><t t-esc='track.field_desc'/>:</span> &#160;&#160;&#160; -->
-													<span><t t-esc='field_desc'/>:</span> &#160;&#160;&#160;
+													<span><t t-esc="track.field_id.field_description"/>:</span> &#160;&#160;&#160;
 													<span><t t-esc='old_value'/></span>
 													<span class='fa fa-long-arrow-right'></span>
 													<span><t t-esc='new_value'/></span>
@@ -161,9 +167,10 @@
 						</t>
 					</div>
 				</div>
-				</t>
-			</t>
-			</t>
+                </div>
+              </t>
+            </t>
+          </t>
 		</template>
 
     <record id="report_purchase_withlog_action" model="ir.actions.report">

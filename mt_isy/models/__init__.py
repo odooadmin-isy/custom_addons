@@ -6,3 +6,4 @@ from . import models, isy_approval, accounting_budget
 from . import account_payment, account_move
 from . import account_move_line_scholarship
 from . import employee_advance
+from . import res_company

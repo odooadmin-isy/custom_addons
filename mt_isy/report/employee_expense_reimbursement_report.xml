@@ -8,126 +8,82 @@
             <field name="report_type">qweb-pdf</field>
             <field name="report_name">mt_isy.report_expense_reimbursement</field>
             <field name="report_file">mt_isy.report_expense_reimbursement</field>
+            <field name="paperformat_id" ref="account_report_customization.paperformat_isy_invoice"/>
+            <field name="binding_model_id" model="ir.model" search="[('model', '=', 'employee.advance.expense')]"/>
+            <field name="binding_type">report</field>
+            <field name="print_report_name">'Expense Reimbursement - %s' % (object.name)</field>
         </record>
 
         <template id="report_expense_reimbursement">
           <t t-call="web.html_container">
-            <t t-call="web.external_layout">
-              <t t-foreach="docs" t-as="o">
-                <div class="page">
+            <t t-foreach="docs" t-as="o">
+              <t t-call="account_report_customization.external_layout_isy_invoice">
+                <t t-set="employee" t-value="o.employee_id.sudo()"/>
+                <t t-set="job_name" t-value="o.job_id.name or employee.job_title or employee.job_id.name or ''"/>
+                <t t-set="department_name" t-value="o.department_id.name or employee.department_id.name or ''"/>
+                <div class="page" style="font-family: Arial, Helvetica, sans-serif; color: #000000; font-size: 13px;">
 
-                  <div id="header" style="text-decoration: underline" class="col-12 text-center">
-                    <h3>Expense Reimbursement</h3>
-                  </div>
+                  <h3 style="text-align: center; text-decoration: underline; font-family: Arial, Helvetica, sans-serif;">Expense Reimbursement</h3>
+                  <h5 style="font-family: Arial, Helvetica, sans-serif;"><span t-field="o.name"/></h5>
 
-                  <div>
-                    <h5><span t-field="o.name" /></h5>
-                  </div>
+                  <table class="o_ignore_layout_styling" style="width: 100%; border: 1px solid #FFFFFF; border-collapse: collapse; font-family: Arial, Helvetica, sans-serif; font-size: 13px; margin-bottom: 12px;">
+                    <tr>
+                      <td style="width: 22%; border: 0; padding: 2px 4px;"><strong>Employee :</strong></td>
+                      <td style="width: 28%; border: 0; padding: 2px 4px;"><span t-field="o.employee_id"/></td>
+                      <td style="width: 22%; border: 0; padding: 2px 4px;"/>
+                      <td style="width: 28%; border: 0; padding: 2px 4px;"/>
+                    </tr>
+                    <tr>
+                      <td style="border: 0; padding: 2px 4px;"><strong>Job Title :</strong></td>
+                      <td style="border: 0; padding: 2px 4px;"><span t-esc="job_name"/></td>
+                      <td style="border: 0; padding: 2px 4px;"><strong>Department :</strong></td>
+                      <td style="border: 0; padding: 2px 4px;"><span t-esc="department_name"/></td>
+                    </tr>
+                    <tr>
+                      <td style="border: 0; padding: 2px 4px;"><strong>Paid Amount :</strong></td>
+                      <td style="border: 0; padding: 2px 4px;"><span t-field="o.paid_amount" t-options="{'widget': 'float', 'precision': 2}"/></td>
+                      <td style="border: 0; padding: 2px 4px;"><strong>Paid in Currency :</strong></td>
+                      <td style="border: 0; padding: 2px 4px;"><span t-field="o.paid_in_currency"/></td>
+                    </tr>
+                    <tr>
+                      <td style="border: 0; padding: 2px 4px;"><strong>Settlement Date :</strong></td>
+                      <td style="border: 0; padding: 2px 4px;"><span t-field="o.settlement_date"/></td>
+                      <td style="border: 0; padding: 2px 4px;"><strong>Make Settlement By :</strong></td>
+                      <td style="border: 0; padding: 2px 4px;"><span t-field="o.settlement_account_by_id"/></td>
+                    </tr>
+                  </table>
 
-                  <br />
-
-                  <div class="row">
-                    <div class="col-3">
-                      <strong>Employee : </strong>
-                    </div>
-                    <div class="col-3 pull-right">
-                      <p t-field="o.employee_id"/>
-                    </div>
-                  </div>
-
-                  <div class="row">
-                    <div class="col-3">
-                      <strong>Job Title : </strong>
-                    </div>
-                    <div class="col-3 pull-right">
-                      <p t-field="o.job_id"/>
-                    </div>
-                    <div class="col-3">
-                      <strong>Department : </strong>
-                    </div>
-                    <div class="col-3">
-                      <p t-field="o.department_id" />
-                    </div>
-                  </div>
-
-                  <div class="row">
-                    <div class="col-3">
-                      <strong>Paid Amount : </strong>
-                    </div>
-                    <div class="col-3 pull-right">
-                      <p t-field="o.paid_amount"/>
-                    </div>
-                    <div class="col-3">
-                      <strong>Paid in Currency : </strong>
-                    </div>
-                    <div class="col-3">
-                      <p t-field="o.paid_in_currency" />
-                    </div>
-                  </div>
-
-                  <div class="row">
-                    <div class="col-3">
-                      <strong>Settlement Date : </strong>
-                    </div>
-                    <div class="col-3">
-                      <p t-field="o.settlement_date"/>
-                    </div>
-                    <div class="col-3">
-                      <strong>Make Settlement By : </strong>
-                    </div>
-                    <div class="col-3">
-                      <p t-field="o.settlement_account_by_id"/>
-                    </div>
-                  </div>
-
-                  <br />
-
-                  <table class="table table-sm table-bordered" name="advance_expense_lines">
+                  <table class="table table-sm table-bordered" name="advance_expense_lines" style="width: 100%; font-family: Arial, Helvetica, sans-serif; font-size: 13px;">
                     <thead>
                       <tr>
-                        <th>Description</th>
-                        <th class="text-right">Unit Price</th>
-                        <th class="text-right">Quantity</th>
-                        <th>Currency</th>
-                        <th class="text-right">Subtotal</th>
-                        <th>State</th>
+                        <th style="text-align: center;"><strong>Description</strong></th>
+                        <th style="text-align: right;"><strong>Unit Price</strong></th>
+                        <th style="text-align: right;"><strong>Quantity</strong></th>
+                        <th style="text-align: center;"><strong>Currency</strong></th>
+                        <th style="text-align: right;"><strong>Subtotal</strong></th>
+                        <th style="text-align: center;"><strong>State</strong></th>
                       </tr>
                     </thead>
                     <tbody>
                       <t t-foreach="o.advance_expense_line_ids" t-as="l">
                         <tr>
                           <td><span t-field="l.description"/></td>
-                          <td class="text-right"><span t-field="l.unit_amount"/></td>
-                          <td class="text-right"><span t-field="l.quantity"/></td>
+                          <td style="text-align: right;"><span t-field="l.unit_amount" t-options="{'widget': 'float', 'precision': 2}"/></td>
+                          <td style="text-align: right;"><span t-field="l.quantity" t-options="{'widget': 'float', 'precision': 2}"/></td>
                           <td><span t-field="l.currency_id"/></td>
-                          <td class="text-right"><span t-field="l.total_amount"/></td>
+                          <td style="text-align: right;"><span t-field="l.total_amount" t-options="{'widget': 'float', 'precision': 2}"/></td>
                           <td><span t-field="l.state"/></td>
                         </tr>
                       </t>
                     </tbody>
                   </table>
 
-                  <br />
-                  <br />
-                  <br />
-                  <br />
-                  <br />
-
-                  <div class="row">
-                    <div class="col-6 text-center">
-                      <p>--------------------------------</p>
-                    </div>
-                    <div class="col-6 text-center">
-
-                    </div>
-                  </div>
-
-
+                  <div style="margin-top: 36px;">--------------------------------</div>
                 </div>
               </t>
             </t>
           </t>
         </template>
 
-  </data>
+    </data>
 </odoo>
