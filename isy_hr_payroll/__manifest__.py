@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'ISY HR Payroll',
-    'version': '19.0.1.0.42',
+    'version': '19.0.1.0.44',
     'summary': 'ISY payslip, payroll request, and salary customizations',
     'description': """
 Payslip approval, payroll process requests, salary/tax fields on
@@ -25,6 +25,7 @@ for The International School Yangon.
         'security/security.xml',
         'security/ir.model.access.csv',
         'data/ir_sequence_data.xml',
+        'data/retirement_rate_parameters.xml',
         'data/mail_template_data.xml',
         'data/ir_cron.xml',
         'data/report_paperformat.xml',

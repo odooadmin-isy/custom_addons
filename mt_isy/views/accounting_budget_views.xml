@@ -25,6 +25,7 @@
                 <field name="last_year_practical_amount_neg" sum="Total" digits="[16, 0]"/>
 
                 <field name="planned_amount_100_neg" sum="Total" digits="[16, 0]"/>
+                <field name="practical_amount" sum="Total" string="Actual Amount" digits="[16, 0]"/>
 
                 <field name="last_year_variance_amount" sum="Total" digits="[16, 0]"/>
                 <field name="state" column_invisible="True"/>
@@ -126,6 +127,7 @@
                 <field name="last_year_practical_amount_neg" sum="Total" digits="[16, 0]"/>
 
                 <field name="planned_amount_100_neg" sum="Total" digits="[16, 0]"/>
+                <field name="practical_amount" sum="Total" string="Actual Amount" digits="[16, 0]"/>
 
                 <field name="last_year_variance_amount" sum="Total" digits="[16, 0]"/>
                 <field name="state" column_invisible="True"/>

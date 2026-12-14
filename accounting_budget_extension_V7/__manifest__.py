@@ -24,7 +24,7 @@
     'company': 'The International School Yangon',
     'website': 'https://www.isyedu.org',
     'category': 'Accounting/Accounting',
-    'version': '19.0.1.0.5',
+    'version': '19.0.1.0.6',
     'license': 'OPL-1',
     'depends': [
         'accountant',

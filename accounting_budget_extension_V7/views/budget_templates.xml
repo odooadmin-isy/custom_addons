@@ -126,6 +126,7 @@
                     <field name="x_last_year_planned_amount_100" widget="integer" string="19 - 20 Budget (C)" sum="Total"/> -->
                     <field name="last_year_practical_amount_neg" widget="integer" string="19 - 20 Actual (D)" sum="Total"/>
                     <field name="planned_amount_100_neg" widget="integer" string="20 - 21 Budget (E)" sum="Total"/>
+                    <field name="practical_amount" widget="integer" string="Actual Amount" sum="Total"/>
                     <field name="planned_amount_revised_neg" widget="integer" string="20 - 21 Budget [REVISED] (F)" sum="Total"/>
                     <field name="last_year_variance_amount" string="Variance (E - C)" widget="integer" sum="Total"/>
                     <field name="account_type" optional="hide"/>

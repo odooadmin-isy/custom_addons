@@ -11,6 +11,7 @@
 ##############################################################################
 from . import month_line_mixin
 from . import budget
+from . import account_move
 from . import static
 from . import product
 from . import budget_templates

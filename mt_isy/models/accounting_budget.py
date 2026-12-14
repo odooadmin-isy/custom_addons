@@ -56,6 +56,10 @@ class BudgetExtension_Budget(models.Model):
                     "//field[@name='last_2_year_practical_amount_neg']")
                 last_2_year_practical_amount_reference[0].set(
                     "string", val['last_2_year'] + " - \n Actual (B)")
+                practical_reference = doc.xpath("//field[@name='practical_amount']")
+                if practical_reference:
+                    practical_reference[0].set(
+                        "string", val['current_year'] + " - \n Actual")
                 result['arch'] = etree.tostring(doc, encoding='unicode')
            
             elif view_id == future_year_ref_view_id.id:
@@ -94,6 +98,10 @@ class BudgetExtension_Budget(models.Model):
                     "//field[@name='last_2_year_practical_amount_neg']")
                 last_2_year_practical_amount_reference[0].set(
                     "string", val['last_2_year'] + " - \n Actual (B)")
+                practical_reference = doc.xpath("//field[@name='practical_amount']")
+                if practical_reference:
+                    practical_reference[0].set(
+                        "string", val['current_year'] + " - \n Actual")
                 result['arch'] = etree.tostring(doc, encoding='unicode')
 
         return result

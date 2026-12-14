@@ -268,10 +268,26 @@ class Budget(models.Model):
     def _practical_company_ids(self):
         """Company filter for posted actuals, including the pre-2022 NPT mapping."""
         self.ensure_one()
-        company_id = self.company_id.id or self.env.company.id
-        if self.end_date and self.end_date <= _HISTORICAL_FY_CUTOFF:
+        return self._company_ids_for_period(self.end_date)
+
+    def _company_ids_for_period(self, period_end):
+        """Company whose posted lines count as actuals for a budget period."""
+        self.ensure_one()
+        if period_end and period_end <= _HISTORICAL_FY_CUTOFF:
             return [_LEGACY_COMPANY_ID]
-        return [company_id]
+        return [self.company_id.id or self.env.company.id]
+
+    def _mark_practical_to_recompute(self):
+        """Refresh stored actuals after posted journal items change."""
+        if not self:
+            return
+        for fname in (
+            'practical_amount',
+            'last_year_practical_amount',
+            'last_year_practical_amount_neg',
+            'last_2_year_practical_amount_neg',
+        ):
+            self.env.add_to_compute(self._fields[fname], self)
 
     def _lookup_company_id(self, period_end):
         """Company used when reading a prior-year budget row."""
@@ -292,7 +308,7 @@ class Budget(models.Model):
                 ('account_id', '=', self.account_id.id),
                 ('company_id', '=', company_id),
             ],
-            ['planned_amount', 'planned_amount_100', 'practical_amount'],
+            ['planned_amount', 'planned_amount_100'],
             limit=1,
             order='id desc',
         )
@@ -375,7 +391,13 @@ class Budget(models.Model):
             )
             budget.last_year_planned_amount = last_year.get('planned_amount') or 0.0
             budget.last_year_planned_amount_100 = last_year.get('planned_amount_100') or 0.0
-            budget.last_year_practical_amount = last_year.get('practical_amount') or 0.0
+            budget.last_year_practical_amount = get_posted_balance(
+                budget.env,
+                budget.account_id.id,
+                start_date,
+                end_date,
+                company_ids=budget._company_ids_for_period(end_date),
+            )
             budget.last_year_variance_amount = budget.planned_amount_100 - (
                 last_year.get('planned_amount_100') or 0.0
             )
@@ -397,7 +419,13 @@ class Budget(models.Model):
                 budget._lookup_company_id(end_date),
             )
             budget.last_2_year_planned_amount = last_2_year.get('planned_amount') or 0.0
-            budget.last_2_year_practical_amount = last_2_year.get('practical_amount') or 0.0
+            budget.last_2_year_practical_amount = get_posted_balance(
+                budget.env,
+                budget.account_id.id,
+                start_date,
+                end_date,
+                company_ids=budget._company_ids_for_period(end_date),
+            )
             budget.last_2_year_planned_amount_100 = last_2_year.get('planned_amount_100') or 0.0
             budget.last_2_year_variance_amount = budget.planned_amount_100 - (
                 last_2_year.get('planned_amount') or 0.0

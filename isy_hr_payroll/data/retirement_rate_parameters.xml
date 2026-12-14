@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="config_local_retirement_rate" model="ir.config_parameter">
+        <field name="key">isy.local_retirement_rate</field>
+        <field name="value">0.18</field>
+    </record>
+    <record id="config_expat_retirement_rate" model="ir.config_parameter">
+        <field name="key">isy.expat_retirement_rate</field>
+        <field name="value">0.08333</field>
+    </record>
+    <record id="config_greg_retirement_rate" model="ir.config_parameter">
+        <field name="key">isy.greg_retirement_rate</field>
+        <field name="value">0.12</field>
+    </record>
+</odoo>

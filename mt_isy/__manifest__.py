@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'ISY Budget and Accounting Enhancements',
-    'version': '19.0.1.0.28',
+    'version': '19.0.1.0.29',
     'summary': 'ISY budget and accounting customizations',
     'description': """
 Cost-center budget display, invoice budget checks, functional currency rates,

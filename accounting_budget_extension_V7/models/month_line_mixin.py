@@ -44,7 +44,9 @@ def get_posted_balance(env, account_id, date_from, date_to, company_ids=None, cr
     ]
     if company_ids:
         domain.append(('company_id', 'in', list(company_ids)))
-    grouped = env['account.move.line']._read_group(
+    # Budget readers may not have journal-item access. Actuals are a
+    # company total, so read the posted lines with the superuser.
+    grouped = env['account.move.line'].sudo()._read_group(
         domain,
         aggregates=['debit:sum', 'credit:sum'],
     )
