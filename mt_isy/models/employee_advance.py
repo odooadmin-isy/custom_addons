@@ -59,6 +59,8 @@ class EmployeeAdvanceExpense(models.Model):
     _inherit = 'employee.advance.expense'
     _description = "Employee Advance Expense"
 
+    total_amount_expense = fields.Float(digits=(16, 2))
+
     state = fields.Selection(selection=[
                         ('draft', 'Draft'),
                         ('confirm', 'Confirmed'),
