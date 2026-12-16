@@ -377,4 +377,14 @@ BEGIN
     END IF;
 END $$;
 
+-- Interco Comparison (account_reports) groups by interco_company,
+-- interco_account_type and interco_account. Those are not fields on
+-- account.move.line in Odoo 19. -u all deletes the leftover report and the
+-- group-by check aborts the unlink.
+UPDATE account_report_line
+   SET groupby = NULL,
+       user_groupby = NULL
+ WHERE COALESCE(groupby, '') ILIKE '%interco_%'
+    OR COALESCE(user_groupby, '') ILIKE '%interco_%';
+
 

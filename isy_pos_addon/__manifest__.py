@@ -2,7 +2,7 @@
 
 {
     'name': "ISY POS",
-    'version': '19.0.1.0.24',
+    'version': '19.0.1.0.25',
     'summary': """
         ISY card barcode payments, vendor commission, and POS reports
     """,
